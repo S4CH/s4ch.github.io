@@ -17,7 +17,7 @@
     </section>
 
     {{- $pages := where site.RegularPages "Type" "in" (slice "research" "blog") }}
-    {{- $pages = where $pages "Params.hidden" "!=" true }}
+    {{- $pages = (where $pages "Params.hidden" "!=" true).ByDate.Reverse }}
     {{- /* Selected-work posts, plus the Geoguessr note (it stays on /blog). */ -}}
     {{- $skip := slice "/research/ebpf-jit-compiler-internals-understanding-constant-blinding/" "/research/cve-2025-32324/" "/blog/geoguessrtipsandtricks/" }}
     {{- $recent := slice }}
