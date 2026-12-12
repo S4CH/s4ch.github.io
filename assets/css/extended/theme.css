@@ -69,7 +69,7 @@
     --s-9: 96px;
 
     --frame: 920px;
-    --measure: 66ch;
+    --measure: 60ch;
     --main-width: var(--frame);
     --radius: 3px;
     --ease: 0.2s ease;
@@ -916,4 +916,238 @@ a.post-tag,
     .post-entry .entry-footer {
         padding-top: 0;
     }
+}
+
+/* ---------------------------------------------------------------------------
+   Advent calendar index (layouts/_default/advent.html)
+
+   The one dark page on the site: a seasonal index, not reading matter. It keeps
+   the site's typefaces and accent and borrows nothing from a second palette:
+   the "ice" is just --accent on a deep charcoal, so the page reads as this site
+   in winter rather than as a different site.
+--------------------------------------------------------------------------- */
+
+/* `.main > *` caps every child at the --measure line length; this one block opts out
+   so it can run full-bleed behind the header. */
+.main > .advent {
+    max-width: none;
+}
+
+.advent {
+    --adv-bg: #121417;
+    --adv-panel: #191c21;
+    --adv-text: #ece8df;
+    --adv-muted: #8f8b83;
+    --adv-hair: rgba(255, 255, 255, 0.08);
+    --adv-ice: #9bbbd8;
+    --adv-red: #c2565b;
+
+    position: relative;
+    margin: calc(-1 * var(--s-8)) calc(50% - 50vw) 0;
+    padding: var(--s-6) var(--s-4) var(--s-8);
+    width: 100vw;
+    background: var(--adv-bg);
+    color: var(--adv-text);
+    overflow: hidden;
+}
+
+.advent-sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(680px 320px at 80% -10%, rgba(155, 187, 216, 0.10), transparent 70%),
+        radial-gradient(600px 340px at 8% -6%, rgba(155, 187, 216, 0.07), transparent 70%);
+}
+
+.advent-snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.advent-flake {
+    position: absolute;
+    top: 0;
+    color: #eaeaea;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+    animation: advent-snowfall linear infinite;
+    will-change: transform;
+}
+
+@keyframes advent-snowfall {
+    from { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+    to   { transform: translateY(110vh) translateX(var(--drift, 0px)) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .advent-flake { display: none; }
+}
+
+.advent-frame {
+    position: relative;
+    z-index: 1;
+    max-width: var(--frame);
+    margin: 0 auto;
+}
+
+.advent-topbar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--adv-hair);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--adv-muted);
+}
+
+.advent-topbar a { color: var(--adv-muted); text-decoration: none; }
+.advent-topbar a:hover { color: var(--adv-ice); }
+
+.advent-hero { padding: var(--s-7) 0 var(--s-2); text-align: center; }
+
+.advent-kicker {
+    margin: 0 0 var(--s-4);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--adv-ice);
+}
+
+.advent-hero h1 {
+    font-family: var(--font-serif);
+    font-size: var(--step-5);
+    font-weight: 500;
+    line-height: 1.05;
+    color: #fff;
+    margin: 0;
+}
+
+.advent-cane {
+    height: 4px;
+    max-width: 240px;
+    margin: var(--s-5) auto 0;
+    border-radius: 4px;
+    background: repeating-linear-gradient(45deg, var(--adv-red) 0 9px, #f1efe9 9px 18px);
+}
+
+.advent-tagline { margin: var(--s-4) 0 0; color: var(--adv-muted); }
+
+.advent-progress {
+    margin: var(--s-4) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    color: var(--adv-muted);
+}
+
+.advent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s-3);
+    margin-top: var(--s-7);
+}
+
+.advent-day {
+    display: grid;
+    grid-template-areas:
+        "date flake"
+        "num  num"
+        "title title"
+        "status status";
+    grid-template-columns: 1fr auto;
+    gap: var(--s-1);
+    padding: var(--s-4);
+    min-height: 150px;
+    border: 1px solid var(--adv-hair);
+    border-radius: var(--radius);
+    background: var(--adv-panel);
+    text-decoration: none;
+    color: inherit;
+}
+
+.advent-day-date {
+    grid-area: date;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--adv-muted);
+}
+
+.advent-day-flake { grid-area: flake; color: var(--adv-muted); }
+
+.advent-day-num {
+    grid-area: num;
+    font-family: var(--font-serif);
+    font-size: var(--step-4);
+    line-height: 1;
+    margin-top: var(--s-2);
+}
+
+.advent-day-title {
+    grid-area: title;
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+.advent-day-status {
+    grid-area: status;
+    align-self: end;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--adv-muted);
+}
+
+.advent-day.is-open {
+    transition: border-color var(--ease), transform var(--ease), background var(--ease);
+}
+
+.advent-day.is-open .advent-day-flake,
+.advent-day.is-open .advent-day-status { color: var(--adv-ice); }
+
+.advent-day.is-open .advent-day-num { color: #fff; }
+
+.advent-day.is-open:hover {
+    border-color: var(--adv-ice);
+    background: #1e232a;
+    transform: translateY(-2px);
+}
+
+.advent-day.is-locked { opacity: 0.45; }
+.advent-day.is-locked .advent-day-num { color: var(--adv-muted); }
+
+.advent-note {
+    max-width: var(--measure);
+    margin: var(--s-7) auto 0;
+    color: var(--adv-muted);
+}
+
+.advent-note a { color: var(--adv-ice); }
+
+.advent-foot {
+    margin: var(--s-7) 0 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--adv-muted);
+}
+
+.advent-foot a { color: var(--adv-ice); }
+
+@media (max-width: 520px) {
+    .advent-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .advent-day { min-height: 128px; padding: var(--s-3); }
 }
