@@ -46,10 +46,14 @@ Set `draft` to false when it is ready. Dates in the future are not built.
 | `related` | Paths of related pages, shown at the end. |
 | `work` | Research only: `original` (I found it), `analysis` (somebody else found it), `note`. |
 | `facts` | Research only: name and value pairs shown as a table under the title. |
-| `correction` | Shown in a note above the article. |
+| `correction` | Shown in a note above the article. This repository is public, so keep drafts of corrections somewhere else. |
 | `cite` | Research only: adds a BibTeX entry. |
 
 `work` decides which part of the research page an entry appears in. If somebody else found the bug, use `analysis` and name them in the first paragraph.
+
+The "Agents, AI targets and isolation" list on the research page comes from `engineering` in `content/research/_index.md`.
+
+Addresses of retired CTF lab machines (private IP ranges, `.thm`, `.htb` and a few others) are printed instead of linked. The rule is in `layouts/_default/_markup/render-link.html`. Images on other sites that no longer load are listed in `data/remote_images.yaml` and shown as a short note.
 
 Code blocks get a copy button, tables scroll on small screens, headings get anchors, and social images are generated from the title at build time.
 

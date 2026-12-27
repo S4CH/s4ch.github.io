@@ -5,12 +5,12 @@
   (dict "m" "Markov model with typos" "t" "about 4.5 days" "n" 8739) -}}
 <figure class="fig fig-yield">
   <table>
-    <thead><tr><th scope="col">Method</th><th scope="col">Time</th><th scope="col">Live domains found</th></tr></thead>
+    <thead><tr><th scope="col">Method</th><th scope="col">Search ran for</th><th scope="col">Live domains found</th></tr></thead>
     <tbody>
     {{- range $rows }}
       <tr><th scope="row">{{ .m }}</th><td>{{ .t }}</td><td><span class="dot" style="--x:{{ printf "%.3f" (div (math.Log .n) (math.Log 10000)) }}"><b>{{ lang.FormatNumber 0 .n }}</b></span></td></tr>
     {{- end }}
     </tbody>
   </table>
-  <figcaption>Live phishing domains found by each method, on a logarithmic scale from 1 to 10,000. Figures from the iZOOlogic report.</figcaption>
+  <figcaption>Live phishing domains found by each method, on a logarithmic scale from 1 to 10,000. The searches ran for very different lengths of time, and the last one used a distributed lab, so the chart shows what each found and not how efficient it was. Figures from the iZOOlogic report.</figcaption>
 </figure>

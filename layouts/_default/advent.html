@@ -25,7 +25,7 @@
          "c" (default "" $page.Params.challenge_class)
          "d" (default "" $page.Params.difficulty)
          "fb" (default false $page.Params.first_blood)
-         "p" (default "" $page.Params.summary)) }}
+         "p" (default "" (index $page.Params "summary"))) }}
   {{- else }}
     {{- $days = $days | append (dict "n" $n) }}
   {{- end }}

@@ -2,7 +2,7 @@
 {{- if .Description }}{{ $d = .Description }}
 {{- else if eq .Kind "term" }}{{ $d = printf "Everything on %s filed under %s." site.Title .Title }}
 {{- else if eq .Kind "taxonomy" }}{{ $d = printf "All %s on %s." (lower .Title) site.Title }}
-{{- else if .Params.summary }}{{ $d = .Params.summary }}
+{{- else if (index .Params "summary") }}{{ $d = (index .Params "summary") }}
 {{- else if .IsPage }}{{ $d = .Summary }}
 {{- else }}{{ $d = site.Params.description }}{{ end -}}
 {{- return ($d | plainify | htmlUnescape | strings.TrimSpace | truncate 200 | htmlUnescape) -}}

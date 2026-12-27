@@ -14,7 +14,7 @@
 {{- else }}
 <section class="wrap block"><h2 class="label">{{ len . }} {{ cond (eq (len .) 1) "entry" "entries" }}</h2><ul class="entries">
   {{- range . }}{{ $k := partial "kind.html" . }}{{ $n := "" }}{{ with $k }}{{ $n = .label }}{{ end }}{{ $d := false }}{{ if gt .Date.Year 2021 }}{{ $d = .Date }}{{ end }}
-  {{ partial "entry.html" (dict "when" $d "note" $n "url" .RelPermalink "title" .Title "text" (.Params.summary | default .Description)) }}{{ end }}
+  {{ partial "entry.html" (dict "when" $d "note" $n "url" .RelPermalink "title" .Title "text" ((index .Params "summary") | default .Description)) }}{{ end }}
 </ul></section>
 {{- end }}
 {{- end }}

@@ -14,7 +14,7 @@
   <ul class="entries">
     {{- range .Pages }}
     {{- $k := partial "kind.html" . }}
-    {{ partial "entry.html" (dict "when" .Date "fmt" "2 Jan" "note" (cond (eq .Type "research") $k.label "") "url" .RelPermalink "title" .Title "text" (.Params.summary | default .Description)) }}
+    {{ partial "entry.html" (dict "when" .Date "fmt" "2 Jan" "note" (cond (eq .Type "research") $k.label "") "url" .RelPermalink "title" .Title "text" ((index .Params "summary") | default .Description)) }}
     {{- end }}
   </ul>
 </section>

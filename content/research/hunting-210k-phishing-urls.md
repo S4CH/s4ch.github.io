@@ -1,6 +1,6 @@
 ---
-title: "Predicting 8,739 phishing domains made of fruit"
-seoTitle: "Predicting 8,739 phishing domains: a campaign against 24 Indian banks"
+title: "How fruit names exposed 8,739 phishing domains"
+seoTitle: "How fruit names exposed 8,739 phishing domains aimed at 24 Indian banks"
 date: 2026-12-28T00:00:00+05:30
 lastmod: 2026-12-28T00:00:00+05:30
 workDate: 2025-10-29
@@ -12,17 +12,19 @@ weight: 2
 categories: ["research"]
 tags: ["phishing", "threat-analysis", "reverse-engineering", "osint"]
 description: "How modelling an attacker's naming habit exposed 8,739 live domains and 209,736 phishing URLs aimed at 24 Indian banks and payment brands."
-summary: "A phishing campaign named its throwaway domains after fruit. I modelled the habit, predicted the names, and found 8,739 live domains serving 24 phishing paths each."
+summary: "A phishing campaign built its domain names out of fruit. Modelling that habit turned one reported link into 8,739 live domains."
 showtoc: true
 facts:
   - name: My part
     value: "Investigation, detection method, report"
   - name: Published
     value: "[iZOOlogic, 29 Oct 2025](https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/)"
-  - name: Domains
+  - name: Candidates generated
+    value: "About 33 billion names"
+  - name: Domains found live
     value: "8,739, all on Surge.sh"
-  - name: URLs
-    value: "209,736 (24 paths per domain)"
+  - name: URLs derived
+    value: "209,736 (8,739 domains x 24 paths)"
   - name: Targets
     value: "24 Indian banks and payment brands"
   - name: Campaign
@@ -66,7 +68,7 @@ The yield per guess was terrible: one live domain for every few million tries. I
 
 The kit hid its JavaScript under five layers of obfuscation, fought back when a debugger opened, and used 11 ways of fingerprinting the visitor's device. It copied out stolen credentials over several channels, so blocking one wasn't enough.
 
-Each domain served 24 fixed paths, one per target. That gives the total: 8,739 domains with 24 paths each is 209,736 URLs. Of the 24 templates, 23 were live and one was dormant.
+Each domain served 24 fixed paths, one per target. The URL total is worked out from that, not counted one by one: 8,739 domains with 24 paths each is 209,736 URLs. Of the 24 templates, 23 were live and one was dormant.
 
 ## Who was behind it
 
