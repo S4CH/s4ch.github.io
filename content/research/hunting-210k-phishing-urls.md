@@ -11,7 +11,7 @@ role: "Investigated, published"
 weight: 2
 categories: ["research"]
 tags: ["phishing", "threat-analysis", "reverse-engineering", "osint"]
-description: "How modelling an attacker's naming habit exposed 8,739 live phishing domains, with 24 paths on each, aimed at 24 Indian banks and payment brands."
+description: "How modelling an attacker's naming habit exposed 8,739 live phishing domains aimed at 24 Indian banks and payment brands."
 summary: "A phishing campaign built its domain names out of fruit. Modelling that habit turned one reported link into 8,739 live domains."
 showtoc: true
 facts:

@@ -9,7 +9,7 @@
 {{- if not (strings.TrimSpace .Text) }}{{ $text = replaceRE `[?#].*$` "" $bare }}{{ end -}}
 {{- if $lab -}}
 {{- .Page.Store.Set "labs" true -}}
-{{- $shown := htmlUnescape .PlainText | strings.TrimSpace -}}
+{{- $shown := strings.TrimSpace (replace (htmlUnescape .PlainText) "\\" "") -}}
 {{- if or (eq $shown "") (in $shown $bare) (in (printf "%s/" $shown) $bare) -}}
 <span class="lab">{{ $text }}</span>
 {{- else -}}
