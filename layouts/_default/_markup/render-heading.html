@@ -1,0 +1,3 @@
+{{- /* Old writeups use "# " inside the body; the page title is the only h1. */ -}}
+{{- $l := cond (eq .Level 1) 2 .Level -}}
+<h{{ $l }} id="{{ .Anchor }}" aria-label="{{ .PlainText }}">{{ .Text }}<a class="anchor" href="{{ printf "#%s" .Anchor | safeURL }}" aria-label="Link to {{ .PlainText }}">#</a></h{{ $l }}>

@@ -1,0 +1,5 @@
+<header class="page-head wrap grid">
+  {{- if and .IsSection .Parent (not .Parent.IsHome) }}<p class="margin"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>{{ end }}
+  <h1>{{ .Title | markdownify }}</h1>
+  {{- with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+</header>

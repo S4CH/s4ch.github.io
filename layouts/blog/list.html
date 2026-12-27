@@ -1,0 +1,22 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- $long := where (where site.RegularPages "Type" "research") "Params.work" "in" (slice "note" "analysis") }}
+{{- $pages := union (where site.RegularPages "Type" "blog") $long }}
+{{- with site.GetPage "/series/failure-chronicles" }}
+<section class="wrap series-note grid">
+  <h2 class="margin">Series</h2>
+  <p><a href="{{ .RelPermalink }}">{{ .Title }}</a> collects {{ len .Pages }} postmortems from systems I helped build. Older <a href="/writeups/">CTF writeups</a> are kept separately.</p>
+</section>
+{{- end }}
+{{- range $pages.GroupByDate "2006" }}
+<section class="wrap block" aria-labelledby="y{{ .Key }}">
+  <h2 class="label" id="y{{ .Key }}">{{ .Key }}</h2>
+  <ul class="entries">
+    {{- range .Pages }}
+    {{- $k := partial "kind.html" . }}
+    {{ partial "entry.html" (dict "when" .Date "fmt" "2 Jan" "note" (cond (eq .Type "research") $k.label "") "url" .RelPermalink "title" .Title "text" (.Params.summary | default .Description)) }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}

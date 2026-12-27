@@ -1,0 +1,8 @@
+{{- /* One row in an index: margin note, title, summary. */ -}}
+<li class="entry grid">
+  <p class="margin">{{ with .when }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format ($.fmt | default "2 Jan 2006") }}</time>{{ end }}{{ with .note }}<span>{{ . }}</span>{{ end }}</p>
+  <div class="entry-body">
+    <h3><a href="{{ .url }}">{{ .title | markdownify }}</a></h3>
+    {{- if and .text (ne .text .title) }}<p>{{ .text | markdownify }}</p>{{ end }}
+  </div>
+</li>

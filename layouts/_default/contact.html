@@ -1,0 +1,18 @@
+{{- define "main" }}
+<header class="page-head wrap grid">
+  <h1>{{ .Title }}</h1>
+  <p class="email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+</header>
+<div class="wrap grid"><div class="prose prose-plain">{{ .Content }}</div></div>
+<section class="wrap block" aria-labelledby="elsewhere">
+  <h2 class="label" id="elsewhere">Elsewhere</h2>
+  <div class="grid"><dl class="profiles">{{ range site.Params.profiles }}<div><dt>{{ .name }}</dt><dd><a href="{{ .url }}" rel="me">{{ .handle }}</a></dd></div>{{ end }}</dl></div>
+</section>
+<section class="wrap block" aria-labelledby="pgp">
+  <h2 class="label" id="pgp">PGP</h2>
+  <div class="grid"><div class="pgp">
+    <p class="fingerprint">9981 E5A4 6764 4468 DCF7 <wbr>E569 825B 551F 12B3 CB4D</p>
+    <p>Get the <a href="https://keys.openpgp.org/pks/lookup?op=get&amp;options=mr&amp;search=0x9981E5A467644468DCF7E569825B551F12B3CB4D">public key</a>, or check my linked accounts on <a href="https://keyoxide.org/9981E5A467644468DCF7E569825B551F12B3CB4D">Keyoxide</a>.</p>
+  </div></div>
+</section>
+{{- end }}

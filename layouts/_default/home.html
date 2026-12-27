@@ -1,54 +1,50 @@
 {{- define "main" }}
-
-<section class="home">
-    <header class="home-intro">
-        {{- with .Site.Params.homeInfoParams.Title }}
-        <p class="home-prompt">{{ . }}</p>
-        {{- end }}
-        <h1 class="home-name">Sachin Kumar</h1>
-        {{- with .Site.Params.homeInfoParams.Content }}
-        <div class="home-bio">{{ . | markdownify }}</div>
-        {{- end }}
-    </header>
-
-    <section class="home-block" aria-labelledby="selected-work">
-        <h2 class="home-label" id="selected-work">Selected work</h2>
-        {{- partial "selected_work_home.html" . -}}
-    </section>
-
-    {{- $pages := where site.RegularPages "Type" "in" (slice "research" "blog") }}
-    {{- $pages = (where $pages "Params.hidden" "!=" true).ByDate.Reverse }}
-    {{- /* Selected-work posts, plus the Geoguessr note (it stays on /blog). */ -}}
-    {{- $skip := slice "/research/ebpf-jit-compiler-internals-understanding-constant-blinding/" "/research/cve-2025-32324/" "/blog/geoguessrtipsandtricks/" }}
-    {{- $recent := slice }}
-    {{- range $pages }}
-        {{- if not (in $skip .RelPermalink) }}
-            {{- $recent = $recent | append . }}
-        {{- end }}
-    {{- end }}
-    {{- $recent = $recent | first 6 }}
-
-    {{- if gt (len $recent) 0 }}
-    <section class="home-block" aria-labelledby="recent-writing">
-        <h2 class="home-label" id="recent-writing">Recent writing</h2>
-        <ul class="home-index home-recent">
-            {{- range $recent }}
-            <li>
-                <time class="home-tag" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                <a class="home-title" href="{{ .Permalink }}">{{ .Title }}</a>
-            </li>
-            {{- end }}
-        </ul>
-        <p class="home-more"><a href="{{ "/research/" | relURL }}">all research</a> &middot; <a href="{{ "/blog/" | relURL }}">blog</a> &middot; <a href="{{ "/writeups/" | relURL }}">CTF writeups</a></p>
-    </section>
-    {{- end }}
-
-    <p class="home-social">
-        {{- range $i, $s := .Site.Params.social }}
-        {{- if $i }} <span aria-hidden="true">/</span> {{ end -}}
-        <a href="{{ $s.url }}" {{- if hasPrefix $s.url "http" }} target="_blank" rel="noopener noreferrer me" {{- end }}>{{ $s.name }}</a>
-        {{- end }}
-    </p>
+{{- $paras := split (.RawContent | strings.TrimSpace) "\n\n" }}
+<section class="hero wrap">
+  <div class="grid">
+    <p class="margin">Security researcher<br>Founding Platform Engineer, Kryptsec<br>Online as CyFun</p>
+    <div class="hero-main">
+      <h1>{{ site.Params.author }}</h1>
+      <p class="statement">{{ index $paras 0 | .RenderString }}</p>
+    </div>
+    <div class="hero-bio">{{ delimit (after 1 $paras) "\n\n" | .RenderString (dict "display" "block") }}</div>
+  </div>
 </section>
 
-{{- end }}{{/* end main */}}
+<section class="wrap block" aria-labelledby="selected">
+  <h2 class="label" id="selected">Selected work</h2>
+  {{- range $i, $w := hugo.Data.selected }}
+  <article class="work grid{{ if eq $i 0 }} work-lead{{ end }}">
+    <p class="margin"><span>{{ .when }}</span><span>{{ .role }}</span></p>
+    <h3><a href="{{ .url }}">{{ .title | markdownify }}</a></h3>
+    <div class="work-text">
+      <p>{{ .text | markdownify }}</p>
+      <ul class="links">{{ range .links }}<li><a href="{{ index . 1 }}">{{ index . 0 | markdownify }}</a></li>{{ end }}</ul>
+    </div>
+    {{- with .figure }}{{ partial (printf "figure-%s.html" .) $ }}{{ end }}
+  </article>
+  {{- end }}
+</section>
+
+<section class="wrap block" aria-labelledby="writing">
+  <h2 class="label" id="writing">Recent writing</h2>
+  <ul class="entries">
+    {{- $posts := where (where site.RegularPages "Type" "blog") "Date" "gt" (time.AsTime "2023-01-01") }}
+    {{- range first 6 $posts.ByDate.Reverse }}
+    {{ partial "entry.html" (dict "when" .Date "url" .RelPermalink "title" .Title "text" .Description) }}
+    {{- end }}
+  </ul>
+  <p class="more grid"><a href="/blog/">All writing</a></p>
+</section>
+
+<section class="wrap block" aria-labelledby="currently">
+  <h2 class="label" id="currently">Currently</h2>
+  <div class="grid">
+    <dl class="currently">
+      {{- range hugo.Data.currently }}
+      <div><dt>{{ .title | markdownify }}</dt><dd>{{ .text | $.RenderString }}</dd></div>
+      {{- end }}
+    </dl>
+  </div>
+</section>
+{{- end }}

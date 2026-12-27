@@ -1,0 +1,31 @@
+{{- $home := site.Home.Permalink -}}
+{{- $me := printf "%s#sachin" $home -}}
+{{- $urls := slice }}{{ range site.Params.profiles }}{{ $urls = $urls | append .url }}{{ end -}}
+{{- $person := dict "@type" "Person" "@id" $me "name" site.Params.author "alternateName" "CyFun" "url" $home "jobTitle" site.Params.jobTitle "worksFor" (dict "@type" "Organization" "name" site.Params.employer.name "url" site.Params.employer.url) "sameAs" $urls -}}
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append $person (dict "@type" "WebSite" "@id" (printf "%s#site" $home) "url" $home "name" site.Title "description" site.Params.description "publisher" (dict "@id" $me)) -}}
+{{- else if eq .Path "/about" -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "mainEntity" $person) -}}
+{{- else if eq .Path "/speaking" -}}
+  {{- $graph = $graph | append $person -}}
+  {{- range .Params.talks -}}
+    {{- $graph = $graph | append (dict "@type" "Event" "name" .title "startDate" (time.Format "2006-01-02" .date) "eventAttendanceMode" "https://schema.org/OnlineEventAttendanceMode" "location" (dict "@type" "VirtualLocation" "url" .session) "superEvent" (dict "@type" "Event" "name" .event "url" .eventURL) "performer" (dict "@id" $me) "url" .session "workFeatured" (dict "@type" "PresentationDigitalDocument" "name" .title "url" .slides "author" (dict "@id" $me))) -}}
+  {{- end -}}
+{{- else if and .IsPage (in (slice "blog" "research" "writeups" "ctf" "docs") .Type) -}}
+  {{- $type := cond (eq .Type "blog") "BlogPosting" (cond (eq .Type "research") "TechArticle" "Article") -}}
+  {{- $a := dict "@type" $type "headline" (.Title | plainify) "description" (partial "description.html" .) "url" .Permalink "mainEntityOfPage" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "inLanguage" "en" "wordCount" .WordCount "image" (partial "og-image.html" .).Permalink "author" $person "publisher" (dict "@id" $me) -}}
+  {{- with .Params.tags }}{{ $a = merge $a (dict "keywords" .) }}{{ end -}}
+  {{- $graph = $graph | append $a -}}
+{{- else if not .IsPage -}}
+  {{- $graph = $graph | append (dict "@type" "CollectionPage" "name" .Title "url" .Permalink "description" (partial "description.html" .) "author" $person) -}}
+{{- end -}}
+{{- if and (not .IsHome) (ne .Kind "404") -}}
+  {{- $items := slice }}{{ $i := 1 -}}
+  {{- range .Ancestors.Reverse }}{{ $items = $items | append (dict "@type" "ListItem" "position" $i "name" (cond .IsHome site.Title .Title) "item" .Permalink) }}{{ $i = add $i 1 }}{{ end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $i "name" (.Title | plainify) "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

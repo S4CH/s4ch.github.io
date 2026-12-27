@@ -1,0 +1,27 @@
+{{- /* Social card: the page title set on a base image that carries the site's rule.
+       Early CTF writeups and taxonomies share one card to keep builds quick. */ -}}
+{{- $own := and (not .IsHome) (or (in (slice "blog" "research" "speaking") .Type) (in (slice "/about" "/contact" "/speaking") .Path)) -}}
+{{- $base := resources.Get "og/base.png" -}}
+{{- $serif := resources.Get "og/serif.ttf" -}}
+{{- $mono := resources.Get "og/mono.ttf" -}}
+{{- $text := cond $own (.Title | plainify | htmlUnescape) "Sachin Kumar" -}}
+{{- $kicker := "Security research" -}}
+{{- if $own -}}
+  {{- $kicker = "Sachin Kumar" -}}
+  {{- if .IsPage }}{{ with partial "kind.html" . }}{{ $kicker = printf "Sachin Kumar / %s" .label }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $size := cond (gt (len $text) 60) 56 70 -}}
+{{- $max := cond (gt (len $text) 60) 30 26 -}}
+{{- $lines := slice -}}{{- $cur := "" -}}
+{{- range split $text " " -}}
+  {{- $try := cond (eq $cur "") . (printf "%s %s" $cur .) -}}
+  {{- if and (gt (len $try) $max) (ne $cur "") -}}{{ $lines = $lines | append $cur }}{{ $cur = . }}{{- else -}}{{ $cur = $try }}{{- end -}}
+{{- end -}}
+{{- $lines = $lines | append $cur -}}
+{{- $f := slice (images.Text $kicker (dict "font" $mono "size" 25 "color" "#a5a39b" "x" 330 "y" 172)) -}}
+{{- $y := 226 -}}
+{{- range $lines -}}
+  {{- $f = $f | append (images.Text . (dict "font" $serif "size" $size "color" "#efece4" "x" 326 "y" $y)) -}}
+  {{- $y = add $y (int (mul $size 1.18)) -}}
+{{- end -}}
+{{- return ($base | images.Filter $f) -}}

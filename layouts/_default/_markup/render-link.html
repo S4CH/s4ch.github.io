@@ -1,0 +1,9 @@
+{{- /* Resolve links to other Markdown files; leave everything else exactly as written. */ -}}
+{{- $href := .Destination -}}
+{{- $u := try (urls.Parse .Destination) -}}
+{{- if not $u.Err }}{{ with $u.Value }}{{ if and (not .IsAbs) .Path (not .Host) -}}
+  {{- $q := cond (ne .RawQuery "") (print "?" .RawQuery) "" }}{{ $f := cond (ne .Fragment "") (print "#" .Fragment) "" -}}
+  {{- with $.PageInner.GetPage .Path }}{{ $href = print .RelPermalink $q $f }}{{ end -}}
+{{- end }}{{ end }}{{ end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

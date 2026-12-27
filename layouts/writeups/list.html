@@ -1,0 +1,17 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- if .Sections }}
+{{- range sort .Sections "Title" }}
+{{- $n := len .RegularPagesRecursive }}
+<section class="wrap block" aria-labelledby="{{ .File.ContentBaseName }}">
+  <h2 class="label" id="{{ .File.ContentBaseName }}"><a href="{{ .RelPermalink }}">{{ replace .Title " Writeups" "" }}</a> <span>{{ $n }}</span></h2>
+  <div class="grid">{{ partial "compact.html" .RegularPagesRecursive.ByTitle }}</div>
+</section>
+{{- end }}
+{{- end }}
+{{- with .RegularPages }}
+<section class="wrap block"><h2 class="label">{{ len . }} writeups</h2>
+  <div class="grid">{{ partial "compact.html" .ByTitle }}</div>
+</section>
+{{- end }}
+{{- end }}
