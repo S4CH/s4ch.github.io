@@ -6,15 +6,15 @@ url: /speaking/
 sitemap:
   priority: 0.8
 bio: >-
-  Sachin Kumar, known as CyFun, is a security researcher and the founding platform engineer at Kryptsec. In 2026 Sachin found and fixed CVE-2026-23417, a gap in the Linux kernel's BPF constant blinding, and covered it in an on-demand Black Hat USA Briefing. Earlier work at iZOOlogic includes predicting 8,739 domains of a phishing campaign against Indian banks.
+  Sachin Kumar, known as CyFun, is a security researcher and the founding platform engineer at Kryptsec. In 2026 Sachin found and fixed CVE-2026-23417, a gap in the Linux kernel's BPF constant blinding, and covered it in an on-demand Black Hat USA Briefing. Earlier, at iZOOlogic, Sachin predicted and found 8,739 live phishing domains aimed at 24 Indian banks and payment brands.
 talks:
   - title: "When BPF Blinding Goes Dark: Smuggling Raw Gadgets into the Linux Kernel"
     event: Black Hat USA 2026
     eventURL: https://blackhat.com/us-26/
     location: Online, on demand
-    date: 2026-08-06
+    date: 2026-08-14
     dateNote: 14 August 2026, on demand. Listed in the programme for 6 August.
-    format: Briefing, 30 minutes, on demand only
+    format: Briefing, 30 minutes
     tracks: Platform Security; Exploit Development & Vulnerability Discovery
     session: https://blackhat.com/us-26/briefings/schedule/index.html#when-bpf-blinding-goes-dark-smuggling-raw-gadgets-into-the-linux-kernel-52484
     slides: https://i.blackhat.com/BH-USA-26/Presentations/BPF-Blinding-BlackHat-USA-2026.pdf
@@ -26,4 +26,4 @@ talks:
       The Briefing follows a BPF program through verification, rewriting, blinding and native code generation. It shows how the unmasked store is reached, and why the obvious one-line fix is wrong.
 ---
 
-I speak about kernel security and isolation. My most recent talk was an on-demand Black Hat USA 2026 Briefing on a gap in BPF hardening.
+I speak about kernel security and isolation. In 2026 I gave a Black Hat USA Briefing, released on demand, on a gap in BPF hardening.

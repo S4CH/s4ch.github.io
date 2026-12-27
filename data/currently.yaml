@@ -6,6 +6,5 @@
     I'm interested in how it can tell when one of those has been tampered with.
 - title: Isolation for vulnerable labs
   text: >-
-    At Kryptsec I work on the platform that runs deliberately vulnerable machines
-    on demand. In one version,
-    [a player's terminal could delete its own firewall](/blog/terminal-could-delete-its-own-firewall/).
+    Players at Kryptsec get a browser terminal next to the target. In the first version,
+    [that terminal could delete its own firewall](/blog/terminal-could-delete-its-own-firewall/).

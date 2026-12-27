@@ -12,5 +12,5 @@
     </div>
     <div class="insn-bits"><span>0</span><span>8</span><span>16</span><span>32</span><span>bit 64</span></div>
   </div>
-  <figcaption>What the JIT receives for two ways of storing a 32-bit constant. The blinding pass splits the first into three instructions, so the constant never appears. It had no case for the second.</figcaption>
+  <figcaption>What the JIT receives for two stores of a 32-bit constant. The blinding pass splits the first into three instructions and hides the constant. It had no case for the second.</figcaption>
 </figure>

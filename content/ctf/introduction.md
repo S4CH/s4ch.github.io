@@ -1,5 +1,6 @@
 +++
 title = 'About'
+seoTitle = 'About Capture The Flag'
 lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'

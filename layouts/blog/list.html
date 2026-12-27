@@ -5,7 +5,7 @@
 {{- with site.GetPage "/series/failure-chronicles" }}
 <section class="wrap series-note grid">
   <h2 class="margin">Series</h2>
-  <p><a href="{{ .RelPermalink }}">{{ .Title }}</a> collects {{ len .Pages }} postmortems from systems I helped build. Older <a href="/writeups/">CTF writeups</a> are kept separately.</p>
+  <p><a href="{{ .RelPermalink }}">{{ .Title }}</a> collects {{ len .Pages }} postmortems from systems I helped build. <a href="/writeups/">CTF writeups</a> are kept separately.</p>
 </section>
 {{- end }}
 {{- range $pages.GroupByDate "2006" }}

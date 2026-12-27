@@ -1,6 +1,6 @@
 {{- define "main" }}
 {{ partial "page-head.html" . }}
 <section class="wrap block"><h2 class="label">{{ len .Data.Terms }} {{ .Data.Plural }}</h2>
-  <div class="grid"><ul class="compact">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>{{ end }}</ul></div>
+  <div class="grid"><ul class="compact">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}&nbsp;<span>{{ .Count }}</span></a></li>{{ end }}</ul></div>
 </section>
 {{- end }}

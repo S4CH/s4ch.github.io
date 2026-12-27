@@ -28,7 +28,7 @@ facts:
   - name: Campaign
     value: "1 to 17 Oct 2025"
   - name: Outcome
-    value: "Taken down from 17 Oct 2025, within 48 hours"
+    value: "Phishing pages removed within 48 hours of 17 Oct 2025"
 cite:
   key: kumar2025phishing
   type: misc

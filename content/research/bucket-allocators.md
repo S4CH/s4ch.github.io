@@ -2,7 +2,7 @@
 title: "Novel approach to tackle UAF Bugs in the Linux Kernel"
 date: 2024-09-15T06:30:05Z
 draft: false
-lastmod: 2026-10-26T08:38:11+05:30
+lastmod: 2024-09-16T12:55:38+05:30
 work: note
 weight: 3
 categories: ["research"]
