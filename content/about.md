@@ -19,9 +19,9 @@ My early work was HackTheBox machines and TryHackMe rooms, and [the writeups](/w
 
 ## Problems that interest me
 
-The kernel bug was a security check that skipped an instruction it didn't know. The cleanup job that [deleted 28 production labs](/blog/dev-cleanup-job-deleted-production-labs/) had permission to delete production's labs but only knew about dev's.
+The kernel bug was a hardening pass that skipped an instruction it didn't know. The cleanup job that [deleted 28 production labs](/blog/dev-cleanup-job-deleted-production-labs/) had permission to delete production's labs but only knew about dev's.
 
-AI agents raise the same question. An agent that remembers things, uses tools and acts on its own has to decide what to trust, and the text it reads can come from anyone. I'm interested in how to limit what a fooled agent can do, and in how it might notice.
+AI agents have a similar problem. An agent that remembers things, uses tools and acts on its own has to decide what to trust, and the text it reads can come from anyone. I'm interested in how to limit what a fooled agent can do, and in how it might notice.
 
 ## Background
 

@@ -6,7 +6,7 @@ url: /speaking/
 sitemap:
   priority: 0.8
 bio: >-
-  Sachin Kumar, known as CyFun, is a security researcher and the founding platform engineer at Kryptsec. Sachin found and patched CVE-2026-23417, a gap in the Linux kernel's BPF constant blinding, and presented the research in an on-demand Black Hat USA 2026 Briefing. Sachin also builds Hematron, a harness for running coding agents unattended. Earlier work at iZOOlogic uncovered 8,739 phishing domains aimed at 24 Indian banks and payment brands.
+  Sachin Kumar, known as CyFun, is a security researcher and the founding platform engineer at Kryptsec. Sachin found and patched CVE-2026-23417, a gap in the Linux kernel's BPF constant blinding, the subject of an on-demand Briefing at Black Hat USA 2026. Sachin also builds Hematron, a harness for running coding agents unattended. Earlier work at iZOOlogic uncovered 8,739 phishing domains aimed at 24 Indian banks and payment brands.
 talks:
   - title: "When BPF Blinding Goes Dark: Smuggling Raw Gadgets into the Linux Kernel"
     event: Black Hat USA 2026
@@ -22,7 +22,7 @@ talks:
     abstract: |
       `bpf_jit_harden=2` is supposed to be the kernel's strongest setting against JIT spraying: the constants a program's author controls are masked with a random key before the compiler sees them. When BPF arenas (memory a BPF program can share with user space) arrived in Linux 6.9, the verifier began rewriting some stores into a new form. The masking pass had no case for it, so those constants landed unmasked in executable kernel memory.
 
-      Black Hat's review board vets every Briefing before it's accepted. This one follows a BPF program through verification, rewriting, blinding and native code generation. It shows how the unmasked store is reached, and why the obvious one-line fix is wrong.
+      The Briefing follows a BPF program through verification, rewriting, blinding and native code generation. It shows how the unmasked store is reached, and why the obvious one-line fix is wrong.
 ---
 
 I speak about kernel security. I'm glad to talk about isolation and agent security too.

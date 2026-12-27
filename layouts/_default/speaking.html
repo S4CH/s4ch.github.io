@@ -21,7 +21,7 @@
   <h2 class="label" id="invite">Invitations</h2>
   <div class="grid"><div class="prose prose-plain">
     <p>For conference, meetup or podcast invitations, write to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> with the date, the audience and the length you have in mind.</p>
-    {{ with .Params.bio }}<p>A short bio you can use:</p><blockquote><p>{{ . }}</p></blockquote>{{ end }}
+    {{ with .Params.bio }}<p>A short bio you can use:</p><blockquote><p>{{ . | markdownify }}</p></blockquote>{{ end }}
   </div></div>
 </section>
 {{- end }}

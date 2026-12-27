@@ -4,12 +4,17 @@
        - links that only say "here" get the destination's host for screen readers */ -}}
 {{- $href := .Destination -}}
 {{- $bare := replaceRE `^(view-source:)?(https?://)?` "" $href -}}
-{{- $lab := and (eq .Page.Type "writeups") (findRE `^(10\.\d+\.\d+\.\d+|127\.0\.0\.1|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|localhost|[\w.-]+\.(thm|htb|local)|[\w.-]*ironcorp\.me|www\.mamachine\.org)([:/?#]|$)` $bare) -}}
+{{- $lab := and (eq .Page.Type "writeups") (findRE `^(10\.\d+\.\d+\.\d+|127\.0\.0\.1|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|localhost|[\w.-]+\.(thm|htb|local|pwn)|[\w.-]*ironcorp\.me)([:/?#]|$)` $bare) -}}
 {{- $text := .Text -}}
 {{- if not (strings.TrimSpace .Text) }}{{ $text = replaceRE `[?#].*$` "" $bare }}{{ end -}}
 {{- if $lab -}}
 {{- .Page.Store.Set "labs" true -}}
+{{- $shown := htmlUnescape .PlainText | strings.TrimSpace -}}
+{{- if or (eq $shown "") (in $shown $bare) (in (printf "%s/" $shown) $bare) -}}
 <span class="lab">{{ $text }}</span>
+{{- else -}}
+{{ $text }} (<span class="lab">{{ $href }}</span>)
+{{- end -}}
 {{- else -}}
 {{- $u := try (urls.Parse .Destination) -}}
 {{- if not $u.Err }}{{ with $u.Value }}{{ if and (not .IsAbs) .Path (not .Host) -}}

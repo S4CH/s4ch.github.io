@@ -20,7 +20,7 @@
 {{- with .Params.engineering }}
 <section class="wrap block" aria-labelledby="agents">
   <h2 class="label" id="agents">Agents, AI targets and isolation</h2>
-  <p class="block-note">Engineering notes on systems I build. They describe what I did and saw, and haven't been peer-reviewed.</p>
+  <p class="block-note">Engineering notes on systems I build. They describe what I did and saw, and haven’t been peer-reviewed.</p>
   <ul class="entries">
     {{- range . }}{{ with site.GetPage . }}
     {{ partial "entry.html" (dict "when" .Date "fmt" "Jan 2006" "note" "Engineering" "url" .RelPermalink "title" .Title "text" .Description) }}

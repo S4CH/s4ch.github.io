@@ -2,7 +2,7 @@
 {{- $paras := split (.RawContent | strings.TrimSpace) "\n\n" }}
 <section class="hero wrap">
   <div class="grid">
-    <p class="margin">Security researcher<br>Online as CyFun</p>
+    <p class="margin">Founding Platform Engineer, Kryptsec<br>Online as CyFun</p>
     <div class="hero-main">
       <h1>{{ site.Params.author }}</h1>
       <p class="statement">{{ index $paras 0 | .RenderString }}</p>

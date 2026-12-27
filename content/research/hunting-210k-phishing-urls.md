@@ -11,7 +11,7 @@ role: "Investigated, published"
 weight: 2
 categories: ["research"]
 tags: ["phishing", "threat-analysis", "reverse-engineering", "osint"]
-description: "How modelling an attacker's naming habit exposed 8,739 live domains and 209,736 phishing URLs aimed at 24 Indian banks and payment brands."
+description: "How modelling an attacker's naming habit exposed 8,739 live phishing domains, with 24 paths on each, aimed at 24 Indian banks and payment brands."
 summary: "A phishing campaign built its domain names out of fruit. Modelling that habit turned one reported link into 8,739 live domains."
 showtoc: true
 facts:
@@ -23,7 +23,7 @@ facts:
     value: "About 33 billion names"
   - name: Domains found live
     value: "8,739, all on Surge.sh"
-  - name: URLs derived
+  - name: Phishing URLs
     value: "209,736 (8,739 domains x 24 paths)"
   - name: Targets
     value: "24 Indian banks and payment brands"
@@ -68,7 +68,7 @@ The yield per guess was terrible: one live domain for every few million tries. I
 
 The kit hid its JavaScript under five layers of obfuscation, fought back when a debugger opened, and used 11 ways of fingerprinting the visitor's device. It copied out stolen credentials over several channels, so blocking one wasn't enough.
 
-Each domain served 24 fixed paths, one per target. The URL total is worked out from that, not counted one by one: 8,739 domains with 24 paths each is 209,736 URLs. Of the 24 templates, 23 were live and one was dormant.
+Each domain served 24 fixed paths, one per target. The URL total is 8,739 domains x 24 paths, which is 209,736. Of the 24 templates, 23 were live and one was dormant.
 
 ## Who was behind it
 
@@ -76,7 +76,7 @@ The report attributes the campaign to China-based operators. The evidence is in 
 
 ## What happened next
 
-iZOOlogic reported the full set to Surge.sh and Cloudflare and notified the 24 institutions. The takedown began on 17 October 2025. Cloudflare suspended the phishing pages within 24 hours, and Surge.sh removed all 8,739 subdomains within 48. The indicators went out through iZOOlogic's threat intelligence feed.
+iZOOlogic reported all 8,739 domains to Surge.sh and Cloudflare and notified the 24 institutions. The takedown began on 17 October 2025. Cloudflare suspended the phishing pages within 24 hours, and Surge.sh removed all 8,739 subdomains within 48. The indicators went out through iZOOlogic's threat intelligence feed.
 
 I did the reverse engineering, designed the prediction method, ran the search and wrote the report. The takedown was a company effort, carried out with the hosting providers.
 

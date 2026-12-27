@@ -1,6 +1,7 @@
 +++
 title = 'Linux Local Enumeration'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'Linux Local Enumeration TryHackMe writeup'
 summary = 'Linux Local Enumeration TryHackMe room writeup'

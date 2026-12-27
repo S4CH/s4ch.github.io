@@ -6,13 +6,13 @@
   figure: insn
   text: >-
     Linux masks the constants in BPF programs so an attacker can't plant chosen bytes
-    in kernel code. From Linux 6.9 on, one kind of store skipped the mask, even with
+    in kernel code. From Linux 6.9 until the fix, one kind of store skipped the mask, even with
     hardening at maximum. The fix is 21 lines. The obvious shorter one compiles, and is wrong.
   links:
     - [Read the research, /research/cve-2026-23417/]
     - [CVE-2026-23417, "https://nvd.nist.gov/vuln/detail/CVE-2026-23417"]
     - [Kernel patch, "https://git.kernel.org/stable/c/2321a9596d2260310267622e0ad8fbfa6f95378f"]
-    - [Briefing and slides, /speaking/]
+    - [Black Hat Briefing and slides, /speaking/]
 - title: Treating a coding agent like a stranger
   url: /blog/never-let-git-read-agent-dot-git/
   role: Personal project
@@ -27,13 +27,13 @@
     - [Never let git read a .git your agent wrote, /blog/never-let-git-read-agent-dot-git/]
 - title: Checking that an AI target can still be broken
   url: /blog/safer-model-made-ctf-box-unsolvable/
-  role: Built at Kryptsec
+  role: Platform work at Kryptsec
   when: "2026"
   text: >-
     Some of our labs ask you to attack an AI system. In one, the assistant is meant to be
     talked into leaking a secret. One model leaked it in three tries out of three; a safer
-    one, in none. That is a small sample, but it was enough to change how we test: a lab
-    that runs and a lab that can be solved are now separate questions.
+    one, in none. That is a small sample, but it was enough to act on: each lab now names
+    the model it needs. I'd test whether a lab runs and whether it can be solved as two separate things.
   links:
     - [A safer model made our CTF box unsolvable, /blog/safer-model-made-ctf-box-unsolvable/]
 - title: How fruit names exposed 8,739 phishing domains
@@ -44,8 +44,8 @@
   text: >-
     A campaign against 24 Indian banks and payment brands named its throwaway domains by
     gluing fruit together. I modelled the habit and generated about 33 billion candidate
-    names. Of those, 8,739 were live. Each served 24 phishing paths, or 209,736 URLs in all,
-    and the campaign was taken down.
+    names. Of those, 8,739 were live. With 24 paths on each, that works out at 209,736 URLs.
+    The campaign was taken down.
   links:
     - [Read the summary, /research/hunting-210k-phishing-urls/]
     - [Full report at iZOOlogic, "https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/"]

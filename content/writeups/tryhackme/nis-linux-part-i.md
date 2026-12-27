@@ -1,6 +1,7 @@
 +++
 title = 'NIS - Linux Part I'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'NIS - Linux Part I TryHackMe writeup'
 summary = 'NIS - Linux Part I TryHackMe room writeup'

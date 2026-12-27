@@ -32,7 +32,7 @@
       {{- with $toc }}<details class="toc-inline"><summary>Contents</summary><nav aria-label="Contents">{{ . }}</nav></details>{{ end }}
       {{- with .Params.correction }}<aside class="note" aria-label="Correction"><p class="note-label">Correction</p><p>{{ . | $.RenderString }}</p></aside>{{ end }}
       {{- $content := replaceRE `<input checked="" disabled="" type="checkbox">` `<span aria-hidden="true">✓</span><span class="sr-only">Done:</span>` .Content | safeHTML }}
-      {{- if .Store.Get "labs" }}<p class="lab-note">The numeric, .thm and .htb addresses in this writeup were lab machines. They are offline, so they aren't linked.</p>{{ end }}
+      {{- if .Store.Get "labs" }}<p class="lab-note">The lab machines in this writeup are offline, so their addresses aren’t linked.</p>{{ end }}
       {{ $content }}
       {{- if and (eq .Type "writeups") .Parent }}<p class="up">Back to <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> or <a href="/writeups/">all CTF writeups</a>.</p>{{ end }}
       {{ partial "cite.html" . }}
