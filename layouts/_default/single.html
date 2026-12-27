@@ -10,7 +10,7 @@
       {{- if ne .Type "blog" }}{{ with $kind }}<span>{{ if eq $.Type "writeups" }}<a href="/writeups/">{{ .label }}</a>{{ else }}{{ .label }}{{ end }}</span>{{ end }}{{ end }}
       {{- if not .Date.IsZero }}{{ if in (slice "blog" "research") .Type }}
       <span>{{ if .Params.workDate }}Page published {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></span>
-      {{- if and .Params.lastmod (gt .Lastmod (.Date.AddDate 0 0 7)) }}<span>Revised <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></span>{{ end }}
+      {{- if and (index .Params "lastmod") (gt .Lastmod (.Date.AddDate 0 0 7)) }}<span>Revised <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></span>{{ end }}
       {{- else if gt .Date.Year 2021 }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}{{ end }}
       <span>{{ .ReadingTime }} min read</span>
       {{- with .Params.platform }}<span>{{ if eq $.Type "writeups" }}<a href="{{ $.Parent.RelPermalink }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ with $.Params.difficulty }}, {{ . }}{{ end }}</span>{{ end }}
@@ -18,7 +18,7 @@
     </div>
     <h1{{ if gt (len .Title) 60 }} class="long"{{ end }}>{{ .Title | markdownify }}</h1>
     {{- if in (slice "blog" "research") .Type }}
-    {{- $s := .Description | default .Params.summary }}{{ if ne $s .Title }}{{ with $s }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}{{ end }}
+    {{- $s := .Description | default (index .Params "summary") }}{{ if ne $s .Title }}{{ with $s }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}{{ end }}
     {{- end }}
   </header>
   <div class="article-body wrap grid">
@@ -31,7 +31,9 @@
     <div class="prose">
       {{- with $toc }}<details class="toc-inline"><summary>Contents</summary><nav aria-label="Contents">{{ . }}</nav></details>{{ end }}
       {{- with .Params.correction }}<aside class="note" aria-label="Correction"><p class="note-label">Correction</p><p>{{ . | $.RenderString }}</p></aside>{{ end }}
-      {{ .Content }}
+      {{- $content := replaceRE `<input checked="" disabled="" type="checkbox">` `<span aria-hidden="true">✓</span><span class="sr-only">Done:</span>` .Content | safeHTML }}
+      {{- if .Store.Get "labs" }}<p class="lab-note">The numeric, .thm and .htb addresses in this writeup were lab machines. They are offline, so they aren't linked.</p>{{ end }}
+      {{ $content }}
       {{- if and (eq .Type "writeups") .Parent }}<p class="up">Back to <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> or <a href="/writeups/">all CTF writeups</a>.</p>{{ end }}
       {{ partial "cite.html" . }}
       {{- with .Params.related }}

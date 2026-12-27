@@ -1,0 +1,36 @@
+# Images hosted on other sites that no longer load, last checked 2026-12-28.
+# The posts are left as written. render-image.html reads this list.
+
+# Shown as a short text note instead of a broken image.
+gone:
+  - "https://img.wonderhowto.com/img/original/26/89/63558470394098/0/635584703940982689.jpg"
+  - "https://zdnet4.cbsistatic.com/hub/i/r/2020/09/11/91ce3485-5a9b-4fd7-9bdb-908084954c58/resize/1200xauto/fe9d0bc8d73a637a58da4d40978ede5d/zerologon-attack.png"
+  - "https://logique.s3-ap-southeast-1.amazonaws.com/2020/02/creeper-2.jpg"
+  - "https://camo.githubusercontent.com/7bbb832ba8a724e6ba26a0e433f9933e85930539/68747470733a2f2f61736369696e656d612e6f72672f612f3235303533322e706e67"
+  - "https://proxy.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.wired.com%2Fwp-content%2Fuploads%2F2015%2F04%2FAdventureTime.jpg&f=1&nofb=1"
+  - "https://raw.githubusercontent.com/GhostlyPy/javascriptbasics/master/funny-if.png"
+  - "https://raw.githubusercontent.com/GhostlyPy/javascriptbasics/master/for_loop.png"
+  - "https://raw.githubusercontent.com/GhostlyPy/javascriptbasics/master/DOM_POP.png"
+  - "https://raw.githubusercontent.com/GhostlyPy/javascriptbasics/master/reflected-cross-site-scripting-xss-attacks.png"
+  - "https://www.percona.com/blog/wp-content/uploads/2020/04/image2-2.png"
+  - "https://i0.wp.com/www.bc-security.org/wp-content/uploads/2020/04/twitter-In-Stream_Wide___bcs-2-scaled.jpg?fit=2560%2C1280&ssl=1"
+  - "https://i1.wp.com/www.bc-security.org/wp-content/uploads/2020/04/starkiller.png?fit=853%2C766&ssl=1"
+  - "https://lh5.googleusercontent.com/ap6zQ14qDzWF1HPb0CFYYSPJnQ49m7bMJnE5y_UPwO8fs0H4F5OREcr6Ps8d7DNJbEobEFEA6M8oPzIxKbRS0CfhChqG8s_UaQXioyPfgz283aH0A1uGZ0F1O4_3gxFkMXFGwJlD"
+  - "https://lh5.googleusercontent.com/Ck75S0DoydeKeR1xQcup1TQ3RL78tK_ThdqxSNiMcZgXSRwrn2GP6rMPU6WjUhde0ice9GVUWpWJ6E8C0gXJB8dj-U3m1J-qlM8w3ClInC1V8gAtvTBG4-hSTxZgtSFMGYk7-2mH"
+  - "https://lh4.googleusercontent.com/U3jw6zsPxmlNK7W5gETQF0N7pz1w9iA0cXXhu1gVEyZIN4J6uD6GLCy1v_7KkeAZEKhki1-VNXKnBJA6FV0u6hCeZq3tOA94DfpKt-KF4o1HEwoCs8wbI_Xh3-tIxn7MNqTJn_72"
+  - "https://lh6.googleusercontent.com/--c_buQ5Xr8x8hOwmwRgy7eZevUceJ_asvzWKd_ClM5Rj4WQlxSjMy53DmXc1mJufh2hR66z07u4KUraUw0jI8osfhAvTZVgKCgUt10gU_qMX4UBpUsEScBCVzvETFuF9mMlE65i"
+  - "https://lh3.googleusercontent.com/B5adQnf9W9IYvIFLtDLhg5Fe-vg98bSXVMtDGicU8QJfiQqxraG1HTDKhHPy4erMRO-pIBNGbESO-Kqiajn3cBKFuhnAFAh3fr-BUOP8JXeuWNSjC006t7cIOq93H-7kZY99sPx4"
+  - "https://lh3.googleusercontent.com/KOSQXeSPb0S0NOOEpyg2yUgzCYfhrMpa6GW4-pQduq2NdZTPAlb8r2Dug64YxBaLc2SmpPCoiEdlvJa4ZIzdgWW8NfL7wTKZLk1SDRPuApTEy5-pTGzrqzwBn_S5kOmeDutzavzb"
+  - "https://lh5.googleusercontent.com/XnVCTqTDtjzkLqNSynxpwrhpKzPi2utnZa-eEFKtg4J_9GRQRylpYaaB-hg0iC-YlDB3ciXwhrtH0usQ6fXk18PHtN8MkOHkztqudp105n3aOW5zXnC5D5WiHfhvJuA7-hZAmJzY"
+  - "https://lh4.googleusercontent.com/i2vPqhn9CGjpaHb47LJ1ZTPLhEqIF0bJ68c9y5jmKaKVeE5c9dfSe4uWVDEln7_p-8puRfppTF1pnbhA6avUUmCn7RYC2nVW0b4a01sN9-Ic0UYi_-Wqbk2ur-vYi4qdGYq2_6Y8"
+  - "https://media.discordapp.net/attachments/852036874754457602/921416403729399858/emojibest_com_Uwolol.gif"
+
+# Same file, working address.
+moved:
+  "https://imgur.com/RzRzvpx": "https://i.imgur.com/RzRzvpx.png"
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Von_Neumann_Architecture.svg/1200px-Von_Neumann_Architecture.svg.png": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Von_Neumann_Architecture.svg"
+
+# Web pages that were written as images. Shown as links.
+pages:
+  - "https://apis.guru/graphql-voyager/"
+  - "https://www.dcode.fr/base-58-cipher"

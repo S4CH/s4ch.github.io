@@ -1,4 +1,11 @@
-{{- $src := .Destination -}}
+{{- $remote := hugo.Data.remote_images -}}
+{{- $given := .Destination -}}
+{{- if in $remote.gone $given -}}
+<span class="gone">[Image no longer available{{ with .PlainText | htmlUnescape }}{{ if not (hasPrefix . "http") }}: {{ . }}{{ end }}{{ end }}]</span>
+{{- else if in $remote.pages $given -}}
+<a href="{{ $given | safeURL }}">{{ replaceRE `^https?://|/$` "" $given }}</a>
+{{- else -}}
+{{- $src := index $remote.moved $given | default $given -}}
 {{- $abs := $src -}}
 {{- if not (or (hasPrefix $src "http") (hasPrefix $src "/")) }}{{ $abs = print .Page.RelPermalink $src }}{{ end -}}
 {{- /* Width and height stop the page jumping while images load. */ -}}
@@ -15,3 +22,4 @@
 {{- end }}{{ end -}}
 {{- $img := printf `<img src="%s" alt="%s"%s loading="%s" decoding="async" referrerpolicy="no-referrer">` ($src | safeURL) (.PlainText | htmlEscape) $dim $load | safeHTML -}}
 {{- if .Title -}}<figure>{{ $img }}<figcaption>{{ .Title }}</figcaption></figure>{{- else -}}{{ $img }}{{- end -}}
+{{- end -}}

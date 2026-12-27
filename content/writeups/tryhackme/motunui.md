@@ -288,7 +288,7 @@ smb: \> ls
 smb: \>
 ```
 
-![](/writeups/tryhackme/motunui/maui/dashboard.png)
+![](/writeups/tryhackme/motunui/dashboard.png)
 
 `10.10.220.123 d3v3lopm3nt.motunui.thm motunui.thm`
 

@@ -357,7 +357,7 @@ Session completed
 
 3.  Remember that... We need access to the administration of the site... Blah blah blah. In our new discovery we see some files that have compromising information, maybe db? ok what if we do a restoration of the database! Some tables must have something like user_table! What is the super duper user?
 
-[configuration.php](configuration.php)
+`configuration.php`
 
 ```php
 	public $dbtype = 'mysqli';

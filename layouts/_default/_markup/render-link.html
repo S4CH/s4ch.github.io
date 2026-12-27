@@ -1,9 +1,22 @@
-{{- /* Resolve links to other Markdown files; leave everything else exactly as written. */ -}}
+{{- /* Resolve links to other Markdown files; leave everything else as written, with three exceptions:
+       - addresses of CTF lab machines are printed, not linked, because the machines are gone
+       - links with no text show their address
+       - links that only say "here" get the destination's host for screen readers */ -}}
 {{- $href := .Destination -}}
+{{- $bare := replaceRE `^(view-source:)?(https?://)?` "" $href -}}
+{{- $lab := and (eq .Page.Type "writeups") (findRE `^(10\.\d+\.\d+\.\d+|127\.0\.0\.1|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|localhost|[\w.-]+\.(thm|htb|local)|[\w.-]*ironcorp\.me|www\.mamachine\.org)([:/?#]|$)` $bare) -}}
+{{- $text := .Text -}}
+{{- if not (strings.TrimSpace .Text) }}{{ $text = replaceRE `[?#].*$` "" $bare }}{{ end -}}
+{{- if $lab -}}
+{{- .Page.Store.Set "labs" true -}}
+<span class="lab">{{ $text }}</span>
+{{- else -}}
 {{- $u := try (urls.Parse .Destination) -}}
 {{- if not $u.Err }}{{ with $u.Value }}{{ if and (not .IsAbs) .Path (not .Host) -}}
   {{- $q := cond (ne .RawQuery "") (print "?" .RawQuery) "" }}{{ $f := cond (ne .Fragment "") (print "#" .Fragment) "" -}}
   {{- with $.PageInner.GetPage .Path }}{{ $href = print .RelPermalink $q $f }}{{ end -}}
 {{- end }}{{ end }}{{ end -}}
-<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
-{{- /**/ -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text }}
+{{- if and (hasPrefix $href "http") (in (slice "here" "this" "link" "source" "click here") (lower (strings.TrimSpace .PlainText))) }}<span class="sr-only"> ({{ (urls.Parse $href).Host }})</span>{{ end -}}
+</a>
+{{- end -}}

@@ -50,14 +50,14 @@ Event Homepage: [`https://tryhackme.com/christmas`](https://tryhackme.com/christ
 - [x] [Day 14 - Where's Rudolph?](#day-14-wheres-rudolph)
 - [x] [Day 15 - There's a Python in my stocking!](#day-15-theres-a-python-in-my-stocking)
 - [x] [Day 16 - Help! Where is Santa?](#day-16-help-where-is-santa)
-- [x] [Day 17 - ReverseELFneering](#day-17-reverse-elfneering)
+- [x] [Day 17 - ReverseELFneering](#day-17-reverseelfneering)
 - [x] [Day 18 - The Bits of the Christmas](#day-18-the-bits-of-the-christmas)
 - [x] [Day 19 - The Naughty or Nice List](#day-19-the-naughty-or-nice-list)
 - [x] [Day 20 - PowershELlF to the rescue](#day-20-powershellf-to-the-rescue)
 - [x] [Day 21 - Time for some ELForensics](#day-21-time-for-some-elforensics)
-- [x] [Day 22 - Elf McEager becomes CyberElf](#Day-22-Elf-McEager-becomes-CyberElf)
-- [x] [Day 23 - The Grinch strikes again!](#Day-23-The-Grinch-strikes-again)
-- [x] [Day 24 - The Trial Before Christmas](#Day-24-The-Trial-Before-Christmas)
+- [x] [Day 22 - Elf McEager becomes CyberElf](#day-22-elf-mceager-becomes-cyberelf)
+- [x] [Day 23 - The Grinch strikes again!](#day-23-the-grinch-strikes-again)
+- [x] [Day 24 - The Trial Before Christmas](#day-24-the-trial-before-christmas)
 
 ## Day 1: A Christmas Crisis
 
@@ -104,7 +104,7 @@ I'm not sure why but I got a bit stuck here. Turns out, you just flick all the s
 
 Flag: `THM{MjY0Yzg5NTJmY2Q1NzM1NjBmZWFhYmQy}`
 
-### Making a [solve script](day01-christmas-crisis/solve.sh)
+### Making a [solve script](/writeups/tryhackme/advent-of-cyber-2/day01-solve.sh.txt)
 
 I noticed that the program sends a post request to `http://10.10.161.100/api/checkflag`. I noticed it also sent the cookie along with it. Therefore, I decided to send a POST request to the URL with the cookie and lo and behold, the flag! Here, I did it using curl in bash:  
 ```bash
@@ -125,7 +125,7 @@ IP: `10.10.119.58`
 
 Firstly, I checked the HTTP server running on port 80.
 
-![screenshot](day02-elf-strikes-back/initial_page.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day02-initial_page.png)
 
 ### What string of text needs added to the URL to get access to the upload page?
 
@@ -151,7 +151,7 @@ We can find the uploaded files at `http://10.10.119.58/uploads/`.
 
 Firstly, I wanted to find out what was running the web server. Therefore, I opened the network tab and reloaded the page to get the response headers.
 
-![screenshot](day02-elf-strikes-back/network_tab.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day02-network_tab.png)
 
 We see that the server is running Apache 2.4.37 on CentOS powered by PHP. Therefore, I got a PHP reverse shell script from [Pentest Monkey](https://raw.githubusercontent.com/pentestmonkey/php-reverse-shell/master/php-reverse-shell.php).  
 
@@ -244,17 +244,17 @@ IP: `10.10.88.75`
 
 As always, we check out the webpage running on port 80 first.
 
-![screenshot](day03-christmas-chaos/initial_page.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/initial_page.png)
 
 ### Brute force attack
 
 As suggested by the lesson on TryHackMe, we can use a dictionary attack to break the authentication and gain unauthorized access.  
 
-First, I created the username and password wordlist using the dictionary provided ([username dictionary](day03-christmas-chaos/usernames.txt) and [password dictionary](day03-christmas-chaos/passwords.txt)).
+First, I created the username and password wordlist using the dictionary provided ([username dictionary](/writeups/tryhackme/advent-of-cyber-2/day03-usernames.txt) and [password dictionary](/writeups/tryhackme/advent-of-cyber-2/day03-passwords.txt)).
 
 Next, I monitored the network traffic in Firefox to see how the login request is being sent. Unsurprisingly, this web app sends a post request with the form data.
 
-![screenshot](day03-christmas-chaos/network_tab.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/network_tab.png)
 
 Then I used the following `hydra` command to find the username and password. `-L` is used to specify the username dictionary, `-P` is used to specify the password dictionary, http-post-form and the string is used to specify how to send the login request. `^USER^` and `^PASS^` are replaced by the username or password from the wordlist respectively. `incorrect` at the very end it is part error message when we use the wrong username password combo.
 
@@ -508,7 +508,7 @@ Well unfortunately, there is no flag for this challenge. So here's a fake flag t
 *Category: Networking*  
 *Tags: Wireshark, Packet Analysis*  
 
-File: [aoc-pcaps.zip](day07-the-grinch-really-did-steal-christmas/aoc.pcaps.zip)  
+File: [aoc-pcaps.zip](https://github.com/S4CH/s4ch.github.io/blob/28814e78092b13e750ce7f6c1e209163af39915a/writeups/Tryhackme/Advent%20of%20Cyber%202/day07-the-grinch-really-did-steal-christmas/aoc-pcaps.zip)  
 Prerequesite Software: Wireshark  
 
 ### Unzipping
@@ -1671,7 +1671,7 @@ We see that the web server is running on port `8000`.
 
 We type `http://10.10.135.149:8000/static/index.html` into the webpage and we find the following.
 
-![screenshot](day16-help-where-is-santa/index.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day16-index.png)
 
 ### Finding Santa's Location
 
@@ -2014,7 +2014,7 @@ IP: `10.10.219.138`
 
 ### Finding the vulnerability
 
-![screenshot](day19-the-naughty-or-nice-list/index.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/index.png)
 
 Turns out, this page is vulnerable to Server Side Request Forgery.
 

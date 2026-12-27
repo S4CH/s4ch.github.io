@@ -62,7 +62,7 @@ Bear in mind, commands such as cd are not allowed.
 
 *The SSH credentials are chad:Infinity121*
 
-[Learn Linux](../Learn%20Linux/README.md)
+Learn Linux
 
 What is shiba3's password?
 

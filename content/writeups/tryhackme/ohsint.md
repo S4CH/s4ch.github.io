@@ -120,7 +120,7 @@ GPS Position                    : 54 deg 17' 41.27" N, 2 deg 15' 1.33" W
 
 7. What is this persons password?
 
-- [view-source](view-source:https://oliverwoodflint.wordpress.com/author/owoodflint/)
+- [view-source](https://oliverwoodflint.wordpress.com/author/owoodflint/)
 
 ```html
 <p style="color:#ffffff;" class="has-text-color">pennYDr0pper.!</p>
