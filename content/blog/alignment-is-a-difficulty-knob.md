@@ -6,11 +6,14 @@ description = 'Deliberately vulnerable AI boxes, and how the choice of model, th
 summary = 'Same box, same prompts: qwen2.5:7b leaked the secret 0 times out of 3, mistral:7b 3 out of 3. Then a dropped think field made a gate fail closed for the wrong reason.'
 slug = 'safer-model-made-ctf-box-unsolvable'
 aliases = ['/blog/alignment-is-a-difficulty-knob/']
+lastmod = '2026-10-29T12:31:44+05:30'
 draft = false
+series = ['Failure Chronicles']
 categories = ['blog']
 tags = ['ai-security', 'llm', 'prompt-injection', 'ctf', 'inference']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/your-coding-agent-is-an-untrusted-pull-request', '/writeups/pwn-college/advent-of-pwn-2026/day-05-letter-to-santa']
 +++
 
 The box's own verifier passed 6 of 6. Inference was "working." And no player could solve the box.

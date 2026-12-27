@@ -1,5 +1,6 @@
 +++
 title = 'Methods to protect info'
+lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 draft = false
@@ -103,7 +104,7 @@ An increasing number or organizations are implementing multi-factor authenticati
 
 Security experts believe the most effective dual-factor authentication uses two of the following type of authentication methods:
 
-![identify](/img/ics/3ics/1.png)
+![identify](/images/ics/1.png)
 
 ## Remote Access
 

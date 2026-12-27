@@ -1,5 +1,6 @@
 +++
 title = "Never Let Git Read a .git Your Coding Agent Wrote"
+lastmod = '2026-10-29T12:31:44+05:30'
 date = '2026-10-22T00:00:00Z'
 author = 's4ch'
 description = 'Building Hematron, a harness that runs coding agents unattended and treats their output like a pull request from a stranger.'
@@ -11,6 +12,7 @@ categories = ['blog']
 tags = ['ai-agents', 'supply-chain', 'git', 'sandboxing', 'llm-security']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/alignment-is-a-difficulty-knob', '/blog/terminal-could-delete-its-own-firewall']
 +++
 
 Here is the whole bug in ten lines. Run it in a scratch directory. The "payload" only creates a marker file:

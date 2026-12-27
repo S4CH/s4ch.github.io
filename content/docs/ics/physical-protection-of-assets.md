@@ -1,5 +1,6 @@
 +++
 title = 'Physical protection of assets'
+lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 draft = false
@@ -58,7 +59,7 @@ This section covers protection measures you can take at work, when traveling, an
 
 One example is a building with an electronic card reader to permit and deny access, and a receptionist in the same building who checks credentials before allowing access. An additional defensive measure would be training all employees to verify building occupants are authorized to be there. With every measure that is added, security becomes “deeper” and risk is lessened.
 
-![defence](/img/ics/5ics/defenseindepth.jpg)
+![defence](/images/ics/defenseindepth.jpg)
 
 ## Let's summerize it up
 
