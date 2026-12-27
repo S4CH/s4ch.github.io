@@ -1,12 +1,6 @@
 ---
 title: "Research"
-description: "Security research, vulnerability notes, and threat intelligence"
+description: "Original vulnerability research and threat intelligence by Sachin Kumar, kept separate from analysis of bugs found by other people."
 ---
 
-Independent notes on eBPF, the Linux kernel, bugs, and threat intelligence. These are my own views.
-
-{{< selected-work research >}}
-
-## Published at iZOOlogic
-
-{{< izoo-pubs >}}
+Vulnerability research and threat intelligence. Independent work here reflects my own views, not those of an employer.

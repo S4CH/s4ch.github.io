@@ -1,0 +1,40 @@
+# Homepage "Selected work", in order. The first entry leads and carries the figure.
+- title: The constant the kernel forgot to hide
+  url: /research/cve-2026-23417/
+  role: Found and fixed
+  when: "2026"
+  figure: insn
+  text: >-
+    Linux masks the constants in BPF programs so an attacker can't plant chosen bytes
+    in kernel code. I found a store that skipped the mask from Linux 6.9 on, even with
+    hardening at maximum. I wrote the upstream fix and covered the bug in an on-demand
+    Black Hat USA 2026 Briefing.
+  links:
+    - [Read the research, /research/cve-2026-23417/]
+    - [CVE-2026-23417, "https://nvd.nist.gov/vuln/detail/CVE-2026-23417"]
+    - [Kernel patch, "https://git.kernel.org/stable/c/2321a9596d2260310267622e0ad8fbfa6f95378f"]
+    - [Black Hat Briefing, /speaking/]
+- title: Predicting 8,739 phishing domains made of fruit
+  url: /research/hunting-210k-phishing-urls/
+  role: Investigated at iZOOlogic
+  when: "2025"
+  figure: yield
+  text: >-
+    A phishing campaign against 24 Indian banks and payment brands named its throwaway
+    domains after fruit. I modelled the naming habit, predicted the names, and found 8,739
+    live domains, each serving 24 phishing paths. The campaign was taken down.
+  links:
+    - [Read the summary, /research/hunting-210k-phishing-urls/]
+    - [Full report at iZOOlogic, "https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/"]
+- title: Running agents you don't trust
+  url: /blog/never-let-git-read-agent-dot-git/
+  role: Designed and built
+  when: "2026"
+  text: >-
+    A coding agent can plant a git config that runs code the next time anyone types
+    git status. Hematron, my harness for unattended agents, never lets git read what an
+    agent wrote. At Kryptsec I also work on labs where
+    the AI is the target. In one of them, a safer model made the box impossible to solve.
+  links:
+    - [Never let git read a .git your agent wrote, /blog/never-let-git-read-agent-dot-git/]
+    - [A safer model made our CTF box unsolvable, /blog/safer-model-made-ctf-box-unsolvable/]

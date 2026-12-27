@@ -1,37 +1,15 @@
 +++
-title= "Contact"
-description= "How to get in touch"
-comments= false
-
-ShowReadingTime = false
-showtoc = false
-tocopen = false
-hideSummary = false
-ShowWordCount = false
+title = "Contact"
+description = "How to reach Sachin Kumar: research collaboration, conference invitations, technical discussion and independent engineering enquiries."
+layout = "contact"
+comments = false
 +++
 
-For security research discussions, collaboration, or just to say hi.
+Email is the best way to reach me.
 
-## Best ways to reach me
+Good reasons to write:
 
-| | |
-|---|---|
-| **Email** | [xcyfun@protonmail.com](mailto:xcyfun@protonmail.com) |
-| **LinkedIn** | [sachinkumardhaka](https://www.linkedin.com/in/sachinkumardhaka/) |
-| **Discord** | [cyfun](https://discord.com/users/346443596641075200) |
-
-## Elsewhere
-
-| | |
-|---|---|
-| **GitHub** | [s4ch](https://github.com/s4ch) |
-| **Mastodon** | [@cyfun@hachyderm.io](https://hachyderm.io/@cyfun) |
-| **Twitter/X** | [@cy5un](https://twitter.com/cy5un) |
-
-## PGP
-
-My online identities are cryptographically verified via [Keyoxide](https://keyoxide.org/9981E5A467644468DCF7E569825B551F12B3CB4D). You can grab my [public key here](https://keys.openpgp.org/pks/lookup?op=get&options=mr&search=0x9981E5A467644468DCF7E569825B551F12B3CB4D).
-
-```
-9981 E5A4 6764 4468 DCF7 E569 825B 551F 12B3 CB4D
-```
+- **Research.** You're working on kernel, BPF, isolation or agent security and want a second pair of eyes, or a collaborator.
+- **Conferences.** You'd like me to speak about kernel security or isolation.
+- **Technical questions.** Something I published is wrong, unclear or useful to you.
+- **Engineering work.** You have a hard problem in security infrastructure and think I could help.

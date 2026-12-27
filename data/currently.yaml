@@ -1,0 +1,11 @@
+# The "Currently" section on the homepage. Edit freely; order is kept.
+# `text` is Markdown.
+- title: What an agent should believe
+  text: >-
+    An autonomous system acts on its memory, its files and its tool output.
+    I'm interested in how it can tell when one of those has been tampered with.
+- title: Isolation for vulnerable labs
+  text: >-
+    At Kryptsec I work on the platform that runs deliberately vulnerable machines
+    on demand. In one version,
+    [a player's terminal could delete its own firewall](/blog/terminal-could-delete-its-own-firewall/).

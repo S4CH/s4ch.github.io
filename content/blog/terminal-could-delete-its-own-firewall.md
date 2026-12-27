@@ -5,11 +5,14 @@ author = 's4ch'
 description = 'Per-player browser terminals next to CTF target VMs, confined by an nftables fence each pod applies to itself.'
 summary = 'The first version ran ttyd as root with NET_ADMIN, so any player could run nft flush ruleset. The fix moved the privilege into an init container, and the next fix nearly crash-looped every pod over CAP_CHOWN.'
 slug = 'terminal-could-delete-its-own-firewall'
+lastmod = '2026-10-29T12:31:44+05:30'
 draft = false
+series = ['Failure Chronicles']
 categories = ['blog']
 tags = ['kubernetes', 'container-security', 'nftables', 'ctf', 'threat-modeling']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/absence-is-not-evidence', '/blog/empty-file-not-more-cpu']
 +++
 
 The first version of our player workspace had a firewall the player could delete:

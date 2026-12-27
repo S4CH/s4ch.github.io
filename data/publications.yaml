@@ -1,0 +1,22 @@
+# Third-party analysis published elsewhere. Shown on /research/ under
+# "Technical analysis", merged by date with local posts marked work: analysis.
+- title: "CVE-2025-25256: command injection in Fortinet FortiSIEM"
+  date: 2025-08-22
+  role: Analysis
+  venue: iZOOlogic
+  url: https://izoologic.com/region/uk/cve-2025-25256-critical-command-injection-in-fortinets-fortisiem/
+- title: "CVE-2025-53770: SharePoint ToolShell"
+  date: 2025-07-21
+  role: Analysis
+  venue: iZOOlogic
+  url: https://izoologic.com/threat-advisory/cve-2025-53770-critical-authentication-bypass-in-sharepoint-server-technical-deep-dive/
+- title: "CVE-2025-6543: Citrix NetScaler memory overflow"
+  date: 2025-07-04
+  role: Advisory
+  venue: iZOOlogic
+  url: https://izoologic.com/threat-advisory/cve-2025-6543-critical-citrix-netscaler-memory-overflow-vulnerability/
+- title: "CVE-2025-5777: CitrixBleed 2"
+  date: 2025-06-27
+  role: Advisory
+  venue: iZOOlogic
+  url: https://izoologic.com/threat-advisory/cve-2025-5777-critical-citrix-netscaler-memory-vulnerability/
