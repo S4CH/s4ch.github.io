@@ -507,6 +507,7 @@ tr:last-child .dot b { font-weight: 600; }
   .fig-belief tbody tr:first-child > td:nth-child(2)::before { content: "Written by"; display: block; color: var(--ink-2); font-size: var(--t-small); opacity: var(--who, 1); }
   .fig-belief .acts tbody tr:first-child > td:nth-child(2)::before { content: "Authority"; opacity: var(--may, 1); }
   .gate { --edge-at: 50%; }
+  .gate::before { bottom: 3px; }
   .acts td:last-child { position: relative; z-index: 1; background: var(--paper); }
   .fig-belief tr > td:last-child { grid-column: 1 / -1; border-top: 1px solid var(--tick); }
   .motion { grid-template-columns: 6.25rem 1fr; }

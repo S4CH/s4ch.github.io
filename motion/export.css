@@ -35,3 +35,4 @@ html, body { margin: 0; overflow: hidden; background: var(--paper); }
 .portrait .stage-insn { zoom: 1.08; }
 :is(.portrait, .vertical) .stage-insn .f i { font-size: .75rem; }
 .portrait .belief :is(th, td) { padding: .4rem .55rem; font-size: .9375rem; }
+.portrait:has(.belief) .foot { flex-direction: row; gap: 1.5rem; }
