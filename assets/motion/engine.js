@@ -18,7 +18,10 @@ export function styler() {
   const set = (el, prop, value) => {
     if (!touched.has(el)) touched.set(el, new Set());
     touched.get(el).add(prop);
-    el.style.setProperty(prop, value);
+    // A finished effect is taken off, so the browser draws the element like any other.
+    const spent = (prop === 'opacity' && value === 1) || (prop === 'clip-path' && /^inset\((0(px|%)? ?)+\)$/.test(value));
+    if (spent) el.style.removeProperty(prop);
+    else el.style.setProperty(prop, value);
   };
   set.clear = () => { touched.forEach((props, el) => props.forEach((p) => el.style.removeProperty(p))); touched.clear(); };
   return set;

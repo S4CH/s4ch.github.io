@@ -312,7 +312,6 @@ figcaption { text-wrap: balance; margin-top: var(--s3); max-width: var(--measure
 .say { visibility: hidden; color: var(--ink); font-size: 1rem; line-height: 1.4; }
 .is-live .say { visibility: visible; }
 .is-live .cap { visibility: hidden; }
-.is-live :is(.insn-word, .insn-name span, .m-pass, .marks-full, tr > *) { will-change: opacity, clip-path, transform; }
 
 .m-before { position: absolute; left: 0; right: 0; }
 .m-before.insn-word { margin: 0; }
