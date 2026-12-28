@@ -40,6 +40,8 @@ Since September I've been building Hematron, a personal harness that takes codin
 
 Most agent setups treat the agent like a junior engineer: well-meaning, sometimes wrong. I treat it like a stranger opening a pull request from a fork. Not because models are malicious, but because everything they read can be: issue text, dependency READMEs, web pages, test fixtures. With prompt injection, the author of your diff is whoever last got text into the agent's context window.
 
+{{< motion-figure scene="belief" >}}
+
 CI security already has a name for this shape: GitHub's [pwn request](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/), where untrusted code reaches a privileged pipeline. The harness daemon is that privileged pipeline. It holds the GitHub credentials, and workers don't.
 
 ## Never let git read a `.git` the agent wrote

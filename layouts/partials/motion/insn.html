@@ -1,0 +1,13 @@
+  <div class="insn" role="img" aria-label="What the JIT compiler receives for two BPF stores of a constant, drawn as 64-bit instructions. The ordinary store has become three instructions: opcode 0xb7 loads the constant XORed with a random key, opcode 0xa7 XORs the key back out, and opcode 0x63 stores the register, with no constant in it. The arena store is still one instruction, opcode 0xa2, with the constant in its immediate field exactly as written.">
+    <p class="insn-name"><b>Ordinary store<span>, after blinding</span></b> <code>BPF_ST | BPF_MEM</code></p>
+    <div class="insn-word">
+      <span class="f"><code>0xb7</code></span><span class="f"><i>ax</i><i></i></span><span class="f">0</span><span class="f imm masked"><b>constant ⊕ random key</b></span>
+      <span class="f"><code>0xa7</code></span><span class="f"><i>ax</i><i></i></span><span class="f">0</span><span class="f imm masked"><b>random key</b></span>
+      <span class="f"><code>0x63</code></span><span class="f"><i>dst</i><i>ax</i></span><span class="f">offset</span><span class="f imm">0</span>
+    </div>
+    <p class="insn-name"><b>Arena store<span>, before the fix</span></b> <code>BPF_ST | BPF_PROBE_MEM32</code></p>
+    <div class="insn-word">
+      <span class="f"><code>0xa2</code></span><span class="f"><i>dst</i><i></i></span><span class="f">offset</span><span class="f imm bare"><b>constant, as written</b></span>
+    </div>
+    <div class="insn-bits"><span>0</span><span>8</span><span>16</span><span>32</span><span>bit 64</span></div>
+  </div>

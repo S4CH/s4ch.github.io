@@ -1,0 +1,9 @@
+{
+  "formats": {
+    "landscape": { "width": 1920, "height": 1080, "zoom": 1.6 },
+    "portrait": { "width": 1080, "height": 1350, "zoom": 2 },
+    "vertical": { "width": 1080, "height": 1920, "zoom": 2.2 }
+  },
+  "hold": 1.5,
+  "narrow": { "insn": ["portrait", "vertical"], "fruit": ["portrait", "vertical"], "belief": [] }
+}

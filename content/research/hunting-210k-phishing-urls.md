@@ -46,6 +46,8 @@ In October 2025 a colleague at iZOOlogic sent me one link: `grapefruitkiwilime.s
 
 The name was the interesting part. Somebody was generating domains by gluing fruit together. If I could learn how they did it, I could find the rest before anyone reported them.
 
+{{< motion-figure scene="fruit" >}}
+
 This page is a summary. The [full report](https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/), under my byline, is on the iZOOlogic site.
 
 ## Why reporting them one at a time didn't work

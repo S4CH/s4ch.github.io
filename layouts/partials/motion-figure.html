@@ -1,0 +1,14 @@
+{{- /* A figure that is complete as it stands and can also be played.
+       (dict "scene" "insn"). The script is only fetched when someone presses play. */ -}}
+{{- $m := index hugo.Data.motion .scene -}}
+{{- if not $m }}{{ errorf "motion-figure: no scene %q in data/motion.yaml" .scene }}{{ end -}}
+{{- if ne (len $m.say) 4 }}{{ errorf "motion-figure: scene %q needs exactly four lines in say" .scene }}{{ end -}}
+{{- $js := resources.Get (printf "motion/scenes/%s.js" .scene) | js.Build (dict "format" "esm" "target" "es2020" "minify" true "targetPath" (printf "motion/%s.js" .scene)) | fingerprint -}}
+<figure class="fig fig-{{ .scene }}" data-motion="{{ $js.RelPermalink }}" data-duration="{{ $m.duration }}" data-say="{{ $m.say | jsonify }}"{{ if site.Params.motionExport }} data-title="{{ $m.title }}" data-source="{{ $m.source }}" data-path="{{ $m.path }}"{{ end }}>
+{{ partial (printf "motion/%s.html" .scene) . }}
+  <div class="motion">
+    <button type="button" class="motion-play"><span class="motion-verb">Play</span><span class="sr-only"> figure: {{ $m.title }}</span></button>
+    <div class="motion-track"><span class="motion-length">{{ $m.duration }} seconds, silent</span></div>
+  </div>
+  <figcaption><span class="cap">{{ $m.caption | markdownify }}</span></figcaption>
+</figure>

@@ -1,0 +1,42 @@
+/* The frame around an exported figure. The figure itself uses the site's own stylesheet.
+   Sizes are in site pixels; the format's zoom scales everything together. */
+html, body { margin: 0; overflow: hidden; background: var(--paper); }
+#root { position: relative; overflow: hidden; background: var(--paper); }
+.sheet { zoom: var(--zoom); --snap: calc(1px / var(--zoom)); width: calc(var(--w) / var(--zoom)); height: calc(var(--h) / var(--zoom)); display: grid; padding: 2.5rem 3rem; color: var(--ink); }
+.sheet .wordmark { min-height: 1.75rem; font-size: 1.375rem; }
+.sheet h1 { font-size: 1.875rem; line-height: 1.12; letter-spacing: -.015em; }
+.sheet .voice { font-size: 1.25rem; line-height: 1.35; text-wrap: pretty; }
+.sheet .foot { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-2); font-size: .8125rem; line-height: 1.4; }
+.sheet .clock { position: relative; }
+.sheet .clock::after { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: calc(var(--at, 0) * 100%); background: var(--accent); }
+.sheet .stage { align-self: center; min-width: 0; }
+
+/* Landscape keeps the site's page: a quarter for the margin, three for the figure. */
+.landscape .sheet { grid-template: "mark stage" auto "title stage" 1fr "voice stage" auto "clock clock" auto "foot foot" auto / 1fr 3fr; }
+.landscape .wordmark { grid-area: mark; }
+.landscape h1 { grid-area: title; margin-top: 1.5rem; padding-right: 2rem; }
+.landscape .stage { grid-area: stage; }
+.landscape .voice { grid-area: voice; min-height: 6.75em; padding-right: 2rem; }
+.landscape .clock { grid-area: clock; margin-top: 1.75rem; }
+.landscape .foot { grid-area: foot; padding-top: .3rem; }
+
+/* Portrait and vertical read top to bottom. */
+:is(.portrait, .vertical) .sheet { padding: 1.4rem 1.75rem; grid-template-rows: auto auto 1fr auto auto auto; row-gap: .75rem; }
+:is(.portrait, .vertical) h1 { font-size: 1.75rem; }
+:is(.portrait, .vertical) .voice { min-height: 2.7em; font-size: 1.1875rem; }
+:is(.portrait, .vertical) .foot { margin-top: -.45rem; font-size: .75rem; white-space: nowrap; }
+.portrait .foot { font-size: .6875rem; }
+/* Phone apps cover the top and bottom of a vertical video. */
+.vertical .sheet { padding-block: 5.5rem 6.25rem; }
+.vertical .foot { flex-direction: column; gap: 0; }
+
+/* Fields of 8,739 marks that fit each frame. Every one is columns x rows + 39. */
+.portrait .fruit { --cols: 145; --rows: 60; }
+.vertical .fruit { --cols: 116; --rows: 75; }
+:is(.portrait, .vertical) .fruit-word { grid-template-columns: 1fr 2fr; }
+:is(.portrait, .vertical) .fruit-word p { grid-column: auto !important; }
+:is(.portrait, .vertical) .fruit-word p:nth-child(n+3) { border-top: 1px solid var(--tick); }
+:is(.portrait, .vertical) .fruit-word p:nth-child(4) { border-left: 1px solid var(--tick) !important; }
+.portrait .stage-insn { zoom: 1.12; }
+:is(.portrait, .vertical) .belief :is(th, td) { padding: .4rem .55rem; font-size: .9375rem; }
+:is(.portrait, .vertical) .belief .boundary { margin-block: .75rem .5rem; }

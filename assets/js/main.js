@@ -17,9 +17,13 @@
     label();
     mq.addEventListener('change', label);
     toggle.addEventListener('click', function () {
-      root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('pref-theme', root.dataset.theme); } catch (e) {}
-      label();
+      function flip() {
+        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('pref-theme', root.dataset.theme); } catch (e) {}
+        label();
+      }
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip);
+      else flip();
     });
   }
 
@@ -46,6 +50,23 @@
       block.appendChild(b);
     });
   }
+
+  // Motion figures. Nothing is fetched until someone presses play.
+  document.querySelectorAll('[data-motion]').forEach(function (fig) {
+    var play = fig.querySelector('.motion-play');
+    play.addEventListener('click', function start() {
+      if (play.getAttribute('aria-busy')) return;
+      play.setAttribute('aria-busy', 'true');
+      import(fig.dataset.motion).then(function (m) {
+        play.removeEventListener('click', start);
+        play.removeAttribute('aria-busy');
+        m.default(fig);
+      }, function () {
+        play.removeAttribute('aria-busy');
+        fig.querySelector('.motion-length').textContent = 'The animation didn\u2019t load. The figure above is complete without it.';
+      });
+    });
+  });
 
   // Mark the section being read in the margin contents.
   var links = document.querySelectorAll('.toc-margin a');
