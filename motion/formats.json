@@ -4,6 +4,7 @@
     "portrait": { "width": 1080, "height": 1350, "zoom": 2 },
     "vertical": { "width": 1080, "height": 1920, "zoom": 2.2 }
   },
-  "hold": 1.5,
-  "narrow": { "insn": ["portrait", "vertical"], "fruit": ["portrait", "vertical"], "belief": [] }
+  "lead": 0.8,
+  "hold": 0.8,
+  "narrow": { "insn": ["portrait", "vertical"], "fruit": ["portrait", "vertical"], "belief": ["vertical"] }
 }

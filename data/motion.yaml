@@ -1,47 +1,49 @@
 # Motion figures. One entry per scene; see motion/README.md.
 #   duration   seconds. The four chapters always take 1/8, 1/8, 1/4 and 1/2 of it,
 #              the proportions of a BPF instruction.
-#   say        one line per chapter, shown in place of the caption during playback.
+#   say        one line per chapter, shown in place of the caption during playback. The first two
+#              chapters are short: keep those lines to seven words or fewer.
 #   caption    explains the finished figure on its own. Markdown.
 #   source     printed on exported clips.
 insn:
   title: The constant the kernel forgot to hide
-  duration: 12
+  duration: 14
   say:
-    - "A BPF store is one 64-bit instruction. The last half can hold a constant."
-    - "These two stores carry the same constant, written by whoever wrote the program."
-    - "The blinding pass splits the first store in three, and hides the constant behind a random key."
+    - "A BPF store is 64 bits."
+    - "These two carry the same constant."
+    - "The blinding pass splits the first in three and masks the constant."
     - "It had no case for the second. The constant went through as written."
   caption: >-
-    What the JIT receives for two stores of a 32-bit constant. The blinding pass splits the
-    first into three instructions and hides the constant. It had no case for the second.
-  source: "CVE-2026-23417, fixed in March 2026"
+    What the JIT receives for two stores of a 32-bit constant, with constant blinding on. The
+    blinding pass turns the first into three instructions and hides the constant. It had no
+    case for the second.
+  source: "CVE-2026-23417, patched upstream in March 2026"
   path: cyfun.dev/research/cve-2026-23417
 fruit:
   title: How fruit names exposed 8,739 phishing domains
   duration: 14
   say:
-    - "October 2025. A colleague sends me one link."
-    - "The name is three fruits, glued together. The page behind it imitates 24 banks and payment brands."
-    - "Modelling that habit turns up 8,739 live domains. Each mark is one of them."
-    - "Every domain served the same 24 paths. Multiplied out, that is 209,736 phishing URLs."
+    - "A colleague sends me one link."
+    - "Three fruits, glued together."
+    - "I modelled the habit and generated more names. 8,739 were live."
+    - "Each domain had the same 24 paths, one per brand. That makes 209,736 URLs."
   caption: >-
-    One mark for each of the 8,739 live domains, with the reported link first. Their order
-    means nothing. The first three numbers were observed. The last is a multiplication:
-    8,739 domains × 24 paths. Figures from the iZOOlogic report.
+    One mark for each of the 8,739 live domains. Their order means nothing. The first three
+    numbers were counted. The last is a multiplication: 8,739 domains × 24 paths. One of the
+    24 templates was dormant. Figures from the iZOOlogic report.
   source: "Figures: iZOOlogic report, October 2025"
   path: cyfun.dev/research/hunting-210k-phishing-urls
 belief:
   title: What should an agent believe?
   duration: 16
   say:
-    - "Everything an agent reads arrives as text."
-    - "Some of that text changes what it plans to do."
-    - "So keep a record of where each piece came from, and who wrote it."
-    - "Then check authority separately. A web page can ask for a push. Only a person can allow one."
+    - "It all reaches the agent as text."
+    - "Some of it changes the plan."
+    - "So record where each piece came from, and who wrote it."
+    - "Then check authority separately. A web page can ask for a push. Here, only a person can grant one."
   caption: >-
     Knowing who wrote something helps an agent decide what to believe. A separate check on
-    authority limits the damage when it believes the wrong thing. The example is invented
-    to show the idea; it isn’t an experiment.
+    authority limits the damage when it believes the wrong thing. The example is invented to
+    show the idea. It isn’t an experiment, or a diagram of Hematron.
   source: "Concept diagram with an invented example"
   path: cyfun.dev

@@ -46,7 +46,7 @@ export function mount(fig, scene) {
   range.max = duration;
   range.step = 0.05;
   range.className = 'motion-seek';
-  range.setAttribute('aria-label', 'Position in the figure');
+  range.setAttribute('aria-label', `Position in figure: ${button.querySelector('.sr-only').textContent.replace(/^ figure: /, '')}`);
   track.replaceChildren(range);
 
   const line = document.createElement('span');
@@ -59,10 +59,12 @@ export function mount(fig, scene) {
     if (line.textContent !== say[i]) line.textContent = say[i];
     range.value = t;
     range.style.setProperty('--at', t / duration);
-    range.setAttribute('aria-valuetext', `${Math.round(t)} of ${duration} seconds. ${say[i]}`);
+    const spoken = `${Math.round(t)} of ${duration} seconds. ${say[i]}`;
+    if (range.getAttribute('aria-valuetext') !== spoken) range.setAttribute('aria-valuetext', spoken);
   }
   function label() {
-    verb.textContent = still.matches ? (t >= duration ? 'Start again' : 'Next step') : raf ? 'Pause' : t >= duration ? 'Replay' : 'Play';
+    fig.classList.toggle('is-playing', raf !== 0);
+    verb.textContent = still.matches ? (t >= duration ? 'Restart' : 'Next') : raf ? 'Pause' : t >= duration ? 'Replay' : 'Play';
   }
   function open() {
     if (live) return;
@@ -116,7 +118,7 @@ export function mount(fig, scene) {
     label();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && raf) stop(); });
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && raf) stop(); }).observe(fig);
+  new IntersectionObserver((seen) => { if (!seen[seen.length - 1].isIntersecting && raf) stop(); }).observe(fig);
   new ResizeObserver(() => {
     if (!live || stage.clientWidth === width) return;
     live.clear();
@@ -124,7 +126,9 @@ export function mount(fig, scene) {
     open();
     live.draw(t);
   }).observe(stage);
-  still.addEventListener('change', () => { stop(); });
+  still.addEventListener('change', stop);
+  // Paper gets the finished figure.
+  addEventListener('beforeprint', () => { if (live) { seek(duration); label(); } });
 
   // First press.
   if (still.matches) step();

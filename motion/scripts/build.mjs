@@ -14,7 +14,7 @@ const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.resolve(here, '..');
 const out = path.join(here, 'build');
 const [wantScene = 'all', wantFormat = 'all', theme = 'light'] = process.argv.slice(2);
-const { formats, hold, narrow } = JSON.parse(fs.readFileSync(path.join(here, 'formats.json'), 'utf8'));
+const { formats, lead, hold, narrow } = JSON.parse(fs.readFileSync(path.join(here, 'formats.json'), 'utf8'));
 const pick = (all, want) => (want === 'all' ? all : all.includes(want) ? [want] : (() => { throw new Error(`No "${want}". Choose from ${all.join(', ')}.`); })());
 
 const html = path.join(out, 'site');
@@ -53,7 +53,8 @@ for (const scene of pick(Object.keys(figures).sort(), wantScene)) {
     // The export has its own canvas, so the site's width queries are settled here.
     const isNarrow = narrow[scene]?.includes(format);
     const settled = css.replace(/@media\s*\(max-width:\s*(40|62|23\.5)rem\)/g, (_, n) => (n === '40' && isNarrow ? '@media all' : '@media not all'));
-    const total = d.duration + hold;
+    // Open on the finished figure. It is the cover, and it makes the loop join up.
+    const total = lead + d.duration + hold;
     fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <html lang="en" data-theme="${theme}" class="${format}">
 <head>
@@ -82,9 +83,9 @@ ${fs.readFileSync(path.join(here, 'export.css'), 'utf8')}</style>
   var D = ${d.duration}, say = ${JSON.stringify(d.say)}, live = null, now = { t: 0 };
   var stage = document.querySelector('.stage').firstElementChild, voice = document.querySelector('.voice'), clock = document.querySelector('.clock');
   function draw() {
-    var t = now.t, i = 3;
-    if (!live) live = CyFun.scene.setup(stage);
-    live.draw(Math.min(t, D));
+    var t = now.t - ${lead}, i = 3;
+    if (t < 0 || t >= D) { if (live) live.clear(); live = null; t = D; }
+    else { if (!live) live = CyFun.scene.setup(stage); live.draw(t); }
     while (i && t < CyFun.CUTS[i] * D) i--;
     voice.textContent = say[i];
     clock.style.setProperty('--at', Math.min(1, t / D));

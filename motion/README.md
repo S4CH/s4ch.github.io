@@ -30,6 +30,7 @@ HyperFrames, GSAP or any video.
 - **Time is an instruction.** Every clip has four chapters, taking 1/8, 1/8, 1/4 and 1/2 of
   its length: opcode, registers, offset, immediate. The ticks on the seek bar are the cuts.
   The first two set the scene, the third does the work, the last shows the finding and holds.
+  The first two are short, so give them a line of seven words or fewer.
 - **One curve.** `ease()` leaves quickly and settles slowly. Scans and fills use `linear()`.
 - **Ochre marks the finding.** Never the only signal: a label or pattern says it too.
 - **Hatching means hidden or unknown.** Rules are 1px. Moving marks are 2px.
@@ -53,12 +54,14 @@ Needs Node 22.19 or newer, FFmpeg and Hugo.
 
 ```
 cd motion
-npm ci
+npm ci --ignore-scripts
+node node_modules/esbuild/install.js       # esbuild's own setup, the only one needed
 npm run render -- fruit portrait light     # one clip
 npm run render -- all all dark             # everything, dark
 ```
 
-Clips and a still of each finished figure land in `motion/renders/`, which git ignores.
+A clip opens on the finished figure, so the first frame works as a cover and the end meets the
+start when it loops. Clips and a still of each finished figure land in `motion/renders/`, which git ignores.
 Formats are `landscape` (1920x1080), `portrait` (1080x1350) and `vertical` (1080x1920). Each
 has its own layout. `npm run build` only writes the compositions, and
 `npm run preview -- build/fruit-portrait-light` opens one in HyperFrames Studio.
@@ -69,7 +72,7 @@ needs no account. On a new machine HyperFrames may download its own Chrome the f
 
 ## Why the site doesn't use the player or video
 
-Measured on 28 December 2026 with the kernel figure, on one Mac, against local servers. The
+Measured on 28 December 2026 with the first version of the kernel figure, on one Mac, against local servers. The
 phone rows use Chrome's 4x CPU slowdown and a slow 4G profile, not a real phone.
 
 | | HyperFrames Player | Video (H.264, 1440px) | Page HTML and a script |

@@ -8,7 +8,7 @@
 {{ partial (printf "motion/%s.html" .scene) . }}
   <div class="motion">
     <button type="button" class="motion-play"><span class="motion-verb">Play</span><span class="sr-only"> figure: {{ $m.title }}</span></button>
-    <div class="motion-track"><span class="motion-length">{{ $m.duration }} seconds, silent</span></div>
+    <div class="motion-track"><span class="motion-length" role="status">{{ $m.duration }} seconds, silent</span></div>
   </div>
   <figcaption><span class="cap">{{ $m.caption | markdownify }}</span></figcaption>
 </figure>
