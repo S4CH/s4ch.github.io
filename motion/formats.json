@@ -6,5 +6,5 @@
   },
   "lead": 0.8,
   "hold": 0.8,
-  "narrow": { "insn": ["portrait", "vertical"], "fruit": ["portrait", "vertical"], "belief": ["vertical"] }
+  "narrow": { "insn": ["portrait", "vertical"], "fruit": ["portrait", "vertical"] }
 }

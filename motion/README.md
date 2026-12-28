@@ -1,7 +1,7 @@
 # Motion figures
 
 A motion figure is an ordinary figure that can also be played. The page holds the finished
-drawing as HTML. Pressing play fetches one script of about 2 KB, which rewinds the drawing
+drawing as HTML. Pressing play fetches one script of about 2 KB (compressed), which rewinds the drawing
 and tells its story. At the end every trace of motion is removed again.
 
 HyperFrames renders the same scenes to video on your own machine. The website doesn't load
@@ -46,7 +46,9 @@ HyperFrames, GSAP or any video.
    Set styles through `styler()`, so `clear()` can take them off.
 4. Put the shortcode in an article and run `hugo server`.
 
-If the figure explains itself just as well standing still, leave it standing still.
+If the figure explains itself just as well standing still, leave out the script and the `say`
+lines. The shortcode then shows a plain figure with no controls. `belief` is one: it had a
+playable version, and two reviews found that the drawing said it all.
 
 ## Export clips
 
@@ -77,7 +79,7 @@ phone rows use Chrome's 4x CPU slowdown and a slow 4G profile, not a real phone.
 
 | | HyperFrames Player | Video (H.264, 1440px) | Page HTML and a script |
 |---|---|---|---|
-| Fetched on play | 471 KB | 726 KB | 2 KB |
+| Fetched on play | 471 KB | 726 KB | 2 KB, compressed |
 | Click to motion, desktop | 231 ms | 277 ms | 27 ms |
 | Click to motion, phone profile | 3,611 ms | 594 ms | 184 ms |
 | Main thread busy, desktop | 11.0% | 1.2% | 6.8% |

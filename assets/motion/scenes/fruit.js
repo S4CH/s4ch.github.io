@@ -1,14 +1,7 @@
 // How fruit names exposed 8,739 phishing domains.
-// One name, cut where its fruits join, turns into the habit behind it. The habit shrinks
-// into the first of 8,739 marks.
+// One name, cut where its fruits join, gives way to the habit behind it: a row of empty
+// slots. Filling those slots over and over is what found the 8,739.
 import { ease, linear, mount, styler } from '../engine.js';
-
-const nameOf = (parts) => {
-  const p = document.createElement('p');
-  p.className = 'm-name';
-  p.innerHTML = parts.map((x) => `<span>${x}</span>`).join('') + '<small>.surge[.]sh</small>';
-  return p;
-};
 
 export const scene = {
   setup(stage) {
@@ -18,15 +11,19 @@ export const scene = {
     const marks = stage.querySelector('.marks');
     const full = marks.querySelector('.marks-full');
     const rest = marks.querySelector('.marks-rest');
-    const first = marks.querySelector('.marks-first');
-    const rows = Math.round(full.offsetHeight / first.offsetHeight);
+    const rows = Math.round(full.offsetHeight / rest.offsetHeight);
 
-    const name = nameOf(['grapefruit', 'kiwi', 'lime']);
-    const habit = nameOf(['fruit', 'fruit', 'fruit']);
-    marks.append(name, habit);
+    const add = (className, html) => {
+      const p = document.createElement('p');
+      p.className = className;
+      p.innerHTML = html;
+      marks.append(p);
+      return p;
+    };
+    const name = add('m-name', '<span>grapefruit</span><span>kiwi</span><span>lime</span><small>.surge[.]sh</small>');
+    // Drawn as a form to fill in, so nobody takes it for another address.
+    const habit = add('m-habit', '<span>a fruit</span><span>a fruit</span><span>a fruit</span><small>three or four, some misspelled</small>');
     const cuts = [...name.querySelectorAll('span')];
-    habit.querySelectorAll('span').forEach((el) => el.style.setProperty('--cut', 1));
-    const drop = habit.offsetTop;
 
     return {
       draw(t) {
@@ -34,20 +31,16 @@ export const scene = {
         set(name, 'opacity', ease(t, 0, 0.5) * (1 - linear(t, 3.5, 3.8)));
         cuts.forEach((el) => set(el, '--cut', ease(t, 1.75, 2.5)));
 
-        // 3.5 to 7: the pattern without the particular fruits, then what it found.
-        const shrink = linear(t, 4.6, 5.2) ** 2;
-        set(habit, 'opacity', ease(t, 3.7, 4.1) * (1 - linear(t, 5.1, 5.25)));
-        set(habit, 'transform', `translateY(${-drop * shrink}px) scale(${1 - 0.985 * shrink})`);
-        set(marks, '--lead', ease(t, 5.1, 5.4));
-        set(first, 'opacity', linear(t, 5.05, 5.2));
-        // A whole row at a time, slow then fast.
-        const p = linear(t, 5.3, 6.6);
+        // 3.5 to 7: the habit without the particular fruits, then what it found. A whole
+        // row of marks at a time, slow then fast.
+        set(habit, 'opacity', ease(t, 3.7, 4.1) * (1 - linear(t, 5.1, 5.4)));
+        const p = linear(t, 5, 6.6);
         const n = Math.floor(p * p * (rows + 1));
         set(full, 'clip-path', `inset(0 0 ${100 - (100 * Math.min(rows, n)) / rows}% 0)`);
         set(rest, 'visibility', n > rows ? 'visible' : 'hidden');
 
         // 7 to 14: the multiplication, written out in order.
-        cells.forEach((el, i) => set(el, 'opacity', ease(t, [0.1, 7.1, 6.2, 8][i], [0.8, 7.8, 6.9, 8.6][i])));
+        cells.forEach((cell, i) => [...cell.children].forEach((el) => set(el, 'opacity', ease(t, [0.1, 7.1, 6.2, 8][i], [0.8, 7.8, 6.9, 8.6][i]))));
         sum.forEach((el, i) => set(el, 'opacity', ease(t, 8 + i * 0.9, 8.7 + i * 0.9)));
       },
       clear() { set.clear(); name.remove(); habit.remove(); },

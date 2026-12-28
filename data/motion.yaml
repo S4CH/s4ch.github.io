@@ -9,7 +9,7 @@ insn:
   title: The constant the kernel forgot to hide
   duration: 14
   say:
-    - "A BPF store is 64 bits."
+    - "Each of these instructions is 64 bits."
     - "These two carry the same constant."
     - "The blinding pass splits the first in three and masks the constant."
     - "It had no case for the second. The constant went through as written."
@@ -25,25 +25,17 @@ fruit:
   say:
     - "A colleague sends me one link."
     - "Three fruits, glued together."
-    - "I modelled the habit and generated more names. 8,739 were live."
+    - "I modelled the habit and generated more names. 8,739 were live."
     - "Each domain had the same 24 paths, one per brand. That makes 209,736 URLs."
   caption: >-
     One mark for each of the 8,739 live domains. Their order means nothing. The first three
     numbers were counted. The last is a multiplication: 8,739 domains × 24 paths. One of the
-    24 templates was dormant. Figures from the iZOOlogic report.
+    24 templates was dormant; its paths are included. Figures from the iZOOlogic report.
   source: "Figures: iZOOlogic report, October 2025"
   path: cyfun.dev/research/hunting-210k-phishing-urls
+# No script, so this one stands still.
 belief:
-  title: What should an agent believe?
-  duration: 16
-  say:
-    - "It all reaches the agent as text."
-    - "Some of it changes the plan."
-    - "So record where each piece came from, and who wrote it."
-    - "Then check authority separately. A web page can ask for a push. Here, only a person can grant one."
   caption: >-
     Knowing who wrote something helps an agent decide what to believe. A separate check on
     authority limits the damage when it believes the wrong thing. The example is invented to
     show the idea. It isn’t an experiment, or a diagram of Hematron.
-  source: "Concept diagram with an invented example"
-  path: cyfun.dev

@@ -65,5 +65,5 @@ Fonts are self-hosted: Source Serif 4 and IBM Plex Mono, both under the SIL Open
 
 ## Motion figures
 
-Three figures can be played. `motion/README.md` explains how they work, how to add one and how to
+Some figures can be played. `motion/README.md` explains how they work, how to add one and how to
 export clips. Hugo builds everything the site needs; the Node workspace in `motion/` is only for exports.
