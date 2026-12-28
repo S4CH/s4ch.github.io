@@ -22,13 +22,13 @@ export const scene = {
     const words = document.createElement('span');
     words.className = 'm-words';
     words.textContent = reads[3][2].textContent;
-    // One request for each row, waiting at the edge of its decision.
+    // One request for each row. It rides the rule under the row, clear of the text.
     const line = at(acts[1][1]).x;
     const asks = [1, 2].map((i) => {
       const el = document.createElement('i');
       el.className = 'm-ask';
       const d = at(acts[i][0]), a = at(acts[i][2]);
-      return { el, x: d.x + 14, y: d.y + d.h - 14, end: i === 1 ? line + at(acts[1][1]).w - 24 : line - 12, down: i === 1 && a.y > d.y + 1 ? a.y + a.h / 2 - 5 - (d.y + d.h - 14) : 0 };
+      return { el, x: d.x + 14, y: d.y + d.h - 5, end: i === 1 ? line + at(acts[1][1]).w - 24 : line - 12, down: i === 1 && a.y > d.y + 1 ? a.y + a.h / 2 - 5 - (d.y + d.h - 5) : 0 };
     });
     stage.append(words, ...asks.map((a) => a.el));
 
