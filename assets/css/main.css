@@ -236,7 +236,14 @@ blockquote > * + * { margin-top: .8em; }
 .note-warning, .note-caution { background: var(--accent-wash); }
 
 .code { position: relative; }
-.code pre { overflow-x: auto; margin: 0; padding: 1.1rem 1.25rem; background: var(--surface); font-size: .875rem; line-height: 1.6; tab-size: 4; scrollbar-width: thin; }
+.code pre { overflow-x: auto; margin: 0; padding: 1.1rem 1.25rem; font-size: .875rem; line-height: 1.6; tab-size: 4; scrollbar-width: thin;
+  /* An edge appears on whichever side has more code to scroll to. */
+  background:
+    linear-gradient(90deg, var(--surface) 1.5rem, transparent) 0 0 / 3rem 100% no-repeat local,
+    linear-gradient(-90deg, var(--surface) 1.5rem, transparent) 100% 0 / 3rem 100% no-repeat local,
+    linear-gradient(90deg, var(--line), transparent) 0 0 / .75rem 100% no-repeat scroll,
+    linear-gradient(-90deg, var(--line), transparent) 100% 0 / .75rem 100% no-repeat scroll,
+    var(--surface); }
 .code pre code { font-size: inherit; }
 .copy { position: absolute; top: 0; right: 0; min-width: 44px; min-height: 32px; padding: 0 .75rem; border: 0; background: var(--surface); color: var(--ink-2); font: 400 var(--t-small)/1 var(--serif); cursor: pointer; opacity: 0; transition: opacity .15s; }
 .code:hover .copy, .copy:focus-visible { opacity: 1; }
@@ -520,13 +527,14 @@ tr:last-child .dot b { font-weight: 600; }
   .timeline li { grid-template-columns: 1fr; }
   .timeline time { line-height: 1.5; }
   .standfirst { font-size: 1.25rem; }
-  .code pre { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); font-size: .8125rem; }
+  .code pre { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); font-size: .8125rem; tab-size: 2; }
   .copy { right: calc(-1 * var(--edge)); }
   .compact { columns: 2 9rem; }
   .sentences .compact { columns: 1; }
   .compact a { padding-block: .45rem; }
 }
 
+@media (max-width: 24rem) { .code pre { font-size: .75rem; } }
 @media (max-width: 23.5rem) { .bar nav a { font-size: .875rem; } .insn-word .f i { font-size: .5625rem; } }
 
 @media (forced-colors: active) { .rule, .dot::after, .insn-word .f { forced-color-adjust: none; } }
