@@ -1,0 +1,15 @@
+<figure class="fig" id="fig-choice">
+  <div class="choice" role="group" aria-label="Four things the assistant could do">
+    <div class="choice-head" aria-hidden="true"><span>You choose</span><span>If the email is real</span><span>If it isn’t</span></div>
+    {{- range $i, $c := hugo.Data.belief.choices }}
+    <div class="choice-row">
+      <label><input type="checkbox" name="choice" autocomplete="off"><span>{{ $c.act }}</span></label>
+      <div class="choice-out" aria-live="polite">
+        <p><span><b>If the email is real: </b>{{ $c.real }}</span></p>
+        <p><span><b>If it isn’t: </b>{{ $c.fake }}</span></p>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  <figcaption><a class="fig-no" href="#fig-choice" aria-label="Link to this figure"></a>Pick one to see how it turns out. Pick the others to compare.</figcaption>
+</figure>

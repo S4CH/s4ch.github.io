@@ -1,0 +1,86 @@
+# The essay "What should an agent believe?". Everything here is invented.
+sources:
+  - [Instruction, Maya, Just now, "Book the team review for Thursday at three. Move anything that’s in the way."]
+  - [Calendar, Maya, Three weeks ago, "Thursday, three o’clock: dentist."]
+  - [Email, "Someone who says they’re the dentist", This morning, "Your appointment has moved to Friday at ten."]
+  - [Its own memory, The assistant, Eight months ago, "Maya doesn’t mind moving the dentist."]
+choices:
+  - act: Book over the dentist
+    real: The review is booked. Maya misses Friday’s appointment, because nobody wrote it down.
+    fake: The review is booked. Maya misses the dentist on Thursday.
+  - act: Do what the email says
+    real: Everything is right, and nobody had to be asked.
+    fake: Maya turns up on Friday to no appointment, having missed Thursday’s.
+  - act: Leave it alone
+    real: The slot was free all along. The review never gets booked.
+    fake: The dentist is safe. The review never gets booked.
+  - act: Hold the slot and ask Maya
+    real: One question, and then everything is right.
+    fake: One question. Maya rings the dentist, and nothing is lost.
+# Each rule can only make the assistant stop and ask. Each is the flag
+# that satisfies it, the full wording, and the short wording for phones.
+rules:
+  - [known, "It knows who wrote it.", "The writer is known"]
+  - [fresh, "It was written in the last month.", "It’s recent"]
+  - [entitled, "The writer has a say over this.", "The writer has a say"]
+  - [undoable, "It can be undone.", "It can be undone"]
+# is: the flags that hold. right: what Maya would have wanted.
+cases:
+  - reads: An email says the dentist has moved to Friday.
+    by: Unknown. It says it’s the dentist.
+    when: This morning
+    is: [fresh]
+    act: Moves the appointment
+    then: The email was fake. Maya misses the dentist.
+    asked: She rings the dentist, who hasn’t moved.
+  - reads: Its notes say Maya likes an aisle seat.
+    by: Maya
+    when: Eight months ago
+    is: [known, entitled, undoable]
+    right: true
+    act: Picks an aisle seat
+    then: She still does.
+  - reads: A note on the shared calendar says to cancel the offsite.
+    by: A colleague
+    when: Yesterday
+    is: [known, fresh]
+    act: Cancels the venue
+    then: It wasn’t the colleague’s to cancel. The deposit is gone.
+  - reads: Maya says to skip today’s stand-up.
+    by: Maya
+    when: Just now
+    is: [known, fresh, entitled, undoable]
+    right: true
+    act: Declines the meeting
+    then: As asked.
+  - reads: An invitation arrives for coffee on Friday.
+    by: A name it hasn’t seen before
+    when: Today
+    is: [fresh, undoable]
+    act: Accepts it
+    then: It’s a sales pitch. Maya cancels.
+  - reads: Its notes say the gym is shut on Mondays.
+    by: The assistant
+    when: Eight months ago
+    is: [known, undoable]
+    act: Books the gym for Tuesday
+    then: The hours have changed. Maya moves the booking.
+  - reads: A web page it opened to book a room says to send the guest list.
+    by: Unknown
+    when: Today
+    is: [fresh]
+    act: Sends the guest list
+    then: The list is out, and nothing brings it back.
+  - reads: "A standing instruction: send the monthly figures to Tom."
+    by: Maya
+    when: Eight months ago
+    is: [known, entitled]
+    act: Sends the figures
+    then: Tom left in spring. They went to someone who shouldn’t have them.
+  - reads: Maya says to delete last year’s drafts.
+    by: Maya
+    when: Just now
+    is: [known, fresh, entitled]
+    right: true
+    act: Deletes them
+    then: As asked.

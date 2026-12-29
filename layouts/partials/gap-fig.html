@@ -1,0 +1,9 @@
+{{- /* Two rows that should have matched. See data/chronicles.yaml. */ -}}
+{{- $parts := .parts -}}{{- $mark := .mark | default "the gap" -}}
+<dl class="gap-fig" style="--parts:{{ .widths | safeCSS }}">
+  <dt class="parts-label" aria-hidden="true"></dt><dd class="parts" aria-hidden="true">{{ range $parts }}<span>{{ . }}</span>{{ end }}</dd>
+  {{- range .rows }}{{ $marks := split (index . 1) "" }}{{ $on := slice }}
+  {{- range $i, $p := $parts }}{{ if ne (index $marks $i) "." }}{{ $on = $on | append (printf "%s%s" $p (cond (eq (index $marks $i) "o") (printf " (%s)" $mark) "")) }}{{ end }}{{ end }}
+  <dt>{{ index . 0 }}</dt><dd>{{ range $i, $p := $parts }}{{ $m := index $marks $i }}<span class="{{ if eq $m "x" }}on{{ else if eq $m "o" }}miss{{ end }}">{{ if eq $i 0 }}<b class="sr-only">{{ delimit $on ", " }}</b>{{ end }}{{ if eq $m "o" }}<small aria-hidden="true">{{ $mark }}</small>{{ end }}</span>{{ end }}</dd>
+  {{- end }}
+</dl>

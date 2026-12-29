@@ -1,0 +1,26 @@
+{{- /* The essay's week under four of its rules, worked out from data/belief.yaml. */ -}}
+{{- $rows := slice
+  (dict "m" "No checks" "on" slice)
+  (dict "m" "It knows who wrote it, and it’s recent" "on" (slice "known" "fresh"))
+  (dict "m" "The writer has a say over it" "on" (slice "entitled"))
+  (dict "m" "It can be undone" "on" (slice "undoable")) -}}
+<figure class="fig fig-yield fig-week">
+  <table>
+    <thead><tr><th scope="col">Checks first</th><th scope="col">Mistakes</th><th scope="col">Its week, one box per decision</th></tr></thead>
+    <tbody>
+    {{- range $row := $rows }}
+      {{- $marks := slice }}{{ $harm := 0 }}{{ $slip := 0 }}{{ $asked := 0 }}{{ $right := 0 }}
+      {{- range hugo.Data.belief.cases }}
+        {{- $is := .is }}{{ $asks := false }}
+        {{- range $row.on }}{{ if not (in $is .) }}{{ $asks = true }}{{ end }}{{ end }}
+        {{- if $asks }}{{ $marks = $marks | append "asked" }}{{ $asked = add $asked 1 }}
+        {{- else if .right }}{{ $marks = $marks | append "right" }}{{ $right = add $right 1 }}
+        {{- else if in $is "undoable" }}{{ $marks = $marks | append "slip" }}{{ $slip = add $slip 1 }}
+        {{- else }}{{ $marks = $marks | append "harm" }}{{ $harm = add $harm 1 }}{{ end }}
+      {{- end }}
+      <tr><th scope="row">{{ .m }}</th><td>{{ with $harm }}{{ . }} permanent{{ end }}{{ if and $harm $slip }}, {{ end }}{{ with $slip }}{{ . }} reversible{{ end }}</td><td><span class="sr-only">{{ $asked }} {{ cond (eq $asked 1) "question" "questions" }}, {{ $right }} right</span><span class="tally-marks" aria-hidden="true">{{ range $marks }}<i class="{{ . }}"></i>{{ end }}</span></td></tr>
+    {{- end }}
+    </tbody>
+  </table>
+  <figcaption>× is a permanent mistake, grey a reversible one, ? a question to its owner, and an empty box is right. The week and its outcomes are invented.</figcaption>
+</figure>

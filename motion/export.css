@@ -28,9 +28,23 @@ html, body { margin: 0; overflow: hidden; background: var(--paper); }
 /* Phone apps cover the top and bottom of a vertical video. */
 .vertical .sheet { padding-block: 5.5rem 6.25rem; }
 
-/* Fields of 8,739 marks that fit each frame, on whole device pixels. */
-.landscape .fruit > * { --p: 5.625px; --cols: 147; --rows: 59; --rest: 66; }
-.portrait .fruit > * { --p: 3.5px; --cols: 138; --rows: 63; --rest: 45; }
-.vertical .fruit > * { --p: calc(8px / 2.2); --cols: 119; --rows: 73; --rest: 52; }
+/* The field: marks on whole device pixels in every frame. On tall frames the count tells
+   the story, so the title steps aside and the number sits beside its sentence. */
+.landscape .field > * { --p: calc(7px / 1.6); }
+.landscape .field-read { width: 44%; }
+.portrait .field > * { --p: 4px; }
+.vertical .field > * { --p: calc(10px / 2.2); }
+:is(.portrait, .vertical) :has(> .stage-field) h1 { display: none; }
+:is(.portrait, .vertical) :has(> .stage-field) { grid-template-rows: auto 1fr auto auto; }
+:is(.portrait, .vertical) .field-read { display: grid; grid-template-columns: 13.5rem 1fr; align-content: start; min-height: 9.5rem; padding: 0; }
+:is(.portrait, .vertical) .field-kind { grid-column: 1 / -1; }
+:is(.portrait, .vertical) .field-n { grid-row: 2 / 4; margin: 0; font-size: 3.375rem; }
+:is(.portrait, .vertical) .field-say { padding-top: .2rem; font-size: 1.0625rem; line-height: 1.3; }
+:is(.portrait, .vertical) .field-key { grid-column: 2; margin-top: .4rem; }
+/* The last frame: one sentence, and where to read the rest. */
+.closing { position: absolute; inset: 0; display: grid; align-content: center; gap: 1.5rem; padding: 3rem; background: var(--paper); opacity: 0; }
+.closing b { max-width: 24em; font-weight: 400; font-size: 2rem; line-height: 1.22; letter-spacing: -.012em; text-wrap: balance; }
+.closing span { color: var(--ink-2); font-size: .9375rem; }
+:is(.portrait, .vertical) .closing { padding: 1.75rem; }
 .portrait .stage-insn { zoom: 1.08; }
 :is(.portrait, .vertical) .stage-insn .f i { font-size: .75rem; }

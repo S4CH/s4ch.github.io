@@ -1,0 +1,9 @@
+<figure class="fig" id="fig-sources">
+  <div class="rec">
+    <table>
+      <thead><tr><th scope="col">Source</th><th scope="col">Written by</th><th scope="col">When</th><th scope="col">What it says</th></tr></thead>
+      <tbody>{{ range hugo.Data.belief.sources }}<tr>{{ range $i, $c := . }}{{ if $i }}<td>{{ $c }}</td>{{ else }}<th scope="row">{{ $c }}</th>{{ end }}{{ end }}</tr>{{ end }}</tbody>
+    </table>
+  </div>
+  <figcaption><a class="fig-no" href="#fig-sources" aria-label="Link to this figure"></a>Everything the assistant has to go on. Maya, the assistant and the dentist are invented.</figcaption>
+</figure>

@@ -1,0 +1,60 @@
+# Failure Chronicles, oldest first. The number is the position in this list, so only append.
+# Everything here restates the article it points at. Don't add a detail the article doesn't have.
+#   parts    what the two rows are divided into; `widths` are grid columns for them
+#   rows     name, then one letter per part: x covered, o the gap (ochre), . not covered
+#   mark     what the ochre part is called. Default: the gap
+#   same     an earlier report with the same lesson, and what they share
+reports:
+  - page: /blog/empty-file-not-more-cpu
+    system: Virtual machine images
+    looked: Netplan hadn't been applied, and SSH was closed.
+    was: My image build had deleted one file, `/etc/machine-id`. Without it there was no DHCP lease, and everything after that waited.
+    keep: Start from the first error, and test beside a machine you know is good.
+    parts: [No machine ID, No lease, Cloud-init waits, No netplan, No SSH]
+    widths: 1fr 1fr 1fr 1fr 1fr
+    mark: cause
+    rows:
+      - [Where it looked broken, "...xx"]
+      - [Where it broke, "o...."]
+  - page: /blog/absence-is-not-evidence
+    system: Kubernetes cleanup job
+    looked: Labs worked for a few minutes, then returned 404.
+    was: Dev's cleanup job was deleting production's labs, because it had no record of them.
+    keep: A missing row is never permission to delete.
+    parts: [Dev, Production]
+    widths: 1fr 1fr
+    rows:
+      - [What it knew about, "x."]
+      - [What it could delete, "xo"]
+  - page: /blog/terminal-could-delete-its-own-firewall
+    system: Browser terminals
+    looked: Nothing looked wrong. Flushing the firewall gave no error.
+    was: The player's shell still held the privilege that had loaded the firewall at startup.
+    keep: Ask when a process needs a privilege, and whether it still has it afterwards.
+    parts: [Startup, The player’s session]
+    widths: 1fr 4fr
+    rows:
+      - [Needed the privilege, "x."]
+      - [Had the privilege, "xo"]
+    same:
+      no: 2
+      text: "Permission was wider than it should have been both times: there it covered an environment the job knew nothing about, here a session that had no use for it."
+  - page: /blog/alignment-is-a-difficulty-knob
+    system: AI targets
+    looked: The verifier passed six out of six, and no player could solve the box.
+    was: The verifier checked that the model worked. Nothing checked that it would still leak the secret, and a safer model didn't.
+    keep: Whether it runs and whether it can be solved are separate tests.
+    parts: [The model answers, The box can be solved]
+    widths: 1fr 1fr
+    rows:
+      - [What we tested, "x."]
+      - [What players needed, "xo"]
+    same:
+      no: 1
+      text: "The evidence pointed the wrong way both times. In No. 1 almost everything pointed at netplan. Here, every test was green."
+kernel:
+  parts: [Ordinary stores, Arena stores]
+  widths: 1fr 1fr
+  rows:
+    - [What the pass knew, "x."]
+    - [What reached it, "xo"]

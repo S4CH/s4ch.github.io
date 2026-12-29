@@ -1,0 +1,3 @@
+{{- $id := printf "note-%d" .Ordinal -}}
+<span class="mn"><span class="mn-wide">{{ .Get 0 }}</span><button type="button" class="mn-term" aria-expanded="false" aria-controls="{{ $id }}">{{ .Get 0 }}</button><span class="mn-body" id="{{ $id }}" role="note">{{ .Inner | strings.TrimSpace | .Page.RenderString }}</span></span>
+{{- /**/ -}}
