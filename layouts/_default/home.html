@@ -40,15 +40,4 @@
   </ul>
   <p class="more grid"><a href="/blog/">All writing</a></p>
 </section>
-
-<section class="wrap block" aria-labelledby="currently">
-  <h2 class="label" id="currently">Currently</h2>
-  <div class="grid">
-    <dl class="currently">
-      {{- range hugo.Data.currently }}
-      <div><dt>{{ .title | markdownify }}</dt><dd>{{ .text | $.RenderString }}</dd></div>
-      {{- end }}
-    </dl>
-  </div>
-</section>
 {{- end }}

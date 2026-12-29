@@ -1,6 +1,4 @@
 {{- /* The site's rule: a 64-bit BPF instruction word, ticked at its field
-       boundaries (code 8, registers 8, offset 16, immediate 32). The page grid
+       boundaries (opcode 8, registers 8, offset 16, immediate 32). The page grid
        uses the same proportions. */ -}}
-<div class="rule{{ if .labels }} rule-labelled{{ end }}" aria-hidden="true">
-  {{- if .labels }}<span>code</span><span>regs</span><span>offset</span><span>immediate</span>{{ end -}}
-</div>
+<span class="rule" aria-hidden="true"></span>

@@ -1,0 +1,32 @@
+{{- $b := hugo.Data.belief }}
+{{- $js := resources.Get "js/belief.js" | minify | fingerprint }}
+<figure class="fig" id="fig-rules">
+  <div class="week">
+   <div class="week-head">
+    <fieldset class="rules">
+      <legend>Act without asking only if…</legend>
+      {{- range $b.rules }}
+      <label><input type="checkbox" name="{{ index . 0 }}" autocomplete="off"><span class="long">{{ index . 1 }}</span><span class="short">{{ index . 2 }}</span></label>
+      {{- end }}
+    </fieldset>
+    <div class="tally">
+      <div class="tally-marks" aria-hidden="true">{{ range $b.cases }}<i></i>{{ end }}</div>
+      <p class="tally-sum" role="status"></p>
+    </div>
+   </div>
+    <ol class="cases">
+      {{- range $b.cases }}
+      {{- $is := .is }}{{ $kind := cond (default false .right) "right" (cond (in $is "undoable") "slip" "harm") }}
+      <li data-fails="{{ range $b.rules }}{{ if not (in $is (index . 0)) }}{{ index . 0 }} {{ end }}{{ end }}" data-kind="{{ $kind }}">
+        <div class="case-reads"><p>{{ .reads }}</p><p class="case-by">{{ strings.TrimSuffix "." .by }}. {{ .when }}.</p></div>
+        <div class="case-out">
+          <p class="acts"><b>{{ .act }}.</b> {{ .then }}{{ if eq $kind "harm" }} <em>Can’t be undone.</em>{{ end }}</p>
+          <p class="asks"><b>Asks Maya.</b> {{ with .asked }}{{ . }}{{ else }}{{ if eq $kind "right" }}She wanted it anyway.{{ else }}She says no.{{ end }}{{ end }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+  <figcaption><a class="fig-no" href="#fig-rules" aria-label="Link to this figure"></a>Nine moments in an invented week. The outcomes are fixed: nothing here runs a model, and nothing you choose leaves the page.</figcaption>
+</figure>
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

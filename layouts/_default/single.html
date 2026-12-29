@@ -1,6 +1,7 @@
 {{- define "main" }}
 {{- $kind := partial "kind.html" . }}
 {{- $toc := "" }}
+{{- $no := 0 }}{{- range $i, $r := hugo.Data.chronicles.reports }}{{ if eq $r.page $.Path }}{{ $no = add $i 1 }}{{ end }}{{ end }}
 {{- if and (ne .Params.showtoc false) (gt .WordCount 600) (gt (len (findRE `<li>` .TableOfContents)) 2) }}
   {{- $toc = replaceRE `(?s)^<nav id="TableOfContents">(.*)</nav>$` "$1" .TableOfContents | safeHTML }}
 {{- end }}
@@ -14,7 +15,7 @@
       {{- else if gt .Date.Year 2021 }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}{{ end }}
       <span>{{ .ReadingTime }} min read</span>
       {{- with .Params.platform }}<span>{{ if eq $.Type "writeups" }}<a href="{{ $.Parent.RelPermalink }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ with $.Params.difficulty }}, {{ . }}{{ end }}</span>{{ end }}
-      {{- range .GetTerms "series" }}{{ if ne (lower .LinkTitle) (lower ($.Params.platform | default "")) }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      {{- range .GetTerms "series" }}{{ if ne (lower .LinkTitle) (lower ($.Params.platform | default "")) }}<a href="{{ .RelPermalink }}{{ with $no }}#no-{{ . }}{{ end }}">{{ .LinkTitle }}{{ with $no }}, No. {{ . }}{{ end }}</a>{{ end }}{{ end }}
     </div>
     <h1{{ if gt (len .Title) 60 }} class="long"{{ end }}>{{ .Title | markdownify }}</h1>
     {{- if in (slice "blog" "research") .Type }}
@@ -30,13 +31,26 @@
     </div>
     <div class="prose">
       {{- with $toc }}<details class="toc-inline"><summary>Contents</summary><nav aria-label="Contents">{{ . }}</nav></details>{{ end }}
-      {{- with .Params.correction }}<aside class="note" aria-label="Correction"><p class="note-label">Correction</p><p>{{ . | $.RenderString }}</p></aside>{{ end }}
+      {{- with .Params.correction }}<aside class="note" aria-label="Correction"><p class="note-label">Correction</p>{{ . | $.RenderString (dict "display" "block") }}</aside>{{ end }}
       {{- $content := replaceRE `<input checked="" disabled="" type="checkbox">` `<span aria-hidden="true">✓</span><span class="sr-only">Done:</span>` .Content | safeHTML }}
       {{- if .Store.Get "labs" }}<p class="lab-note">The lab machines in this writeup are offline, so their addresses aren’t linked.</p>{{ end }}
+      {{- with $no }}
+      <figure class="fig article-gap">{{ partial "gap-fig.html" (index hugo.Data.chronicles.reports (sub . 1)) }}<figcaption>Every report in <a href="/series/failure-chronicles/">Failure Chronicles</a> is drawn this way. Ochre <i class="swatch"></i> marks the part we missed.</figcaption></figure>{{ end }}
       {{ $content }}
       {{- if and (eq .Type "writeups") .Parent }}<p class="up">Back to <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> or <a href="/writeups/">all CTF writeups</a>.</p>{{ end }}
+      {{- with $no }}{{ $all := hugo.Data.chronicles.reports }}
+      <nav class="series-nav" aria-label="Failure Chronicles">
+        {{- range slice (dict "n" (sub . 1) "l" "Before this") (dict "n" (add . 1) "l" "After this") }}
+        {{- if and (ge .n 1) (le .n (len $all)) }}{{ $n := .n }}{{ $l := .l }}{{ with site.GetPage (index $all (sub .n 1)).page }}
+        <p><span>{{ $l }}, No. {{ $n }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ else }}
+        <p>{{ if lt .n 1 }}<span>The first report</span>{{ else }}<span>The latest report</span>{{ end }}<a href="/series/failure-chronicles/">See them side by side</a></p>{{ end }}
+        {{- end }}
+      </nav>{{ end }}
       {{ partial "cite.html" . }}
-      {{- with .Params.related }}
+      {{- /* The series links already name the reports either side. */ -}}
+      {{- $beside := slice }}{{ if $no }}{{ range $i, $r := hugo.Data.chronicles.reports }}{{ if or (eq $i (sub $no 2)) (eq $i $no) }}{{ $beside = $beside | append $r.page }}{{ end }}{{ end }}{{ end }}
+      {{- $related := slice }}{{ range .Params.related }}{{ if not (in $beside .) }}{{ $related = $related | append . }}{{ end }}{{ end }}
+      {{- with $related }}
       <section class="related" aria-labelledby="related">
         <h2 id="related">Related</h2>
         <ul>{{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}{{ errorf "related page %q not found on %s" . $.Path }}{{ end }}{{ end }}</ul>

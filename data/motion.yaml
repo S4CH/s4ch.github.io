@@ -1,10 +1,13 @@
 # Motion figures. One entry per scene; see motion/README.md.
-#   duration   seconds. The four chapters always take 1/8, 1/8, 1/4 and 1/2 of it,
+#   duration   seconds. Four-step figures give their steps 1/8, 1/8, 1/4 and 1/2 of it,
 #              the proportions of a BPF instruction.
 #   say        one line per chapter, shown in place of the caption during playback. The first two
 #              chapters are short: keep those lines to seven words or fewer.
+#   steps      instead of `say`, for a scene that writes its own words beside the drawing.
 #   caption    explains the finished figure on its own. Markdown.
 #   source     printed on exported clips.
+#   closing    optional last line of an exported clip, on a frame of its own.
+#   film       optional list of the steps an exported clip uses, counting from 0.
 insn:
   title: The constant the kernel forgot to hide
   duration: 14
@@ -19,20 +22,62 @@ insn:
     case for the second.
   source: "CVE-2026-23417, patched upstream in March 2026"
   path: cyfun.dev/research/cve-2026-23417
-fruit:
+field:
   title: How fruit names exposed 8,739 phishing domains
-  duration: 14
-  say:
-    - "A colleague sends me one link."
-    - "Three fruits, glued together."
-    - "I modelled the habit and generated more names. 8,739 were live."
-    - "Each domain had the same 24 paths, one per brand. That makes 209,736 URLs."
+  # Shown beside the drawing. `kind` says where the number comes from; `key` explains the ochre.
+  # `count` is how many marks to draw and `secs` how long the step takes: about a second,
+  # plus a quarter of a second a word. `view: gone` marks the step where the marks go.
+  steps:
+    - kind: Reported to me
+      n: "1"
+      count: 1
+      secs: 4
+      say: "A colleague sends me one link. Its name is three fruits glued together."
+    - kind: Counted
+      n: "9"
+      count: 9
+      secs: 3.6
+      say: "An hour of trying names by hand finds nine live domains."
+      key: "The one link, to scale"
+    - kind: Counted
+      n: "36"
+      count: 36
+      secs: 3.4
+      say: "A word list finds 36 in three hours."
+      key: "Nine, to scale"
+    - kind: Counted
+      n: "115"
+      count: 115
+      secs: 3.6
+      say: "Adding typos to the list finds 115 in five hours."
+      key: "36, to scale"
+    - kind: Counted
+      n: "8,739"
+      count: 8739
+      secs: 6
+      say: "Some fruits follow others more often than chance. A model of that habit finds 8,739 in about four and a half days."
+      key: "The previous count, to scale"
+    - kind: Calculated
+      n: "209,736"
+      count: 209736
+      secs: 6
+      say: "8,739 domains × 24 paths, one of them dormant. Multiplied, not counted: each mark is now a path."
+      key: "8,739, to scale"
+    - kind: Reported outcome
+      n: "48 hours"
+      count: 8739
+      view: gone
+      secs: 4.2
+      say: "After the takedown began, Surge.sh removed all 8,739 domains."
   caption: >-
-    One mark for each of the 8,739 live domains. Their order means nothing. The first three
-    numbers were counted. The last is a multiplication: 8,739 domains × 24 paths. One of the
-    24 templates was dormant; its paths are included. Figures from the iZOOlogic report.
+    At rest, one mark for each of the 8,739 live domains, in no particular order. Step through to see how
+    the count grew. Each larger count pulls the view back to fit, and ochre shows the count before it at the new
+    scale. Figures from the iZOOlogic report.
   source: "Figures: iZOOlogic report, October 2025"
   path: cyfun.dev/research/hunting-210k-phishing-urls
+  # The exported film: which steps it shows, and its last words. The page uses neither.
+  film: [0, 1, 2, 4, 6]
+  closing: They varied the names so nobody could match them. The variation had a pattern.
 # No script, so this one stands still.
 belief:
   caption: >-

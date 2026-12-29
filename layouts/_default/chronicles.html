@@ -1,0 +1,34 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- $all := hugo.Data.chronicles.reports }}
+{{- range .Pages }}{{ $path := .Path }}{{ if not (where $all "page" $path) }}{{ errorf "%s is in Failure Chronicles but not in data/chronicles.yaml" $path }}{{ end }}{{ end }}
+<div class="wrap">
+  {{- range $i := seq (len $all) 1 }}{{ $r := index $all (sub $i 1) }}{{ with site.GetPage $r.page }}
+  <article class="chron grid" id="no-{{ $i }}">
+    <p class="margin"><span class="no">No. {{ $i }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time><span>{{ $r.system }}</span></p>
+    <div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h2>
+      {{ partial "gap-fig.html" $r }}
+      <dl class="chron-facts">
+        <div><dt>What it looked like</dt><dd>{{ $r.looked | markdownify }}</dd></div>
+        <div><dt>What it was</dt><dd>{{ $r.was | markdownify }}</dd></div>
+        <div><dt>What I kept</dt><dd>{{ $r.keep | markdownify }}</dd></div>
+      </dl>
+      {{- with $r.same }}<p class="chron-same">Read with <a href="#no-{{ .no }}">No. {{ .no }}</a>. {{ .text }}</p>{{ end }}
+    </div>
+  </article>
+  {{- else }}{{ warnf "chronicles: page %q not found. It may be a draft or dated in the future." $r.page }}{{ end }}{{ end }}
+</div>
+{{- with site.GetPage "/research/CVE-2026-23417" }}
+<div class="coda"><div class="wrap">
+  <section class="chron grid" aria-labelledby="kernel">
+    <p class="margin">Not a chronicle</p>
+    <div>
+      <h2 id="kernel"><a href="{{ .RelPermalink }}">The same drawing, in the Linux kernel</a></h2>
+      {{ partial "gap-fig.html" hugo.Data.chronicles.kernel }}
+      <p class="chron-same">This one is a bug I found in someone else’s code. The pass that hides constants had no case for a new kind of store, so it let the store through and said nothing. The cleanup job in <a href="#no-2">No. 2</a> met something it didn’t recognise and deleted it. Neither reported it.</p>
+    </div>
+  </section>
+</div></div>
+{{- end }}
+{{- end }}

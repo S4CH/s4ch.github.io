@@ -1,0 +1,15 @@
+{{- /* The rule under the header opens to show what it measures: the instruction from
+       CVE-2026-23417, drawn on the page's own columns. Plain <details>, so there is no script. */ -}}
+<details class="rule-wrap wrap">
+  <summary>{{ partial "rule.html" . }}<span>Why this page looks like this</span></summary>
+  <div class="scale">
+    <div class="insn-word" role="img" aria-label="A 64-bit BPF instruction: opcode 0xa2 in the first 8 bits, registers in the next 8, an offset in the next 16, and a constant in the last 32.">
+      <span class="f"><code>0xa2</code></span><span class="f"><i>dst</i><i></i></span><span class="f">offset</span><span class="f imm bare"><b>constant, as written</b></span>
+    </div>
+    <div class="scale-words grid">
+      <p>This is one BPF instruction, 64 bits long. BPF programs run inside the Linux kernel. <span class="wide">The page is ruled to match. Notes sit in the first 16 bits.</span><span class="thin">On a wide screen the page is ruled to match, with notes in the first 16 bits and text from there on.</span></p>
+      <p class="wide">The text starts at bit 16.</p>
+      <p>The first 32 bits say what to do and where. The last 32 hold a number picked by whoever wrote the program. The kernel can be told to mask it. For this instruction it forgot, until <a href="/research/cve-2026-23417/">I found the gap and sent the fix</a>.</p>
+    </div>
+  </div>
+</details>

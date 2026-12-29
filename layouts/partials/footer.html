@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="wrap">
-    {{ partial "rule.html" (dict "labels" false) }}
+    {{ partial "rule.html" . }}
     <div class="grid">
       <p class="foot-name">Sachin Kumar<br><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
       <ul class="foot-links">
@@ -11,7 +11,6 @@
         <li><a href="/archives/">Archive</a></li>
         <li><a href="/writeups/">CTF writeups</a></li>
       </ul>
-      {{- if .IsHome }}<p class="colophon">The page grid copies the layout of a BPF instruction: 8 bits of opcode, 8 of registers, 16 of offset, 32 of immediate.</p>{{ end }}
     </div>
   </div>
 </footer>
