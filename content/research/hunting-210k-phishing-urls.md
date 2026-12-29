@@ -58,7 +58,7 @@ So the domains were disposable. Reporting one removed one. The operators could m
 
 The names joined three or four fruits, often with a deliberate typo, like `maandarin`. Trying every combination of 847 fruits, with typos, was hopeless. But the names weren't random. Some fruits followed others far more often than chance.
 
-That's what a {{< note "Markov chain" >}}A model that picks each next item by looking only at the one before. Here: after this fruit, which fruit usually comes?{{< /note >}} models. I trained one on the domains I already had, used it to generate likely names, and mutated those with small edits to imitate the typos. Each round fed the next. The final list held 33,041,287,872 different names. Running it across a distributed lab took about four and a half days.
+That's what a {{< note "Markov chain" >}}A model that picks each next item by looking only at the one before. Here: after this fruit, which fruit usually comes?{{< /note >}} models. I trained one on the domains I already had, used it to generate likely names, and mutated those with small edits to imitate the typos. Each round fed the next. The final list held 33,041,287,872 different names. Running it across a distributed lab took roughly four to five days.
 
 {{< figure-yield >}}
 

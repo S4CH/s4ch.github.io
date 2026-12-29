@@ -70,12 +70,29 @@
     clearTimeout(timer);
     timer = setTimeout(function () { tool.share.textContent = 'Share this setup'; said.textContent = ''; }, 2000);
   }
-  function show() { history.replaceState(null, '', link()); tell('Link is in the address bar'); }
+
+  // Every history entry remembers its setup, so Back and Forward can return to it.
+  var shares = /^#rules=/, onShared = false;
+  function keep(url) {
+    try { history.replaceState({ rules: chosen() }, '', url || location.href); } catch (e) { /* Safari refuses a long burst of these */ }
+    onShared = shares.test(location.hash);
+  }
+  // Called for each address reached without a page load. A shared address always shows its own
+  // setup. Any other gets its setup back when the reader returns to it from a shared one.
+  // Moving between ordinary headings changes nothing.
+  function arrive() {
+    var past = history.state && history.state.rules, fresh = !past, shared = open();
+    if (!shared && past && onShared) rules.forEach(function (r) { r.checked = past.indexOf(r.name) > -1; });
+    if (shared || (past && onShared)) count();
+    keep();
+    if (shared && fresh) week.scrollIntoView(); // the browser restores the position itself on Back and Forward
+  }
+  function show() { keep(link()); tell('Link is in the address bar'); }
 
   tool.compare.addEventListener('click', function () { compare(base.hidden); });
   tool.reset.addEventListener('click', function () {
     rules.forEach(function (r) { r.checked = false; });
-    if (/^#rules=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    keep(shares.test(location.hash) && location.pathname + location.search);
     compare(false);
     count();
   });
@@ -89,12 +106,15 @@
   function many(k) { return kinds.filter(function (x) { return x === k; }).length; }
   base.querySelector('.sr-only').textContent = many('harm') + ' permanent mistakes, ' + many('slip') + ' reversible, ' + many('right') + ' right.';
   week.addEventListener('change', function () {
-    if (/^#rules=/.test(location.hash)) history.replaceState(null, '', link()); // keep a shared address true
+    keep(shares.test(location.hash) && link()); // a shared address stays true to what is ticked
     count(true);
   });
-  addEventListener('hashchange', function () { if (open()) { count(); week.scrollIntoView(); } });
+  addEventListener('popstate', arrive);
+  addEventListener('hashchange', arrive);
   week.classList.add('is-counted');
-  var shared = open();
+  var shared = open(), past = history.state && history.state.rules;
+  if (!shared && past) rules.forEach(function (r) { r.checked = past.indexOf(r.name) > -1; });
   count();
+  keep();
   if (shared && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate') week.scrollIntoView();
 })();
