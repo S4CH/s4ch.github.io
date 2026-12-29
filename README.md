@@ -47,7 +47,7 @@ Set `draft` to false when it is ready. Dates in the future are not built.
 | `related` | Paths of related pages, shown at the end. |
 | `work` | Research only: `original` (I found it), `analysis` (somebody else found it), `note`. |
 | `facts` | Research only: name and value pairs shown as a table under the title. |
-| `correction` | Shown in a note above the article. Markdown, and it can run to several paragraphs. Start it with the date. |
+| `correction` | Shown as a "Revision note" above the article. Markdown, and it can run to several paragraphs. Start it with the date. |
 | `cite` | Research only: adds a BibTeX entry. |
 
 `work` decides which part of the research page an entry appears in. If somebody else found the bug, use `analysis` and name them in the first paragraph.

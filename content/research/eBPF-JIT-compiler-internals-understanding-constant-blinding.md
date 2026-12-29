@@ -10,11 +10,7 @@ tags: ["ebpf", "linux-kernel", "jit", "security-mechanisms", "reverse-engineerin
 summary: "How the eBPF JIT scrambles constants so the compiled kernel code is harder to predict."
 related: ["/research/CVE-2026-23417"]
 correction: |
-  **Corrected 30 December 2026.** This article, first published on 3 June 2025, described several parts of constant blinding incorrectly, and presented illustrative code as kernel source. Those errors are mine. I've corrected the text against the Linux 5.15 and 6.15 source, and every listing now says where it comes from, or that it is an illustration.
-
-  I've withdrawn the performance figures: the compilation times, the cache-miss increase, the code-size multiple and the runtime overhead. I can't support them with records, so please don't cite them.
-
-  [What changed](#corrections) lists each correction. The [original version](https://github.com/S4CH/s4ch.github.io/blob/4d2f4075e0bd1f666eac266e5a182197997c8fc6/content/research/eBPF-JIT-compiler-internals-understanding-constant-blinding.md) remains in the site's public Git history.
+  **Revised 30 December 2026.** I've checked this article against the Linux 5.15 and 6.15 source, corrected several technical details, and labelled which listings are kernel code and which are illustrations. I've also withdrawn the original performance figures because I don't have the records to support them. [See what changed](#corrections).
 ---
 
 ![eBPF Logo](/EBPF_logo.png)
@@ -249,7 +245,7 @@ insn->imm = fn->func - __bpf_call_base;
 
 ## Performance Analysis
 
-**Withdrawn.** Earlier versions of this article gave JIT compilation times, an increase in cache misses, a code-size multiple and runtime overhead percentages. I can't support them with records, so I've removed them. They should be treated as unverified. I'm not replacing them with new figures here.
+This section originally gave performance figures. I've withdrawn them because I don't have the records to support them.
 
 What the source shows is where the cost comes from. Blinding copies the program and rewrites it before compilation starts, and the JIT then has more instructions to compile.
 
@@ -397,37 +393,25 @@ The interesting engineering decision is where it lives. Because blinding rewrite
 
 Constant blinding is a partial defense, most effective when paired with others such as address randomization and IBT.
 
-## Corrections {#corrections}
+## Revision notes {#corrections}
 
-Made on 30 December 2026, against the Linux 5.15 and 6.15 source.
+Revised on 30 December 2026 against the Linux 5.15 and 6.15 source. The [original version](https://github.com/S4CH/s4ch.github.io/blob/4d2f4075e0bd1f666eac266e5a182197997c8fc6/content/research/eBPF-JIT-compiler-internals-understanding-constant-blinding.md) is in the site's public Git history.
 
 **Corrected**
 
-- **Where blinding happens.** It is in `kernel/bpf/core.c`, not in the x86 JIT. It runs once, before the JIT's passes, not between the first and second.
-- **The JIT loop.** A length change on the final pass is an error, not a reason for another pass.
-- **The `bpf_jit_harden=1` check.** The listing had the condition backwards. Privileged processes are the ones exempt.
-- **Random keys.** `bpf_get_random_key()` isn't in either kernel version. The kernel has no special case for a zero key, so the bias I described doesn't exist. I also removed a remark that the keys typically come from RDRAND.
-- **Helper calls.** The verifier resolves helper addresses before blinding runs, not after. The listing with a separate branch for blinding wasn't kernel code.
-- **Zero constants.** Moves of zero are not blinded with a key.
-- **Worked examples.** The keys in the first example and the compare example didn't recover the original constants, and the 64-bit expansion wasn't what the kernel produces.
-- **Branch prediction.** XOR instructions aren't branches and aren't predicted. I also removed a claim about retraining the branch target buffer, which had no source.
-- **Viewing blinded code.** `bpf_jit_kallsyms` doesn't show code and is off while hardening is on. The sample output couldn't have come from the steps given. In its place is an extract from the kernel commit.
-- **Entropy.** In Linux 6.15, generating keys doesn't use up the kernel's entropy.
-- **Intel CET.** The code shown mixed up its two parts, and CET doesn't replace blinding.
-- **LLVM.** I removed a claim about kernel patches from 2024 and 2025, which had no source.
+- **Where blinding happens.** In `kernel/bpf/core.c`, once, before the JIT's passes. The article originally placed it inside the x86 JIT.
+- **`bpf_jit_harden=1`.** Privileged processes are exempt. The original listing showed the reverse.
+- **Passes, keys, zero constants and helper calls.** These sections now follow the kernel source.
+- **Worked examples.** The XOR keys and the 64-bit expansion are fixed.
+- **Branch prediction, entropy and Intel CET.** XOR instructions aren't predicted, generating keys doesn't use up entropy in Linux 6.15, and CET doesn't replace blinding.
+- **Viewing blinded code.** The steps now use `bpftool`, and the sample output comes from the kernel commit.
+- **Listings.** Some illustrations were presented as kernel code. Each is now replaced with kernel source or labelled.
 
 **Withdrawn**
 
-- The compilation time table, including the test system it named.
-- The 15 to 25% increase in L1 instruction cache misses.
-- The "3-4x" code size figure.
-- The 20 to 40% and 5 to 15% runtime overhead ranges.
-- The statement that this analysis used dynamic instrumentation, and the measurement code that went with these figures.
-
-**Listings and references**
-
-- Listings that looked like kernel code but weren't, including one marked "From bpf_jit_comp.c", have been replaced with kernel source or labelled as illustrations.
-- The reference to a 2023 Linux Plumbers Conference talk linked to an unrelated session from 2018, so I removed it. The general kernel source link now points to specific versions, and the general mailing list link is replaced by the commit that added blinding.
+- **Performance figures.** The compilation time table, the 15 to 25% increase in L1 instruction cache misses, the "3-4x" code size, and the 20 to 40% and 5 to 15% runtime overheads. The mention of dynamic instrumentation and the measurement code went with them.
+- **Statements without a source.** Retraining of the branch target buffer, keys typically coming from RDRAND, and LLVM kernel patches from 2024 and 2025.
+- **One reference.** A 2023 Linux Plumbers Conference talk, because the link led to a different session.
 
 ## References
 
