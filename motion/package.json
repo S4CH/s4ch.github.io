@@ -1,0 +1,19 @@
+{
+  "name": "cyfun-motion",
+  "private": true,
+  "type": "module",
+  "description": "Authoring workspace for the motion figures on cyfun.dev",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.10.79"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "render": "node scripts/render.mjs",
+    "preview": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes preview",
+    "lint": "HYPERFRAMES_NO_TELEMETRY=1 hyperframes lint"
+  }
+}

@@ -62,3 +62,8 @@ Code blocks get a copy button, tables scroll on small screens, headings get anch
 The page grid is the layout of a BPF instruction: 8 bits of opcode, 8 of registers, 16 of offset, 32 of immediate. Margin notes sit in the first 16 bits and text starts at bit 16. Accent colour is reserved for links, the current page and the immediate field.
 
 Fonts are self-hosted: Source Serif 4 and IBM Plex Mono, both under the SIL Open Font License. The site's own code makes no third-party requests. Some old writeups embed images from hosts such as imgur; those load with no referrer.
+
+## Motion figures
+
+Some figures can be played. `motion/README.md` explains how they work, how to add one and how to
+export clips. Hugo builds everything the site needs; the Node workspace in `motion/` is only for exports.

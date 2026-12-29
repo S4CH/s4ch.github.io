@@ -27,10 +27,14 @@
 </section>
 
 <section class="wrap block" aria-labelledby="writing">
-  <h2 class="label" id="writing">Recent writing</h2>
+  <h2 class="label" id="writing">More writing</h2>
   <ul class="entries">
     {{- $posts := where (where site.RegularPages "Type" "blog") "Date" "gt" (time.AsTime "2023-01-01") }}
-    {{- range first 6 $posts.ByDate.Reverse }}
+    {{- /* Posts already shown under Selected work aren't listed twice. */ -}}
+    {{- $shown := apply hugo.Data.selected "index" "." "url" }}
+    {{- $rest := slice }}
+    {{- range $posts.ByDate.Reverse }}{{ if not (in $shown .RelPermalink) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{- range first 6 $rest }}
     {{ partial "entry.html" (dict "when" .Date "url" .RelPermalink "title" .Title "text" .Description) }}
     {{- end }}
   </ul>
