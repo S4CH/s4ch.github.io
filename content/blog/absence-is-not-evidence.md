@@ -6,11 +6,14 @@ description = 'A Kubernetes orphan-cleanup job that treated "no row in my databa
 summary = "Dev and prod shared a cluster. Dev's cleanup job found prod's labs missing from its own database, called them orphans, and deleted 28 of them in 30 days. The fix: a missing row is never permission to delete."
 slug = 'dev-cleanup-job-deleted-production-labs'
 aliases = ['/blog/absence-is-not-evidence/']
+lastmod = '2026-10-29T12:31:44+05:30'
 draft = false
+series = ['Failure Chronicles']
 categories = ['blog']
 tags = ['kubernetes', 'incident', 'distributed-systems', 'authorization', 'postmortem']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/terminal-could-delete-its-own-firewall', '/blog/empty-file-not-more-cpu']
 +++
 
 The ticket said labs "work for a few minutes, then 404." Only individual users, never org users. The Kubernetes audit log had the answer in one query:

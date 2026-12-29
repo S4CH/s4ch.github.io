@@ -1,5 +1,6 @@
 +++
 title = 'Intro to CTFs'
+lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 draft = false
@@ -14,7 +15,7 @@ This article seeks to demonstrate an efficient method for increasing your CTF ab
 
 One of my most enjoyable funtime is participating in CTFs. When I finally get something to work, it's like all the parts of a jigsaw have fallen into place. 
 
-![pb_meme_by_cts](/img/ctf/intro/pb_memetime.png)
+![pb_meme_by_cts](/images/ctf/pb_memetime.png)
 
 ***My FunTime is CtfTime***
 
@@ -22,7 +23,7 @@ The coolest way to learn is to solve problems, hit a roadblock, google it, make 
 
 ## WTH CTF is ?
 
-![wthctfis](/img/ctf/intro/wthctfis.png)
+![wthctfis](/images/ctf/wthctfis.png)
 
 CTF, which stands for "Capture The Flag," is a kind of information security competition in which players are challenged to complete a number of objectives. These tasks may range from simple programming exercises to hacking your way into a server to compromise the system. During these challenges, the participant is often tasked with locating a certain section of text that is cloaked somewhere on the server or concealed behind the website. Because of this, the objective is referred to as the flag, thus the name!
 
@@ -43,7 +44,7 @@ There is a minimal subset of tools that you will need in order to begin working 
 
 I would never advise someone to utilize Windows as their primary operating system while setting up a home lab or attack machine for CTFs or bug bounty competitions.
 
-![overthewire](/img/ctf/intro/overthewire.png)
+![overthewire](/images/ctf/overthewire.png)
 
 You may practice the fundamentals of Linux on OverTheWire ([https://overthewire.org/](https://overthewire.org/)), and there is practice material that is suitable for beginners on PicoCTF ([https://picoctf.org/](https://picoctf.org/)). I will provide some references and resources as a conclusion.
 
@@ -51,7 +52,7 @@ You may practice the fundamentals of Linux on OverTheWire ([https://overthewire.
 
 ### Jeopardy Style
 
-![jeopardy](/img/ctf/intro/jeopardy.png)
+![jeopardy](/images/ctf/jeopardy.png)
 
 To simulate the format of the popular game show Jeopardy, many CTFs provide several challenges on a variety of topics. 
 
@@ -61,7 +62,7 @@ When one team completes a task in a series, the next task in the series becomes 
     
 ### Attack Defence Style
 
-![attackanddefence](/img/ctf/intro/attackanddefence.png)
+![attackanddefence](/images/ctf/attackanddefence.png)
 
 Competing in an attack-and-defense format is also quite exciting. Each group uses its own network (or just one host) that contains potentially dangerous services. 
 
@@ -84,7 +85,7 @@ Most CTF challs will test competitors on their knowledge of reverse engineering,
 
 There is a plethora of web development languages and frameworks to choose from. In CTF, PHP and SQL seem to be the most common languages. There is no better resource for learning PHP than the [php.net](http://php.net/) website. An understanding of programming languages like Python is good high level language to start the scripting, proficiency in the fundamentals of JavaScript, PHP, and other popular web frameworks (nodeJS, Flask for Python, etc). 
 
-![webexp](/img/ctf/intro/webexp.png)
+![webexp](/images/ctf/webexp.png)
 
 Familiarity with standard web protocols including HTTP, IP, and DNS. One who is familiar with RESTful APIs and the dynamics between servers and their users. Do a quick search to learn more about any feature that interests you. Python and Ruby scripts follow PHP as the most popular medium for posing and solving web-based difficulties. 
 
@@ -98,7 +99,7 @@ Once you've mastered the basics of XSS, LFI, and SQLi, you may go on to more adv
 
 Before diving into reversing, it's a good idea to become comfortable with assembling. Many resources exist to help you get started with Linux programming; simply follow one of these tutorials and code "Hello, World!" in assembly.
 
-![revenge](/img/ctf/intro/reverseeng.png)
+![revenge](/images/ctf/reverseeng.png)
 
 Next, you should get a disassembler, build a few lines of C code, and then load the resultant binary into the disassembler of your choosing to examine the compiler's output. Doing so will familiarize you with assembly and prepare you to spot common coding patterns and underlying functions in decompiled binaries.
 
@@ -113,7 +114,7 @@ There are several tools that get used a lot for Linux-based pwn/reversing challe
 Analysis of file formats, steganography, memory dumps, and network packet captures are all examples of "Forensics" issues that might be encountered during a CTF.
 Common tasks include deciphering steganographically-hidden clues or flags. In most cases, participants will be given a media file as a job with no further context or explanation, and it will be up to them to decode the message hidden inside.
 
-![formisc](/img/ctf/intro/formisc.png)
+![formisc](/images/ctf/formisc.png)
 
 Forensics, then, is the science and practice of analyzing and restoring a computer's digital footprint. There are several options for recovering information that has been inadvertently lost, forgotten, or even secretly recorded.
 
@@ -121,13 +122,13 @@ Several of the obstacles you'll face in CTFs will be absolutely out of the blue 
 
 ### Cryptography →
 
-![crypto](/img/ctf/intro/cryptography.png)
+![crypto](/images/ctf/cryptography.png)
 
 We owe our ability to utilize banking applications, send sensitive data over the internet securely, and safeguard our personal information to the development of cryptography. 
 
 However, most of the focus of CTFs is on defeating poorly constructed versions of commonly used encryption techniques. It may be intimidating to look at the arithmetic, but a basic grasp of the concepts will help you to locate the holes and break the code.
 
-![cryptographic magik](/img/ctf/intro/cryptographic_magic.png)
+![cryptographic magik](/images/ctf/cryptographic_magic.png)
 
 In its strictest sense, cryptography refers to the practice of creating secret messages. It's a technique used in digital forensics to learn the inner workings of data before analyzing it.
 
@@ -137,7 +138,7 @@ For those who are new to CTFs and lack self-assurance, I recommend starting with
 
 The majority of challenges in CTFs require first gaining a solid grasp of the operation of a target and then searching for methods to break the target in unexpected ways in order to get access to the flag. 
 
-![binexp](/img/ctf/intro/Binaryexp.png)
+![binexp](/images/ctf/Binaryexp.png)
 
 The best approach to understand any category in a CTF is to complete more CTF tasks, during which time you will learn about a greater variety of technologies and fundamentals.
 Binaries, often known as executables, are a kind of machine code that a computer may run. Most of the binaries you'll see in CTFs will be Linux ELF files, with the odd Windows executable thrown in for good measure. 
@@ -154,4 +155,4 @@ Although it covers a lot of ground, binary exploitation is simply the process of
 - [CTF Field Guide](https://trailofbits.github.io/ctf/) -  Field Guide by Trails of Bits.
 - [Roppers Courses](https://www.roppers.org/collections) - Build the curriculum, develop partnerships, teach everyone, grow Capture the Flag.
 
-![missonaccomplished](/img/ctf/intro/missonaccmplished.png)
+![missonaccomplished](/images/ctf/missonaccmplished.png)

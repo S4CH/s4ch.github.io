@@ -1,5 +1,6 @@
 +++
 title = 'Cybersecurity practices and why they are important'
+lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 draft = false
@@ -105,9 +106,9 @@ For example, a fence suddenly put up where one did not exist before could tip of
 
 $RISK = THREAT*VULNERABILITY*CONSEQUENCE$
 
-![risk threat vuln](/img/ics/1ics/fi.png)
+![risk threat vuln](/images/ics/fi.png)
 
-![risk threat vulnn](/img/ics/1ics/sec.png)
+![risk threat vulnn](/images/ics/sec.png)
 
 ### **Part 5:** Apply the COUNTERMEASURES
 

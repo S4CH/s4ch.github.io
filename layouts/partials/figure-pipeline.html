@@ -1,0 +1,9 @@
+<figure class="fig fig-pipeline">
+  <ol class="steps">
+    <li><b>Load</b><span>The program stores a constant into arena memory.</span></li>
+    <li><b>Verify</b><span>The verifier rewrites that store to <code>PROBE_MEM32</code>.</span></li>
+    <li class="gap"><b>Blind</b><span>The switch has no case for <code>PROBE_MEM32</code>. Nothing happens.</span></li>
+    <li><b>Compile</b><span>The JIT emits the constant into executable memory.</span></li>
+  </ol>
+  <figcaption>The path of an arena store before the fix.</figcaption>
+</figure>

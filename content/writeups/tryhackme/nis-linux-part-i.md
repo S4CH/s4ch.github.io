@@ -1,6 +1,7 @@
 +++
 title = 'NIS - Linux Part I'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'NIS - Linux Part I TryHackMe writeup'
 summary = 'NIS - Linux Part I TryHackMe room writeup'
@@ -62,7 +63,7 @@ Bear in mind, commands such as cd are not allowed.
 
 *The SSH credentials are chad:Infinity121*
 
-[Learn Linux](../Learn%20Linux/README.md)
+Learn Linux
 
 What is shiba3's password?
 

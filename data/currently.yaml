@@ -1,0 +1,12 @@
+# The "Currently" section on the homepage. Edit freely; order is kept.
+# `text` is Markdown.
+- title: What an agent should believe
+  text: >-
+    An agent acts on its memory, its files and its tool output, and somebody else may have
+    written any of them. I'm interested in how it could tell. I haven't published
+    anything on memory yet.
+- title: What an agent should be allowed to do
+  text: >-
+    Reading a web page and pushing to a repository shouldn't take the same authority.
+    In Hematron, the process that runs the agent's code and the process that holds the
+    credentials are different ones.

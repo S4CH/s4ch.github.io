@@ -1,6 +1,7 @@
 +++
 title = 'OhSINT'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'OhSINT TryHackMe writeup'
 summary = 'OhSINT TryHackMe room writeup'
@@ -120,7 +121,7 @@ GPS Position                    : 54 deg 17' 41.27" N, 2 deg 15' 1.33" W
 
 7. What is this persons password?
 
-- [view-source](view-source:https://oliverwoodflint.wordpress.com/author/owoodflint/)
+- [view-source](https://oliverwoodflint.wordpress.com/author/owoodflint/)
 
 ```html
 <p style="color:#ffffff;" class="has-text-color">pennYDr0pper.!</p>

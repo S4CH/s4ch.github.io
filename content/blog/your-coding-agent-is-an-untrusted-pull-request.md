@@ -1,5 +1,6 @@
 +++
 title = "Never Let Git Read a .git Your Coding Agent Wrote"
+lastmod = '2026-10-29T12:31:44+05:30'
 date = '2026-10-22T00:00:00Z'
 author = 's4ch'
 description = 'Building Hematron, a harness that runs coding agents unattended and treats their output like a pull request from a stranger.'
@@ -11,6 +12,7 @@ categories = ['blog']
 tags = ['ai-agents', 'supply-chain', 'git', 'sandboxing', 'llm-security']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/alignment-is-a-difficulty-knob', '/blog/terminal-could-delete-its-own-firewall']
 +++
 
 Here is the whole bug in ten lines. Run it in a scratch directory. The "payload" only creates a marker file:
@@ -37,6 +39,8 @@ This post is about the same bug class one layer up: the *harness* that runs agen
 Since September I've been building Hematron, a personal harness that takes coding tasks, runs agent workers (Claude Code, Codex, Cursor's agent, opencode) around the clock, and opens one verified pull request per task for a human to merge.
 
 Most agent setups treat the agent like a junior engineer: well-meaning, sometimes wrong. I treat it like a stranger opening a pull request from a fork. Not because models are malicious, but because everything they read can be: issue text, dependency READMEs, web pages, test fixtures. With prompt injection, the author of your diff is whoever last got text into the agent's context window.
+
+{{< motion-figure scene="belief" >}}
 
 CI security already has a name for this shape: GitHub's [pwn request](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/), where untrusted code reaches a privileged pipeline. The harness daemon is that privileged pipeline. It holds the GitHub credentials, and workers don't.
 

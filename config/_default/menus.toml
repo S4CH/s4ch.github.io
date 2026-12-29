@@ -1,28 +1,22 @@
 # menus.toml
 
 [[main]]
-	identifier = "about-me"
-	name = "About"
-	url = "/about/"
-	weight = 10
-[[main]]
-	identifier = "contact-me"
-	name = "Contact"
-	url = "/contact/"
-	weight = 10
-[[main]]
-	identifier = "research"
 	name = "Research"
 	url = "/research/"
-	weight = 15
+	weight = 10
 [[main]]
-	identifier = "archive-ctf"
-	name = "Archive / CTF writeups"
-	url = "/writeups/"
+	name = "Writing"
+	url = "/blog/"
 	weight = 20
-
 [[main]]
-  name = "Blog"
-  url = "/blog/"
-  weight = 19
-
+	name = "Speaking"
+	url = "/speaking/"
+	weight = 30
+[[main]]
+	name = "About"
+	url = "/about/"
+	weight = 40
+[[main]]
+	name = "Contact"
+	url = "/contact/"
+	weight = 50

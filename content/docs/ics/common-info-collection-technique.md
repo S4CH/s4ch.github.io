@@ -1,5 +1,6 @@
 +++
 title = 'Common info collection technique'
+lastmod = '2026-03-01T00:10:22+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 draft = false
@@ -39,7 +40,7 @@ If you receive a suspicious email, normally the best defense is to ignore and de
 
 ## Spot the Clues 
 
-![spot](/img/ics/2ics/fi.png)
+![spot](/images/ics/fi.png)
 
 This email may seem legitimate. However, a closer look reveals this is a clever attempt to gather private information and compromise the recipient's security.
 
@@ -49,7 +50,7 @@ All clues are highlighted in **yellow color**
 
 ## Do's👍                      &            Don'ts👎
 
-![dosanddonts](/img/ics/2ics/sec.png)
+![dosanddonts](/images/ics/sec.png)
 
 ## Dumpster Diving
 
@@ -112,7 +113,7 @@ Incorporating wireless security practices such as password protection and Wi-Fi 
 
 Examples of encryption types include:
 
-![encryption](/img/ics/2ics/thi.png)
+![encryption](/images/ics/thi.png)
 
 ## Section Summary
 

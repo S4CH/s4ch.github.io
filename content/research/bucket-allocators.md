@@ -2,10 +2,12 @@
 title: "Novel approach to tackle UAF Bugs in the Linux Kernel"
 date: 2024-09-15T06:30:05Z
 draft: false
+lastmod: 2024-09-16T12:55:38+05:30
+work: note
 weight: 3
 categories: ["research"]
 tags: ["linux-kernel", "memory-management", "uaf", "vulnerability-mitigation", "allocators"]
-summary: "How dedicated bucket allocators limit use-after-free bugs in the Linux kernel."
+summary: "A walk through Kees Cook's proposed dedicated bucket allocators, and why they make use-after-free bugs harder to exploit."
 ---
 
 Hi, kernel and sec enthusiasts! It's been a while since my last post(2022), but I've got something juicy for you today. We are going to dive into an exciting new proposal that aims to bolster the Linux kernel's defenses against those persistent use-after-free (UAF) vulnerabilities. Grab your favorite beverage or drink(Try Amul Kool once, Thank me later), because we're about to get our hands dirty with some kernel internals!

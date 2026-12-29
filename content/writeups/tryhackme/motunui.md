@@ -1,6 +1,7 @@
 +++
 title = 'Motunui'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'Motunui TryHackMe writeup'
 summary = 'Motunui TryHackMe room writeup'
@@ -288,7 +289,7 @@ smb: \> ls
 smb: \>
 ```
 
-![](/writeups/tryhackme/motunui/maui/dashboard.png)
+![](/writeups/tryhackme/motunui/dashboard.png)
 
 `10.10.220.123 d3v3lopm3nt.motunui.thm motunui.thm`
 

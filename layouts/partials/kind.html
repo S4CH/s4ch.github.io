@@ -1,0 +1,10 @@
+{{- /* What a research page is, in words. Keeps discovery and analysis apart everywhere. */ -}}
+{{- $k := dict
+  "original" (dict "label" "Original research" "short" "Original")
+  "analysis" (dict "label" "Technical analysis" "short" "Analysis")
+  "note" (dict "label" "Research note" "short" "Note") -}}
+{{- $r := false -}}
+{{- if eq .Type "research" }}{{ $r = index $k (.Params.work | default "note") }}
+{{- else if eq .Type "blog" }}{{ $r = dict "label" "Writing" "short" "Essay" }}
+{{- else if eq .Type "writeups" }}{{ $r = dict "label" "CTF writeup" "short" "Writeup" }}{{ end -}}
+{{- return $r -}}

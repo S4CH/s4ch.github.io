@@ -1,13 +1,15 @@
 # hugo.toml
 
-# Basic configuration
 baseURL = 'https://cyfun.dev/'
 title = 'CyFun'
-#theme = "paper"
-theme = "PaperMod"
+
+# Keep tags as written: ebpf, not Ebpf.
+capitalizeListTitles = false
+
+# Lists show everything on one page. This size only decides how many old
+# /page/N/ addresses keep redirecting to page one (see layouts/_default/baseof.html).
 pagination.pagerSize = 5
 
-# Build options
 buildDrafts = false
 buildExpired = false
 buildFuture = false
@@ -18,19 +20,19 @@ ignoreFiles = [
     "remote\\.md$"
 ]
 
-# Miscellaneous
 enableGitInfo = true
 enableEmoji = true
 
-# Language configuration
 [languages]
   [languages.en]
     label = 'English'
     locale = 'en-us'
     weight = 1
 
-# Markup configuration
 [markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 3
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
@@ -46,11 +48,17 @@ enableEmoji = true
       taskList = true
       typographer = true
   [markup.highlight]
-    style = "github"
-    lineNos = true
     codeFences = true
-    guessSyntax = true
-    hl_Lines = ""
-    lineNumbersInTable = true
+    guessSyntax = false
+    lineNos = false
     noClasses = false
     tabWidth = 4
+
+# Lets the image hook convert blog images to WebP. Originals stay at /images/blog/.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images/blog"
+    target = "assets/images/blog"

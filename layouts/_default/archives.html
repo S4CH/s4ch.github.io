@@ -1,56 +1,15 @@
 {{- define "main" }}
-
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-  {{- if .Description }}
-  <div class="post-description">
-    {{ .Description }}
-  </div>
-  {{- end }}
-</header>
-
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-
-{{- if site.Params.ShowAllPagesInArchive }}
-{{- $pages = site.RegularPages }}
-{{- end }}
-
-{{- range $pages.GroupByPublishDate "2006" }}
-{{- if ne .Key "0001" }}
-<div class="archive-year">
-  <h2 class="archive-year-header">
-    {{- replace .Key "0001" "" }}<sup class="archive-count">&nbsp;&nbsp;{{ len .Pages }}</sup>
-  </h2>
-  {{- range .Pages.GroupByDate "January" }}
-  <div class="archive-month">
-    <h3 class="archive-month-header">{{- .Key }}<sup class="archive-count">&nbsp;&nbsp;{{ len .Pages }}</sup></h3>
-    <div class="archive-posts">
-      {{- range .Pages }}
-      {{- if eq .Kind "page" }}
-      <div class="archive-entry">
-        <h3 class="archive-entry-title">
-          <a href="{{ .Permalink }}">{{- .Title | markdownify }}</a>
-          {{- if .Draft }}
-          <span class="entry-hint" title="Draft">[draft]</span>
-          {{- end }}
-        </h3>
-        <div class="archive-meta">
-          <time>{{ .Date.Format "January 2, 2006" }}</time>
-          {{- if (.Param "ShowReadingTime") }}
-          <span>&nbsp;·&nbsp;{{ .ReadingTime }} min read</span>
-          {{- end }}
-          {{- if (.Param "ShowWordCount") }}
-          <span>&nbsp;·&nbsp;{{ .WordCount }} words</span>
-          {{- end }}
-        </div>
-      </div>
-      {{- end }}
-      {{- end }}
-    </div>
-  </div>
-  {{- end }}
-</div>
+{{ partial "page-head.html" . }}
+<section class="wrap block"><h2 class="label">Collections</h2><ul class="entries">
+  {{- range slice "/writeups" "/writeups/pwn-college/advent-of-pwn-2026" "/ctf" "/docs/ics" }}{{ with site.GetPage . }}
+  {{ partial "entry.html" (dict "note" (printf "%d entries" (len .RegularPagesRecursive)) "url" .RelPermalink "title" .Title "text" .Description) }}{{ end }}{{ end }}
+  {{ partial "entry.html" (dict "note" (printf "%d tags" (len site.Taxonomies.tags)) "url" "/tags/" "title" "Tags" "text" "Every tag used on the site.") }}
+</ul></section>
+{{- $pages := where site.RegularPages "Section" "in" (slice "blog" "research" "writeups" "ctf" "docs") }}
+{{- range $pages.GroupByDate "2006" }}
+<section class="wrap block" aria-labelledby="y{{ .Key }}">
+  <h2 class="label" id="y{{ .Key }}">{{ if eq .Key "2021" }}2021 and earlier{{ else }}{{ .Key }}{{ end }} <span>{{ len .Pages }}</span></h2>
+  <div class="grid">{{ if gt (int .Key) 2021 }}<div class="sentences">{{ partial "compact.html" .Pages.ByTitle }}</div>{{ else }}{{ partial "compact.html" .Pages.ByTitle }}{{ end }}</div>
+</section>
 {{- end }}
 {{- end }}
-
-{{- end }}{{/* end main */}}

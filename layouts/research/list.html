@@ -1,0 +1,58 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- $all := where site.RegularPages "Type" "research" }}
+{{- range $all }}{{ if not (in (slice "original" "analysis" "note") .Params.work) }}{{ errorf "%s: set `work` to original, analysis or note" .Path }}{{ end }}{{ end }}
+<section class="wrap block" aria-labelledby="original">
+  <h2 class="label" id="original">Original research</h2>
+  <p class="block-note">Problems I found or investigated myself.</p>
+  {{- range $i, $p := (where $all "Params.work" "original").ByWeight }}
+  <article class="work grid{{ if eq $i 0 }} work-lead{{ end }}">
+    <p class="margin">{{ $when := .Date }}{{ with .Params.workDate }}{{ $when = time.AsTime . }}{{ end }}<time datetime="{{ $when.Format "2006-01-02" }}">{{ $when.Format "Jan 2006" }}</time><span>{{ .Params.role }}</span></p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
+    <div class="work-text">
+      <p>{{ (index .Params "summary") | markdownify }}</p>
+      <dl class="facts">{{ range .Params.facts }}<div><dt>{{ .name }}</dt><dd>{{ .value | $.RenderString }}</dd></div>{{ end }}</dl>
+    </div>
+  </article>
+  {{- end }}
+</section>
+
+{{- with .Params.engineering }}
+<section class="wrap block" aria-labelledby="agents">
+  <h2 class="label" id="agents">Agents, AI targets and isolation</h2>
+  <p class="block-note">Engineering notes on systems I build. They describe what I did and saw, and haven’t been peer-reviewed.</p>
+  <ul class="entries">
+    {{- range . }}{{ with site.GetPage . }}
+    {{ partial "entry.html" (dict "when" .Date "fmt" "Jan 2006" "note" "Engineering" "url" .RelPermalink "title" .Title "text" .Description) }}
+    {{- else }}{{ errorf "engineering page %q not found" . }}{{ end }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+
+<section class="wrap block" aria-labelledby="analysis">
+  <h2 class="label" id="analysis">Technical analysis</h2>
+  <p class="block-note">Bugs and campaigns analysed for defenders. I did not discover these vulnerabilities; my part is the explanation or the advisory.</p>
+  <ul class="entries">
+    {{- $rows := slice }}
+    {{- range where $all "Params.work" "analysis" }}
+      {{- $rows = $rows | append (dict "date" .Date "url" .RelPermalink "title" .Title "text" (index .Params "summary") "note" "Analysis") }}
+    {{- end }}
+    {{- range hugo.Data.publications }}
+      {{- $rows = $rows | append (dict "date" (time.AsTime .date) "url" .url "title" .title "text" .summary "note" (printf "%s, %s" .role .venue)) }}
+    {{- end }}
+    {{- range sort $rows "date" "desc" }}
+    {{ partial "entry.html" (dict "when" .date "fmt" "Jan 2006" "note" .note "url" .url "title" .title "text" .text) }}
+    {{- end }}
+  </ul>
+</section>
+
+<section class="wrap block" aria-labelledby="notes">
+  <h2 class="label" id="notes">Research notes</h2>
+  <p class="block-note">Notes on how parts of the Linux kernel work.</p>
+  <ul class="entries">
+    {{- range (where $all "Params.work" "note").ByDate.Reverse }}
+    {{ partial "entry.html" (dict "when" .Date "fmt" "Jan 2006" "note" "Note" "url" .RelPermalink "title" .Title "text" (index .Params "summary")) }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

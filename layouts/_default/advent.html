@@ -25,7 +25,7 @@
          "c" (default "" $page.Params.challenge_class)
          "d" (default "" $page.Params.difficulty)
          "fb" (default false $page.Params.first_blood)
-         "p" (default "" $page.Params.summary)) }}
+         "p" (default "" (index $page.Params "summary"))) }}
   {{- else }}
     {{- $days = $days | append (dict "n" $n) }}
   {{- end }}
@@ -38,6 +38,7 @@
 
   <section class="as-hero">
     <div>
+      <p class="advent-up"><a href="/writeups/">CTF writeups</a></p>
       <p class="k">{{ $total }} Doors &middot; December 2026</p>
       <h1>{{ .Title }}</h1>
       {{- with .Params.tagline }}<p>{{ . }}</p>{{- end }}
@@ -89,11 +90,11 @@
 .as-prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:50;width:0}
 
 .as-rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:30;
-  display:flex;flex-direction:column;gap:9px}
-.as-rail a{font:10px var(--font-mono);letter-spacing:.1em;color:var(--secondary);opacity:.4;
+  display:flex;flex-direction:column;gap:0}
+.as-rail a{font:11px var(--font-mono);letter-spacing:.1em;color:var(--secondary);opacity:1;padding:6px 5px;
   text-decoration:none;transition:opacity var(--ease),color var(--ease),transform var(--ease)}
 .as-rail a.on{opacity:1;color:var(--accent);transform:translateX(3px)}
-.as-rail a.has{opacity:.75}
+.as-rail a.has{opacity:1}
 .as-rail a:hover{opacity:1;color:var(--accent)}
 @media (max-width:1100px){ .as-rail{display:none} }
 
@@ -152,7 +153,7 @@
 .as-stack{display:flex;flex-direction:column;gap:var(--s-3)}
 .as-stage{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);
   padding:var(--s-3) var(--s-4);border:1px solid var(--border);border-radius:var(--radius);
-  background:var(--faint);opacity:.32;transition:opacity .35s ease,border-color .35s ease,background .35s ease}
+  background:var(--faint);opacity:1;transition:opacity .35s ease,border-color .35s ease,background .35s ease}
 .as-stage b{font:var(--step--1) var(--font-mono);font-weight:400;color:var(--content)}
 .as-stage span{font:var(--step--2) var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary)}
 .as-stage.on{opacity:1}
@@ -167,7 +168,7 @@
 .as-row.dup{color:var(--accent);background:var(--accent-soft)}
 .as-rules{display:flex;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-4)}
 .as-rules span{font:var(--step--2) var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--secondary);opacity:.35;transition:opacity .3s ease,color .3s ease}
+  color:var(--secondary);opacity:1;transition:opacity .3s ease,color .3s ease}
 .as-rules span.ok{opacity:1;color:var(--accent)}
 .as-rules span.ok::after{content:" \2713"}
 
@@ -206,7 +207,7 @@
 .as-chain{display:flex;flex-direction:column;gap:var(--s-3)}
 .as-cert{border:1px solid var(--border);border-radius:var(--radius);background:var(--faint);
   padding:var(--s-3) var(--s-4);font:12px/1.6 var(--font-mono);color:var(--content);
-  transition:border-color .35s ease,background .35s ease,opacity .35s ease;opacity:.4}
+  transition:border-color .35s ease,background .35s ease,opacity .35s ease}
 .as-cert.on{opacity:1}
 .as-cert.weak{border-color:var(--accent);background:var(--accent-soft)}
 .as-cert .cn{color:var(--primary)}

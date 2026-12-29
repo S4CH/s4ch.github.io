@@ -1,0 +1,7 @@
+{{- if eq .Type "alert" -}}
+<aside class="note note-{{ .AlertType }}"><p class="note-label">{{ with .AlertTitle }}{{ . }}{{ else }}{{ title .AlertType }}{{ end }}</p>{{ .Text }}</aside>
+{{- else if findRE `^\s*<p>(⚠️?\s*)?<strong>(Disclaimer|Note|Warning)` .Text -}}
+<aside class="note">{{ .Text }}</aside>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

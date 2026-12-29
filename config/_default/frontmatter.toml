@@ -2,5 +2,7 @@
 
 date = ['date', 'publishDate', 'lastmod']
 expiryDate = ['expiryDate']
-lastmod = [':git', 'lastmod', 'date', 'publishDate']
+# An explicit `lastmod` in front matter wins. Set it when the words change,
+# so template or image-path commits don't make an old article look revised.
+lastmod = ['lastmod', ':git', 'date', 'publishDate']
 publishDate = ['publishDate', 'date']

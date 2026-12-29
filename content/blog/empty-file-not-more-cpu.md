@@ -5,11 +5,14 @@ author = 's4ch'
 description = 'Running deliberately vulnerable VMs, each with its own k3s cluster inside, as on-demand CTF labs on GKE with KubeVirt and CDI.'
 summary = 'A golden-image bake deleted /etc/machine-id. DHCP failed, cloud-init never finished, SSH never opened, and every symptom pointed at netplan. Plus a k3s hostname trap that stranded a pod for 14 hours.'
 slug = 'empty-file-not-more-cpu'
+lastmod = '2026-10-29T12:31:44+05:30'
 draft = false
+series = ['Failure Chronicles']
 categories = ['blog']
 tags = ['kubernetes', 'kubevirt', 'virtualization', 'ctf', 'platform-engineering']
 showtoc = true
 ShowReadingTime = true
+related = ['/blog/absence-is-not-evidence', '/blog/alignment-is-a-difficulty-knob']
 +++
 
 In late July, every VM lab we cloned from a freshly baked golden image booted to a login prompt and never got on the network. The console had one useful line:

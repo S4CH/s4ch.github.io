@@ -1,0 +1,27 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- range .Params.talks }}
+<article class="talk wrap block">
+  <h2 class="label">{{ .event }}</h2>
+  <div class="grid">
+    <h3>{{ .title }}</h3>
+    <dl class="facts article-side">
+      <div><dt>Released</dt><dd><time datetime="{{ time.Format "2006-01-02" .date }}">{{ .dateNote }}</time></dd></div>
+      <div><dt>Format</dt><dd>{{ .format }}</dd></div>
+      <div><dt>Recording</dt><dd>{{ .recording }}</dd></div>
+    </dl>
+    <div class="prose">
+      <ul class="links">{{ with .session }}<li><a href="{{ . }}">Session page</a></li>{{ end }}{{ with .slides }}<li><a href="{{ . }}">Slides (PDF)</a></li>{{ end }}{{ with .research }}<li><a href="{{ . }}">The research behind it</a></li>{{ end }}<li><a href="#invite">Invite me to speak</a></li></ul>
+      {{ .abstract | $.RenderString (dict "display" "block") }}
+    </div>
+  </div>
+</article>
+{{- end }}
+<section class="wrap block" aria-labelledby="invite">
+  <h2 class="label" id="invite">Invitations</h2>
+  <div class="grid"><div class="prose prose-plain">
+    <p>For conference, meetup or podcast invitations, write to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> with the date, the audience and the length you have in mind.</p>
+    {{ with .Params.bio }}<p>A short bio you can use:</p><blockquote><p>{{ . | markdownify }}</p></blockquote>{{ end }}
+  </div></div>
+</section>
+{{- end }}

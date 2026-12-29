@@ -1,70 +1,37 @@
-# SEO information
 author = "Sachin Kumar"
-description = "Sachin Kumar's personal security research site. Threat hunting, reverse engineering, eBPF security, EDR internals, and vulnerability research."
-keywords = [
-	"Cybersecurity",
-	"Blog",
-	"Portfolio"
-]
+description = "Sachin Kumar (CyFun) is a security researcher working on the Linux kernel, BPF, autonomous AI agents and the infrastructure that isolates them."
+email = "xcyfun@protonmail.com"
+jobTitle = "Founding Platform Engineer"
 
-[schema]
-publisherType = "Person"
-alternateName = "cyfun"
-sameAs = [
-	"https://github.com/s4ch",
-	"https://www.linkedin.com/in/sachinkumardhaka/",
-	"https://hachyderm.io/@cyfun",
-	"https://twitter.com/cy5un",
-	"https://discord.com/users/346443596641075200",
-	"https://keyoxide.org/9981E5A467644468DCF7E569825B551F12B3CB4D"
-]
+[employer]
+name = "Kryptsec"
+url = "https://kryptsec.com"
 
-# Appearance
-env = 'production' 	# Enable OpenGraph protocol
-#images = "/link"
-
-defaultTheme = 'auto'
-DisableThemeToggle = false
-
-ShowReadingTime = true
-ShowShareButtons = false
-ShowPostNavLinks = false
-ShowBreadCrumbs = false
-ShowCodeCopyButtons = true
-ShowWordCount = true
-ShowRssButtonInSectionTermList = true
-UseHugoToc = true
-disableSpecial1stPost = false
-disableScrollToTop = false
-comments = false
-hidemeta = false
-hideSummary = false
-showtoc = true
-tocopen = false
-
-# Home page mode
-displayFullLangName = true
-mainSections = ["research", "blog"]
-ShowAllPagesInArchive = true
-
-# Custom CSS
-[assets]
-disableHLJS = false
-
-[homeInfoParams]
-Title = "[~]$ whoami?"
-Content = """
-Security engineer and researcher. eBPF security, EDR internals, and threat intelligence. Breaking things at the kernel level and hunting threat actors across phishing infrastructure.
-"""
-
-[[social]]
-name = "github"
+# Used in the footer, the contact page and the Person structured data.
+[[profiles]]
+name = "GitHub"
+handle = "s4ch"
 url = "https://github.com/s4ch"
-
-[[social]]
-name = "linkedin"
+footer = true
+[[profiles]]
+name = "LinkedIn"
+handle = "sachinkumardhaka"
 url = "https://www.linkedin.com/in/sachinkumardhaka/"
-
-[[social]]
-name = "contact"
-url = "/contact"
+footer = true
+[[profiles]]
+name = "Mastodon"
+handle = "@cyfun@hachyderm.io"
+url = "https://hachyderm.io/@cyfun"
+footer = true
+[[profiles]]
+name = "X"
+handle = "@cy5un"
+url = "https://twitter.com/cy5un"
+[[profiles]]
+name = "Discord"
+handle = "cyfun"
+url = "https://discord.com/users/346443596641075200"
+[[profiles]]
+name = "Keyoxide"
+handle = "identity proofs"
+url = "https://keyoxide.org/9981E5A467644468DCF7E569825B551F12B3CB4D"

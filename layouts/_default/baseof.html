@@ -1,0 +1,27 @@
+{{- /* Lists used to be paginated and are now single pages. Hugo still walks the
+       paginator, so every old /page/N/ address stays alive as a redirect. */ -}}
+{{- $pg := false -}}
+{{- if and (not .IsPage) (not .IsHome) (ne .Layout "advent") (not (in (slice "taxonomy" "404") .Kind)) -}}
+  {{- $set := .Pages -}}
+  {{- if .IsSection }}{{ $set = union .RegularPages .Sections }}{{ end -}}
+  {{- $pg = .Paginate $set -}}
+{{- end -}}
+{{- if and $pg (gt $pg.PageNumber 1) -}}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ .Title }}</title><link rel="canonical" href="{{ .Permalink }}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></head><body><a href="{{ .Permalink }}">{{ .Title }}</a></body></html>
+{{- else -}}
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body class="page-{{ with .Layout }}{{ . }}{{ else }}{{ .Kind }}{{ end }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{- partial "header.html" . }}
+  <main id="main" tabindex="-1">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . }}
+</body>
+</html>
+{{- end -}}

@@ -1,0 +1,15 @@
+{{- with .Params.cite }}
+<section class="cite" aria-labelledby="cite">
+  <h2 id="cite" aria-label="Cite this work">Cite this work<a class="anchor" href="#cite" aria-label="Link to Cite this work">#</a></h2>
+  <div class="code" data-lang="bibtex"><div class="highlight"><pre tabindex="0"><code>@{{ .type | default "misc" }}{ {{- .key }},
+  author       = {Kumar, Sachin},
+  title        = {{ printf "{%s}" .title | safeHTML }},
+{{- with .howpublished }}
+  howpublished = {{ printf "{%s}" . }},{{ end }}
+{{- with .month }}
+  month        = {{ . }},{{ end }}
+  year         = {{ printf "{%v}" (.year | default 2026) }},
+  url          = {{ printf "{%s}" (.url | default $.Permalink) }}
+}</code></pre></div></div>
+</section>
+{{- end }}

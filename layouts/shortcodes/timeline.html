@@ -1,0 +1,6 @@
+<ol class="timeline">
+{{- range split (strings.TrimSpace .Inner) "\n" }}
+  {{- $p := split . " | " }}{{ $d := index $p 0 }}
+  <li><time datetime="{{ $d }}">{{ if gt (len $d) 7 }}{{ time.Format "2 Jan 2006" $d }}{{ else }}{{ time.Format "Jan 2006" (print $d "-01") }}{{ end }}</time><span>{{ delimit (after 1 $p) " | " | $.Page.RenderString }}</span></li>
+{{- end }}
+</ol>

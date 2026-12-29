@@ -1,0 +1,24 @@
+{{- define "main" }}
+{{ partial "page-head.html" . }}
+{{- /* Everything long-form, with research labelled by kind. Research written up after the
+       fact also says when the work was done. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" (slice "blog" "research") }}
+{{- with site.GetPage "/series/failure-chronicles" }}
+<section class="wrap series-note grid">
+  <h2 class="margin">Series</h2>
+  <p><a href="{{ .RelPermalink }}">{{ .Title }}</a> collects {{ len .Pages }} postmortems from systems I helped build. <a href="/writeups/">CTF writeups</a> are kept separately.</p>
+</section>
+{{- end }}
+{{- range $pages.GroupByDate "2006" }}
+<section class="wrap block" aria-labelledby="y{{ .Key }}">
+  <h2 class="label" id="y{{ .Key }}">{{ .Key }}</h2>
+  <ul class="entries">
+    {{- range .Pages }}
+    {{- $note := "" }}
+    {{- if eq .Type "research" }}{{ $note = (partial "kind.html" .).label }}{{ with .Params.workDate }}{{ $note = printf "%s from %s" $note ((time.AsTime .).Format "January 2006") }}{{ end }}{{ end }}
+    {{ partial "entry.html" (dict "when" .Date "fmt" "2 Jan" "note" $note "url" .RelPermalink "title" .Title "text" ((index .Params "summary") | default .Description)) }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}

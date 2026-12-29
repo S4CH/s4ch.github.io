@@ -44,3 +44,8 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Motion authoring workspace
+/motion/node_modules/
+/motion/build/
+/motion/renders/

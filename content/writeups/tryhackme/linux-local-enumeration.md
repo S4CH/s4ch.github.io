@@ -1,6 +1,7 @@
 +++
 title = 'Linux Local Enumeration'
 date = '2021-01-01T00:00:00Z'
+lastmod = '2026-03-01T00:10:22+05:30'
 author = 's4ch'
 description = 'Linux Local Enumeration TryHackMe writeup'
 summary = 'Linux Local Enumeration TryHackMe room writeup'
@@ -91,10 +92,10 @@ Surprisingly enough, we can use python to execute /bin/bash and upgrade to tty:
 
 Generally speaking, you want to use an external tool to execute /bin/bash for you. While doing so, it is a good idea to try everything you know, starting from python, finishing with getting a binary on the target system.
 
-List of static binaries you can get on the system: [github.com/andrew-d/static-binaries](github.com/andrew-d/static-binaries)
+List of static binaries you can get on the system: [github.com/andrew-d/static-binaries](https://github.com/andrew-d/static-binaries)
 
 Try experimenting with the netcat shell you obtained in the previous task and try different versions.
-Read more about upgrading to TTY: [blog.ropnop.com/upgrading-simple-shells-to-fully-interactive-ttys](blog.ropnop.com/upgrading-simple-shells-to-fully-interactive-ttys)
+Read more about upgrading to TTY: [blog.ropnop.com/upgrading-simple-shells-to-fully-interactive-ttys](https://blog.ropnop.com/upgrading-simple-shells-to-fully-interactive-ttys)
 
 1. How would you execute /bin/bash with perl?
 

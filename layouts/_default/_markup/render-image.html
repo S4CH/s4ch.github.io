@@ -1,0 +1,25 @@
+{{- $remote := hugo.Data.remote_images -}}
+{{- $given := .Destination -}}
+{{- if in $remote.gone $given -}}
+<span class="gone">[Image no longer available{{ with .PlainText | htmlUnescape }}{{ if not (hasPrefix . "http") }}: {{ . }}{{ end }}{{ end }}]</span>
+{{- else if in $remote.pages $given -}}
+<a href="{{ $given | safeURL }}">{{ replaceRE `^https?://|/$` "" $given }}</a>
+{{- else -}}
+{{- $src := index $remote.moved $given | default $given -}}
+{{- $abs := $src -}}
+{{- if not (or (hasPrefix $src "http") (hasPrefix $src "/")) }}{{ $abs = print .Page.RelPermalink $src }}{{ end -}}
+{{- /* Width and height stop the page jumping while images load. */ -}}
+{{- $dim := "" -}}
+{{- $file := printf "static%s" (replace $abs "%20" " ") -}}
+{{- if and (hasPrefix $abs "/") (findRE `(?i)\.(png|jpe?g|gif|webp)$` $file) (fileExists $file) -}}
+  {{- $c := try (images.Config $file) -}}
+  {{- if not $c.Err }}{{ with $c.Value }}{{ $dim = printf ` width="%d" height="%d"` .Width .Height }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $load := cond (and (eq .Ordinal 0) (hasPrefix $abs "/")) "eager" "lazy" -}}
+{{- if findRE `(?i)\.(png|jpe?g)$` $abs }}{{ with resources.Get (strings.TrimPrefix "/" $abs) -}}
+  {{- $w := .Process (cond (gt .Width 1280) "resize 1280x webp q82" "webp q82") -}}
+  {{- $src = $w.RelPermalink }}{{ $dim = printf ` width="%d" height="%d"` $w.Width $w.Height -}}
+{{- end }}{{ end -}}
+{{- $img := printf `<img src="%s" alt="%s"%s loading="%s" decoding="async" referrerpolicy="no-referrer">` ($src | safeURL) (.PlainText | htmlEscape) $dim $load | safeHTML -}}
+{{- if .Title -}}<figure>{{ $img }}<figcaption>{{ .Title }}</figcaption></figure>{{- else -}}{{ $img }}{{- end -}}
+{{- end -}}

@@ -1,5 +1,6 @@
 +++
 title = 'Advent of Cyber 2'
+lastmod = '2026-10-26T08:38:11+05:30'
 date = '2021-01-01T00:00:00Z'
 author = 's4ch'
 description = 'Advent of Cyber 2 TryHackMe writeup'
@@ -49,14 +50,14 @@ Event Homepage: [`https://tryhackme.com/christmas`](https://tryhackme.com/christ
 - [x] [Day 14 - Where's Rudolph?](#day-14-wheres-rudolph)
 - [x] [Day 15 - There's a Python in my stocking!](#day-15-theres-a-python-in-my-stocking)
 - [x] [Day 16 - Help! Where is Santa?](#day-16-help-where-is-santa)
-- [x] [Day 17 - ReverseELFneering](#day-17-reverse-elfneering)
+- [x] [Day 17 - ReverseELFneering](#day-17-reverseelfneering)
 - [x] [Day 18 - The Bits of the Christmas](#day-18-the-bits-of-the-christmas)
 - [x] [Day 19 - The Naughty or Nice List](#day-19-the-naughty-or-nice-list)
 - [x] [Day 20 - PowershELlF to the rescue](#day-20-powershellf-to-the-rescue)
 - [x] [Day 21 - Time for some ELForensics](#day-21-time-for-some-elforensics)
-- [x] [Day 22 - Elf McEager becomes CyberElf](#Day-22-Elf-McEager-becomes-CyberElf)
-- [x] [Day 23 - The Grinch strikes again!](#Day-23-The-Grinch-strikes-again)
-- [x] [Day 24 - The Trial Before Christmas](#Day-24-The-Trial-Before-Christmas)
+- [x] [Day 22 - Elf McEager becomes CyberElf](#day-22-elf-mceager-becomes-cyberelf)
+- [x] [Day 23 - The Grinch strikes again!](#day-23-the-grinch-strikes-again)
+- [x] [Day 24 - The Trial Before Christmas](#day-24-the-trial-before-christmas)
 
 ## Day 1: A Christmas Crisis
 
@@ -71,11 +72,11 @@ IP: `10.10.161.100`
 
 Firstly, I checked out the web server running on port 80 (HTTP).
 
-![screenshot](day01-christmas-crisis/ChristmasControlCenterLogin.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/ChristmasControlCenterLogin.png)
 
 I register for an account using the credentials `admin:bluemoon` and then log in with those credentials.
 
-![screenshot](day01-christmas-crisis/ChirstmasControlCenterControlPanel.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/ChirstmasControlCenterControlPanel.png)
 
 ### What is the name of the the cookie used for authentication?
 
@@ -103,7 +104,7 @@ I'm not sure why but I got a bit stuck here. Turns out, you just flick all the s
 
 Flag: `THM{MjY0Yzg5NTJmY2Q1NzM1NjBmZWFhYmQy}`
 
-### Making a [solve script](day01-christmas-crisis/solve.sh)
+### Making a [solve script](/writeups/tryhackme/advent-of-cyber-2/day01-solve.sh.txt)
 
 I noticed that the program sends a post request to `http://10.10.161.100/api/checkflag`. I noticed it also sent the cookie along with it. Therefore, I decided to send a POST request to the URL with the cookie and lo and behold, the flag! Here, I did it using curl in bash:  
 ```bash
@@ -124,13 +125,13 @@ IP: `10.10.119.58`
 
 Firstly, I checked the HTTP server running on port 80.
 
-![screenshot](day02-elf-strikes-back/initial_page.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day02-initial_page.png)
 
 ### What string of text needs added to the URL to get access to the upload page?
 
 We can use the id given to us (`ODIzODI5MTNiYmYw`) to find an upload page at `http://10.10.119.58/?id=ODIzODI5MTNiYmYw`.
 
-![screenshot](day02-elf-strikes-back/initial_page_id.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/initial_page_id.png)
 
 ### What type of file is accepted by the site?
 
@@ -150,7 +151,7 @@ We can find the uploaded files at `http://10.10.119.58/uploads/`.
 
 Firstly, I wanted to find out what was running the web server. Therefore, I opened the network tab and reloaded the page to get the response headers.
 
-![screenshot](day02-elf-strikes-back/network_tab.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day02-network_tab.png)
 
 We see that the server is running Apache 2.4.37 on CentOS powered by PHP. Therefore, I got a PHP reverse shell script from [Pentest Monkey](https://raw.githubusercontent.com/pentestmonkey/php-reverse-shell/master/php-reverse-shell.php).  
 
@@ -243,17 +244,17 @@ IP: `10.10.88.75`
 
 As always, we check out the webpage running on port 80 first.
 
-![screenshot](day03-christmas-chaos/initial_page.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/initial_page.png)
 
 ### Brute force attack
 
 As suggested by the lesson on TryHackMe, we can use a dictionary attack to break the authentication and gain unauthorized access.  
 
-First, I created the username and password wordlist using the dictionary provided ([username dictionary](day03-christmas-chaos/usernames.txt) and [password dictionary](day03-christmas-chaos/passwords.txt)).
+First, I created the username and password wordlist using the dictionary provided ([username dictionary](/writeups/tryhackme/advent-of-cyber-2/day03-usernames.txt) and [password dictionary](/writeups/tryhackme/advent-of-cyber-2/day03-passwords.txt)).
 
 Next, I monitored the network traffic in Firefox to see how the login request is being sent. Unsurprisingly, this web app sends a post request with the form data.
 
-![screenshot](day03-christmas-chaos/network_tab.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/network_tab.png)
 
 Then I used the following `hydra` command to find the username and password. `-L` is used to specify the username dictionary, `-P` is used to specify the password dictionary, http-post-form and the string is used to specify how to send the login request. `^USER^` and `^PASS^` are replaced by the username or password from the wordlist respectively. `incorrect` at the very end it is part error message when we use the wrong username password combo.
 
@@ -269,7 +270,7 @@ And sure enough, we find the username and password:
 
 Now that we have credentials, we can log in and get the flag!
 
-![screenshot](day03-christmas-chaos/flag.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/flag.png)
 
 Flag: `THM{885ffab980e049847516f9d8fe99ad1a}`
 
@@ -294,7 +295,7 @@ Assets:
 
 By know, you probably know the drill. Step 1: visit the website running on port 80.
 
-![screenshot](day04-santas-watching/nothing.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/nothing.png)
 
 Huh, there seems to be not much of interest on the page or in the source code for the page.
 
@@ -386,7 +387,7 @@ Port: `8000`
 
 Using the hint, we know that the panel is located at `/santapanel`
 
-![screenshot](day05-someone-stole-santas-gift-list/panel_login.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/panel_login.png)
 
 ### Bypass the login using SQL injection
 
@@ -404,7 +405,7 @@ SELECT * FROM some_table WHERE username='' OR 1==1;-- AND password='';
 
 As you can see, every entry in this tabble will be returned even if the username doesn't match since 1==1 always evaluates to true.
 
-![screenshot](day05-someone-stole-santas-gift-list/panel_page.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/panel_page.png)
 
 ### How many entries are there in the gift database?
 
@@ -472,19 +473,19 @@ Port: `5000`
 
 ### Finding the cross-site scripting
 
-![screenshot](day06-be-careful-with-what-you-wish-for-on-a-christmas-night/make_a_wish.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/make_a_wish.png)
 
 #### Stored cross-site scripting
 
 Found in the `enter a wish here` box.
 
-![screenshot](day06-be-careful-with-what-you-wish-for-on-a-christmas-night/stored_xss.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/stored_xss.png)
 
 #### Reflected cross-site scripting
 
 Found in the `search query` box.
 
-![screenshot](day06-be-careful-with-what-you-wish-for-on-a-christmas-night/reflected_xss.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/reflected_xss.png)
 
 #### How to exploit?
 
@@ -498,7 +499,7 @@ Type the following payload into either of them to see a cross-site scripting pop
 
 Well unfortunately, there is no flag for this challenge. So here's a fake flag that I made!
 
-![screenshot](day06-be-careful-with-what-you-wish-for-on-a-christmas-night/fake_flag.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/fake_flag.png)
 
 ## Day 7: The Grinch Really Did Steal Christmas
 
@@ -507,7 +508,7 @@ Well unfortunately, there is no flag for this challenge. So here's a fake flag t
 *Category: Networking*  
 *Tags: Wireshark, Packet Analysis*  
 
-File: [aoc-pcaps.zip](day07-the-grinch-really-did-steal-christmas/aoc.pcaps.zip)  
+File: [aoc-pcaps.zip](https://github.com/S4CH/s4ch.github.io/blob/28814e78092b13e750ce7f6c1e209163af39915a/writeups/Tryhackme/Advent%20of%20Cyber%202/day07-the-grinch-really-did-steal-christmas/aoc-pcaps.zip)  
 Prerequesite Software: Wireshark  
 
 ### Unzipping
@@ -534,7 +535,7 @@ Archive:  aoc-pcaps.zip
 
 We open pcap1.pcap in Wireshark and look for the source IP of the ping request.
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/pcap1_ping.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/pcap1_ping.png)
 
 We see that `10.11.3.2` is pinging `10.10.15.52`.
 
@@ -546,7 +547,7 @@ We can use this filter (`http.request.method == GET && ip.src == 10.10.67.199`) 
 
 Sifting through the packets, we can see that `10.10.67.199` read `reindeer-of-the-week`.  
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/reindeer-of-the-week.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/reindeer-of-the-week.png)
 
 ### pcap2.pcap
 
@@ -554,11 +555,11 @@ Sifting through the packets, we can see that `10.10.67.199` read `reindeer-of-th
 
 We filter the traffic by using the protocol `FTP`.  
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/finding_password.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/finding_password.png)
 
 Then we can follow the TCP stream to find the password.  
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/follow_ftp_tcp.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/follow_ftp_tcp.png)
 
 The leaked password is: `plaintext_password_fiasco`  
 
@@ -566,15 +567,15 @@ The leaked password is: `plaintext_password_fiasco`
 
 Looking at the wireshark, we can see the SSH protocol which is encrypted.
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/ssh.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/ssh.png)
 
 ### pcap3.pcap
 
 Looking through wireshark, we see a lot of SSH and HTTP traffic. Since SSH is encrypted, the HTTP is more interesting. We see that there is downloading of files specifically a `christmas.zip` file, so we extract that and save it onto out machine for further investigation.
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/export_objects.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/export_objects.png)
 
-![screenshot](day07-the-grinch-really-did-steal-christmas/http_object_list.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/http_object_list.png)
 
 Then we can unzip `christmas.zip`. We find the following files:
 
@@ -1015,7 +1016,7 @@ We can see the HTTP Apache Tomcat server is running on port 8080. In the Nmap sc
 
 Here is what the webpage looks like if we open it in a browser:
 
-![screenshot](day12-ready-set-elf/apache_tomcat.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/apache_tomcat.png)
 
 Based on the lesson writeup from CMNatic, I also check out `http://10.10.143.182:8080/cgi-bin/elfwhacker.bat` and I found this:
 
@@ -1043,11 +1044,11 @@ User: tbfc-web-01\elfmcskidy
 
 I used [CVE Details](https://www.cvedetails.com/version/280286/Apache-Tomcat-9.0.17.html) to find the vulnerabilities affecting `Apache Tomcat v9.0.17`.
 
-![screenshot](day12-ready-set-elf/cve_details_overview.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/cve_details_overview.png)
 
 I then found out that [`CVE-2019-0232`](https://www.cvedetails.com/vulnerability-list/vendor_id-45/product_id-887/version_id-280286/year-2019/opec-1/Apache-Tomcat-9.0.17.html) would allow me to gain remote code execution.
 
-![screenshot](day12-ready-set-elf/cve_details_vuln.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/cve_details_vuln.png)
 
 The description say:
 
@@ -1520,7 +1521,7 @@ We learn that Rudolph's favorite TV show is the `Bachelorette`
 
 ### Photo EXIF Data
 
-![chicago](day14-wheres-rudolph/lights-festival-website.jpg)
+![chicago](/writeups/tryhackme/advent-of-cyber-2/lights-festival-website.jpg)
 
 If we reverse Google Image search for the parade image, we find this [news article](https://www.thompsoncoburn.com/news-events/news/2019-12-09/thompson-coburn-floats-down-michigan-avenue-in-first-magnificent-mile-lights-festival-appearance) that tells us that the parade took place in `Chicago, IL`.
 
@@ -1593,9 +1594,9 @@ We can use `https://scylla.sh/api` to find a password. `rudolphthered@hotmail.co
 
 We can use [Google Maps](https://www.google.com/maps/place/41%C2%B053'30.5%22N+87%C2%B037'27.4%22W/@41.8918056,-87.6264665,17z/data=!3m1!4b1!4m5!3m4!1s0x0:0x0!8m2!3d41.8918056!4d-87.6242778) and the coordinates to find the Hotel that Rudolph is in.
 
-![screenshot](day14-wheres-rudolph/google_maps.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/google_maps.png)
 
-![screenshot](day14-wheres-rudolph/apple_maps.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/apple_maps.png)
 
 Turns out, the address for the hotel is `540 North Michigan Avenue, Chicago, Illinois 60611 USA`
 
@@ -1670,7 +1671,7 @@ We see that the web server is running on port `8000`.
 
 We type `http://10.10.135.149:8000/static/index.html` into the webpage and we find the following.
 
-![screenshot](day16-help-where-is-santa/index.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/day16-index.png)
 
 ### Finding Santa's Location
 
@@ -1983,13 +1984,13 @@ I used Microsoft Remote Desktop for macOS to connect to the target machine. I lo
 ssh -L 3389:IP_OF_TARGET_MACHINE:3389 IP_OF_VIRTUAL_MACHINE
 ```
 
-![screenshot](day18-the-bits-of-the-christmas/rdp.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/rdp.png)
 
 ### Getting Santa's password and the flag!
 
 Next, we can open up the binary in ILSpy. After poking around, I found the following:
 
-![screenshot](day18-the-bits-of-the-christmas/ilspy.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/ilspy.png)
 
 We can see the santa's password is `santapassword321`.
 
@@ -1997,7 +1998,7 @@ We can see the santa's password is `santapassword321`.
 
 I still wanted to run the executable application. So I opened it up and enter the password we found.
 
-![screenshot](day18-the-bits-of-the-christmas/success.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/success.png)
 
 Flag: `thm{046af}`
 
@@ -2013,7 +2014,7 @@ IP: `10.10.219.138`
 
 ### Finding the vulnerability
 
-![screenshot](day19-the-naughty-or-nice-list/index.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/index.png)
 
 Turns out, this page is vulnerable to Server Side Request Forgery.
 
@@ -2057,7 +2058,7 @@ We can also guess that his username is either `admin`, `santa` or something like
 
 Now, we can log in with Santa's credentials and we are greeted with an admin panel.
 
-![screenshot](day19-the-naughty-or-nice-list/list.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/list.png)
 
 If we click the `DELETE NAUGHTY LIST` button, we get the flag in a JavaScript alert!
 
@@ -2221,11 +2222,11 @@ IP: `10.10.154.191`
 
 We are given credentials `littlehelper:iLove5now!` to connect to the Windows machine using RDP.
 
-![screenshot](day21-time-for-some-elforensics/rdp_login.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/rdp_login.png)
 
 And we land into a Windows desktop!
 
-![screenshot](day21-time-for-some-elforensics/desktop.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/desktop.png)
 
 ### Getting started
 
@@ -2346,7 +2347,7 @@ Ahh, big yikes...
 
 If we open keypass, we find out that it is locked with a master password. We can try to use `thegrinchwashere` as the password and sure enough, it works!
 
-![screenshot](day22-elf-mceager-becomes-cyberelf/locked_keypass.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/locked_keypass.png)
 
 ### Getting the passwords
 
@@ -2405,19 +2406,19 @@ nomorebestfestivalcompany
 ### Looking at the encrypted files
 
 First we assign a letter to all of the dirves so that we can view them in the Windows explorer. 
-![screenshot](day23-the-grinch-strikes-again/disk_management.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/disk_management.png)
 
 I took a look at the Backup drive first.
 
-![screenshot](day23-the-grinch-strikes-again/backup.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/backup.png)
 
 The database folder contains an empty txt file.
 
 The vStockings folder seems more interesting as it contains some encrypted files.
 
-![screenshot](day23-the-grinch-strikes-again/elf1.png)
-![screenshot](day23-the-grinch-strikes-again/elf2.png)
-![screenshot](day23-the-grinch-strikes-again/elf3.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/elf1.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/elf2.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/elf3.png)
 
 It seems like the encrypted files have a `.grinch` extension.
 
@@ -2426,13 +2427,13 @@ Lastly, there is a confidential folder which is hidden. Inside, there is the `ma
 ### Looking through the scheduled tasks
 
 We can also take a look through the scheduled tasks. Looking through them, the `opidsfsdf` task looks quite suspicious. It seems to be running whenever the Administrator user logs in.
-![screenshot](day23-the-grinch-strikes-again/tasks.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/tasks.png)
 
 Let's collect more information!
 
 It seems like it starts to run an executable file at `C:\Users\Administrator\Desktop\opidsfsdf.exe`
 
-![screenshot](day23-the-grinch-strikes-again/actions.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/actions.png)
 
 ### Looking for a VSS scheduled task
 
@@ -2558,11 +2559,11 @@ Looking at the `Light Cycle` website, `uploads.php` looks like where we can uplo
 
 At `http://10.10.126.85:65000/uploads.php`, we see an upload form.
 
-![screenshot](day24-the-trial-before-christmas/uploads.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/uploads.png)
 
 However, this is protected by both a server and client side filter. We can use BurpSuite to intercept the web traffic and then drop the request for `filter.js`. Next, we can mess with the file extension of a php reverse shell to get through the server side filter. We can rename `php-reverse-shell.php` as `php-reverse-shell.jpg.php`. We also see that any file we upload ends up in the `/grid/` directory.
 
-![screenshot](day24-the-trial-before-christmas/grid.png)
+![screenshot](/writeups/tryhackme/advent-of-cyber-2/grid.png)
 
 Next, we set up a netcat listener and wait for the connection to come through once we click on it!
 
