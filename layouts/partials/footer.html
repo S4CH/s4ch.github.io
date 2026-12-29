@@ -4,10 +4,10 @@
     <div class="grid">
       <p class="foot-name">Sachin Kumar<br><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
       <ul class="foot-links">
+        <li><a href="/index.xml">RSS</a></li>
         {{- range where site.Params.profiles "footer" true }}
         <li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
         {{- end }}
-        <li><a href="/index.xml">RSS</a></li>
         <li><a href="/archives/">Archive</a></li>
         <li><a href="/writeups/">CTF writeups</a></li>
       </ul>

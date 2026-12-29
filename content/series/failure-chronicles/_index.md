@@ -4,6 +4,8 @@ description: "Postmortems of real failures in systems I helped build: what broke
 layout: chronicles
 ---
 
-Real failures in systems I helped build, which I also had to fix. Each one covers what broke, what we believed while it was breaking, and what the fix changed.
+Things broke. Sometimes because of decisions I made.
 
-Every report is drawn the same way, as two rows. **Ochre <i class="swatch"></i> marks the part we missed.**
+These are the investigations that followed, what we got wrong, and what we changed.
+
+Each diagram shows the gap between what we expected and what actually happened. **Ochre <i class="swatch"></i> marks the part we missed.**

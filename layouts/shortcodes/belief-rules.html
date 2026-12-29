@@ -11,7 +11,21 @@
     </fieldset>
     <div class="tally">
       <div class="tally-marks" aria-hidden="true">{{ range $b.cases }}<i></i>{{ end }}</div>
-      <p class="tally-sum" role="status"></p>
+      <p class="tally-sum"></p>
+      <div class="tally-base" hidden>
+        <p>With no checks</p>
+        <div class="tally-marks" aria-hidden="true">{{ range $b.cases }}<i class="{{ cond (default false .right) "right" (cond (in .is "undoable") "slip" "harm") }}"></i>{{ end }}</div>
+        <p class="sr-only"></p>
+      </div>
+    </div>
+   </div>
+   <div class="week-end">
+    <p class="verdict" role="status"></p>
+    <div class="week-tools">
+      <button type="button" data-do="compare">Compare with no checks</button>
+      <button type="button" data-do="reset">Reset</button>
+      <button type="button" data-do="share">Share this setup</button>
+      <span class="sr-only" role="status"></span>
     </div>
    </div>
     <ol class="cases">
@@ -27,6 +41,6 @@
       {{- end }}
     </ol>
   </div>
-  <figcaption><a class="fig-no" href="#fig-rules" aria-label="Link to this figure"></a>Nine moments in an invented week. The outcomes are fixed: nothing here runs a model, and nothing you choose leaves the page.</figcaption>
+  <figcaption><a class="fig-no" href="#fig-rules" aria-label="Link to this figure"></a>Nine moments in an invented week. The outcomes are fixed: nothing here runs a model, and nothing you choose is sent anywhere unless you share it.</figcaption>
 </figure>
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

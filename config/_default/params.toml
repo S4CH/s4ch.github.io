@@ -26,7 +26,8 @@ footer = true
 [[profiles]]
 name = "X"
 handle = "@cy5un"
-url = "https://twitter.com/cy5un"
+url = "https://x.com/cy5un"
+footer = true
 [[profiles]]
 name = "Discord"
 handle = "cyfun"

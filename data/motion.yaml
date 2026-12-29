@@ -4,6 +4,7 @@
 #   say        one line per chapter, shown in place of the caption during playback. The first two
 #              chapters are short: keep those lines to seven words or fewer.
 #   steps      instead of `say`, for a scene that writes its own words beside the drawing.
+#   lead       optional headline above the figure, and a line under it.
 #   caption    explains the finished figure on its own. Markdown.
 #   source     printed on exported clips.
 #   closing    optional last line of an exported clip, on a frame of its own.
@@ -24,6 +25,7 @@ insn:
   path: cyfun.dev/research/cve-2026-23417
 field:
   title: How fruit names exposed 8,739 phishing domains
+  lead: ["It started with three fruits.", "From one reported link to 8,739 live domains."]
   # Shown beside the drawing. `kind` says where the number comes from; `key` explains the ochre.
   # `count` is how many marks to draw and `secs` how long the step takes: about a second,
   # plus a quarter of a second a word. `view: gone` marks the step where the marks go.

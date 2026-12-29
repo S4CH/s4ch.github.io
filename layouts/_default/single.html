@@ -59,6 +59,7 @@
       {{- with .GetTerms "tags" }}
       <p class="tags"><span>Filed under</span> {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
       {{- end }}
+      {{ partial "follow.html" . }}
     </div>
   </div>
 </article>

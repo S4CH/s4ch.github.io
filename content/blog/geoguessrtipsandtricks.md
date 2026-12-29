@@ -6,6 +6,7 @@ description = 'Geoguessr Tips & Tricks'
 slug = 'geoguessrtipsandtricks'
 lastmod = '2022-01-03T00:00:00Z'
 draft = false
+follow = false
 categories = ['blog']
 tags = ['osint', 'geoint', 'geoguessr', 'geospatial']
 showtoc = true

@@ -1,0 +1,13 @@
+{{- /* The end of a substantial article. Older pages that already close with contact links don't get a second set. */ -}}
+{{- if and (in (slice "blog" "research") .Type) (gt .WordCount 600) (ne .Params.follow false) (not (strings.Contains .RawContent "## Connect With Me")) }}
+<aside class="follow" aria-labelledby="follow">
+  <h2 id="follow">Follow my research</h2>
+  <p>I write about kernel security, autonomous agents and the engineering mistakes that taught me something.</p>
+  <ul class="links">
+    <li><a href="/index.xml">RSS</a></li>
+    {{- range $name := slice "X" "GitHub" }}{{ range where site.Params.profiles "name" $name }}
+    <li><a href="{{ .url }}" rel="me">{{ .name }}{{ if eq .name "X" }}, {{ .handle }}{{ end }}</a></li>
+    {{- end }}{{ end }}
+  </ul>
+</aside>
+{{- end }}
