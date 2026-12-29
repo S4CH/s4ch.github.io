@@ -31,7 +31,7 @@
     </div>
     <div class="prose">
       {{- with $toc }}<details class="toc-inline"><summary>Contents</summary><nav aria-label="Contents">{{ . }}</nav></details>{{ end }}
-      {{- with .Params.correction }}<aside class="note" aria-label="Correction"><p class="note-label">Correction</p>{{ . | $.RenderString (dict "display" "block") }}</aside>{{ end }}
+      {{- with .Params.correction }}<aside class="note" aria-label="Revision note"><p class="note-label">Revision note</p>{{ . | $.RenderString (dict "display" "block") }}</aside>{{ end }}
       {{- $content := replaceRE `<input checked="" disabled="" type="checkbox">` `<span aria-hidden="true">✓</span><span class="sr-only">Done:</span>` .Content | safeHTML }}
       {{- if .Store.Get "labs" }}<p class="lab-note">The lab machines in this writeup are offline, so their addresses aren’t linked.</p>{{ end }}
       {{- with $no }}
