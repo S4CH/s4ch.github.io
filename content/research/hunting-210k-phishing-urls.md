@@ -20,7 +20,7 @@ facts:
   - name: Published
     value: "[iZOOlogic, 29 Oct 2025](https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/)"
   - name: Candidates generated
-    value: "About 33 billion names"
+    value: "About 33 billion different names"
   - name: Domains found live
     value: "8,739, all on Surge.sh"
   - name: Targets
@@ -58,11 +58,11 @@ So the domains were disposable. Reporting one removed one. The operators could m
 
 The names joined three or four fruits, often with a deliberate typo, like `maandarin`. Trying every combination of 847 fruits, with typos, was hopeless. But the names weren't random. Some fruits followed others far more often than chance.
 
-That's what a {{< note "Markov chain" >}}A model that picks each next item by looking only at the one before. Here: after this fruit, which fruit usually comes?{{< /note >}} models. I trained one on the domains I already had, used it to generate likely names, and mutated those with small edits to imitate the typos. Each round fed the next. The final list held about 33 billion candidates and took about four and a half days to check across a distributed lab.
+That's what a {{< note "Markov chain" >}}A model that picks each next item by looking only at the one before. Here: after this fruit, which fruit usually comes?{{< /note >}} models. I trained one on the domains I already had, used it to generate likely names, and mutated those with small edits to imitate the typos. Each round fed the next. The final list held 33,041,287,872 different names. Running it across a distributed lab took roughly four to five days.
 
 {{< figure-yield >}}
 
-The yield per guess was terrible: one live domain for every few million tries. I accepted that, because a guess is cheap and a missed domain stays online.
+The yield was terrible: one live domain for every 3.8 million names on the list. I accepted that, because a guess is cheap and a missed domain stays online.
 
 ## Inside the kit
 
@@ -72,6 +72,7 @@ Each domain served 24 fixed paths, one per target. The URL total is 8,739 domain
 
 ## What the numbers don't say
 
+- **33 billion is the length of the list.** It counts the names the model and the typo step generated, with duplicates removed, before any were tried. It isn't a count of web requests.
 - **8,739 is what the model found.** Names it never guessed aren't in the count, and I can't say how many there were.
 - **209,736 is a multiplication.** It counts addresses, the dormant template's included, and they all led to the same kit. It isn't a count of separate phishing sites.
 - **Neither is a count of victims.** The report doesn't give one, and domains are a poor guide to it.

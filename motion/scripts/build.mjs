@@ -35,7 +35,7 @@ const data = {};
 
 for (const [name, f] of Object.entries(figures)) {
   const attr = (a) => f.match(new RegExp(`data-${a}="([^"]*)"`))[1].replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
-  data[name] = { duration: Number(attr('duration')), say: JSON.parse(attr('say')), title: attr('title'), source: attr('source'), path: attr('path'), closing: attr('closing'), film: JSON.parse(attr('film')), words: f.includes('data-words=') ? attr('words') : '', body: f.slice(f.indexOf('>') + 1, f.indexOf('<div class="motion">')).trim() };
+  data[name] = { duration: Number(attr('duration')), say: JSON.parse(attr('say')), title: attr('title'), source: attr('source'), path: attr('path'), closing: attr('closing'), film: JSON.parse(attr('film')), words: f.includes('data-words=') ? attr('words') : '', body: f.slice(f.indexOf('>') + 1, f.indexOf('<div class="motion">')).replace(/<header class="?fig-lead"?>[\s\S]*?<\/header>/, '').trim() };
 }
 
 for (const scene of pick(Object.keys(figures).sort(), wantScene)) {

@@ -1,7 +1,7 @@
 {{- /* The rule under the header opens to show what it measures: the instruction from
        CVE-2026-23417, drawn on the page's own columns. Plain <details>, so there is no script. */ -}}
 <details class="rule-wrap wrap">
-  <summary>{{ partial "rule.html" . }}<span>Why this page looks like this</span></summary>
+  <summary>{{ partial "rule.html" . }}<span class="rule-bits" aria-hidden="true"><i>0</i><i>8</i><i>16</i><i>32</i></span><span class="rule-ask">Why 64 bits?</span></summary>
   <div class="scale">
     <div class="insn-word" role="img" aria-label="A 64-bit BPF instruction: opcode 0xa2 in the first 8 bits, registers in the next 8, an offset in the next 16, and a constant in the last 32.">
       <span class="f"><code>0xa2</code></span><span class="f"><i>dst</i><i></i></span><span class="f">offset</span><span class="f imm bare"><b>constant, as written</b></span>

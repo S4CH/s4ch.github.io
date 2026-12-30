@@ -15,6 +15,9 @@
 {{- else -}}
 <figure class="fig fig-{{ .scene }}" id="{{ $id }}">
 {{- end }}
+{{- with $m.lead }}
+  <header class="fig-lead"><p>{{ index . 0 }}</p><p>{{ index . 1 }}</p></header>
+{{- end }}
 {{ partial (printf "motion/%s.html" .scene) . }}
 {{- if $script }}
   <div class="motion">

@@ -24,6 +24,7 @@
     names. Of those, 8,739 were live. With 24 paths on each, one of them dormant, that works out at 209,736 URLs.
     The campaign was taken down.
   links:
+    - ["Watch one link become 8,739 domains", "/research/hunting-210k-phishing-urls/#fig-field"]
     - [Read the summary, /research/hunting-210k-phishing-urls/]
     - [Full report at iZOOlogic, "https://izoologic.com/industry-news-update/how-reverse-engineering-markov-chains-exposed-a-china-based-phishing-empire-targeting-24-indian-banks/"]
 - title: What should an agent believe?
@@ -36,7 +37,7 @@
     wrote them. You choose what it has to check first, then see what it gets right, what it breaks
     and what it stops to ask. No single check gets the whole week right.
   links:
-    - [Set the rules yourself, /blog/what-should-an-agent-believe/]
+    - [Set the rules yourself, "/blog/what-should-an-agent-believe/#a-week-of-them"]
 - title: Treating a coding agent like a stranger
   url: /blog/never-let-git-read-agent-dot-git/
   role: Personal project

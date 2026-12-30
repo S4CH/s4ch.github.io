@@ -34,7 +34,7 @@ export function mount(fig, scene, how) {
   const duration = scene.duration || Number(fig.dataset.duration);
   const say = JSON.parse(fig.dataset.say);
   const last = say.length - 1;
-  const stage = fig.firstElementChild;
+  const stage = fig.querySelector(':scope > :not(.fig-lead)');
   const [button, back, next] = fig.querySelectorAll('.motion-play, .motion-back, .motion-next');
   const verb = button.querySelector('.motion-verb');
   const track = fig.querySelector('.motion-track');
